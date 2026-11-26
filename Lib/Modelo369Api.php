@@ -40,8 +40,8 @@ use FacturaScripts\Dinamic\Model\Empresa;
  *   - idempresa: empresa (por defecto, la predeterminada).
  *   - anio: año natural del ejercicio de esa empresa (por defecto, el actual).
  *   - periodo (obligatorio): T1-T4 (o 1T-4T) en los regímenes oss y external-oss; 01-12 (o 1-12) en ioss.
- *   - regimen: oss (por defecto), external-oss o ioss. Solo cambia los periodos admitidos y la cabecera
- *     del fichero, no los datos.
+ *   - regimen: oss (por defecto), external-oss o ioss. Cambia los periodos admitidos y las operaciones
+ *     declaradas: el exterior solo admite servicios y el de importación solo bienes.
  *
  * @author Daniel Fernández Giménez <contacto@danielfg.es>
  */
@@ -110,8 +110,26 @@ class Modelo369Api
         /** @var Empresa $company */
         $company = $resolved['company'];
 
-        // mismo cálculo que la pantalla del plugin
-        $data = Modelo369Lib::getData($exercise->codejercicio, $periodo);
+        // mismo cálculo que la pantalla del plugin, sin las operaciones que el régimen no admite
+        $declaration = Modelo369Lib::getDeclaration($exercise->codejercicio, $periodo);
+        $all = $declaration['data'];
+        $data = Modelo369Lib::filterByRegime($all, $regimen);
+
+        // rectificativas de facturas de periodos anteriores: correcciones de esos periodos
+        $corrections = [];
+        foreach (Modelo369Lib::groupCorrections($declaration['corrections'], $regimen) as $row) {
+            $corrections[] = [
+                'codpais' => $row['codpais'],
+                'nombre_pais' => self::countryName($row['codpais']),
+                'ejercicio' => $row['ejercicio'],
+                'periodo' => $row['periodo'],
+                'baseimponible' => $row['baseimponible'],
+                'cuotaiva' => $row['cuotaiva'],
+            ];
+        }
+        $correctionsTotal = round(array_sum(array_column($corrections, 'cuotaiva')), 2);
+        $excluded = self::excludedBase($all, $data)
+            + self::excludedBase($declaration['corrections'], Modelo369Lib::filterByRegime($declaration['corrections'], $regimen));
         $dates = Modelo369Lib::getPeriodDates($exercise->codejercicio, $periodo);
 
         $lines = [];
@@ -165,21 +183,24 @@ class Modelo369Api
                     'base_total' => round($baseTotal, 2),
                     'cuota_total' => round($cuotaTotal, 2),
                     'por_pais' => array_values($countries),
+                    'cuota_correcciones' => $correctionsTotal,
                 ],
                 // el plugin no calcula casillas numeradas del modelo 369
                 'casillas' => (object)[],
-                'resultado' => round($cuotaTotal, 2),
+                // cuota del periodo más las correcciones de periodos anteriores
+                'resultado' => round($cuotaTotal + $correctionsTotal, 2),
                 'detalle' => [
                     'lineas' => $lines,
+                    'correcciones' => $corrections,
                 ],
-                'avisos' => self::warnings($regimen, $lines),
+                'avisos' => self::warnings($regimen, $lines, round($excluded, 2), $corrections),
             ],
         ];
     }
 
     /**
-     * Normaliza un periodo: mayúsculas, sin espacios y con los alias admitidos
-     * (1T-4T → T1-T4, 1-12 → 01-12, ANNUAL/Y/A/0A → ANUAL).
+     * Normaliza un periodo: mayúsculas, sin espacios y con los alias admitidos (1T-4T → T1-T4, 1-12 → 01-12).
+     * El modelo 369 no tiene periodo anual, así que no admite alias de año.
      *
      * @param string|null $periodo periodo tal y como llega en la petición.
      *
@@ -188,10 +209,6 @@ class Modelo369Api
     public static function normalizePeriod(?string $periodo): string
     {
         $value = strtoupper(preg_replace('/\s+/', '', (string)$periodo));
-        if (in_array($value, ['ANUAL', 'ANNUAL', 'Y', 'A', '0A'], true)) {
-            return 'ANUAL';
-        }
-
         if (preg_match('/^([1-4])T$/', $value, $matches)) {
             return 'T' . $matches[1];
         }
@@ -319,6 +336,20 @@ class Modelo369Api
     }
 
     /**
+     * Base imponible de las filas que el régimen no admite: la diferencia entre todas las filas y las declaradas.
+     *
+     * @param array $all  filas de getData(), sin filtrar.
+     * @param array $data filas que se declaran en el régimen.
+     *
+     * @return float
+     */
+    protected static function excludedBase(array $all, array $data): float
+    {
+        $total = array_sum(array_column($all, 'baseimponible')) - array_sum(array_column($data, 'baseimponible'));
+        return round($total, 2);
+    }
+
+    /**
      * Datos básicos del ejercicio para la respuesta, con las fechas en formato ISO.
      *
      * @param Ejercicio $exercise ejercicio declarado.
@@ -380,12 +411,14 @@ class Modelo369Api
     /**
      * Avisos para el usuario en español.
      *
-     * @param string $regimen régimen declarado.
-     * @param array  $lines   líneas del detalle.
+     * @param string $regimen  régimen declarado.
+     * @param array  $lines    líneas del detalle.
+     * @param float  $excluded    base imponible de las operaciones que el régimen no admite y se han quitado.
+     * @param array  $corrections correcciones de periodos anteriores.
      *
      * @return string[]
      */
-    protected static function warnings(string $regimen, array $lines): array
+    protected static function warnings(string $regimen, array $lines, float $excluded = 0.0, array $corrections = []): array
     {
         $names = [
             'oss' => 'de la Unión (OSS)',
@@ -393,11 +426,29 @@ class Modelo369Api
             'ioss' => 'de importación (IOSS)',
         ];
 
-        $warnings = [
-            'Régimen ' . $names[$regimen] . ': el régimen solo cambia los periodos admitidos y la cabecera del fichero;'
-            . ' los importes son las ventas con IVA de la empresa a clientes de otros países de la UE en el periodo,'
-            . ' sin filtrar por régimen. Comprueba que corresponden a operaciones acogidas a ese régimen.',
+        $kinds = [
+            'oss' => 'bienes y servicios',
+            'external-oss' => 'solo prestaciones de servicios',
+            'ioss' => 'solo bienes',
         ];
+
+        $warnings = [
+            'Régimen ' . $names[$regimen] . ' (' . $kinds[$regimen] . '): los importes son las ventas con IVA de la'
+            . ' empresa a clientes de otros países de la UE en el periodo. Comprueba que corresponden a operaciones'
+            . ' acogidas a ese régimen.',
+        ];
+
+        if ($excluded != 0.0) {
+            $warnings[] = 'Se han quitado ventas con una base imponible de ' . number_format($excluded, 2, ',', '.')
+                . ' € porque son ' . ($regimen === 'ioss' ? 'servicios' : 'bienes')
+                . ' y este régimen no los admite.';
+        }
+
+        if (false === empty($corrections)) {
+            $warnings[] = 'Hay rectificativas de facturas de periodos anteriores: su cuota no resta en este periodo,'
+                . ' sino que se declara como corrección del periodo de la factura original (detalle.correcciones)'
+                . ' y se suma al resultado. Solo se pueden corregir los tres años anteriores.';
+        }
 
         if (empty($lines)) {
             $warnings[] = 'No hay ventas con IVA a clientes de otros países de la UE en el periodo: la declaración sería sin actividad.';

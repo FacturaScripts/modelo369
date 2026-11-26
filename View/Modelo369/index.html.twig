@@ -144,6 +144,44 @@
 								{{ trans('no-data-for-period') }}
 							</div>
 						{% endif %}
+
+						{# rectificativas de facturas de periodos anteriores: corrigen la declaración de esos periodos #}
+						{% if fsc.corrections is not empty %}
+							<div class="card shadow mb-3">
+								<div class="card-body pb-0">
+									<h2 class="h5 mb-1">{{ trans('model-369-corrections') }}</h2>
+									<p class="small text-muted">{{ trans('model-369-corrections-p') }}</p>
+								</div>
+								<div class="table-responsive">
+									<table class="table table-hover mb-0">
+										<thead>
+											<tr>
+												<th>{{ trans('destination-country') }}</th>
+												<th>{{ trans('model-369-original-period') }}</th>
+												<th class="text-end">{{ trans('tax-base') }}</th>
+												<th class="text-end">{{ trans('vat-amount') }}</th>
+											</tr>
+										</thead>
+										<tbody>
+											{% for row in fsc.corrections %}
+												<tr>
+													<td>{{ fsc.getCountryName(row.codpais) }}</td>
+													<td>{{ fsc.getCorrectionPeriod(row) }}</td>
+													<td class="text-end">{{ money(row.baseimponible) }}</td>
+													<td class="text-end">{{ money(row.cuotaiva) }}</td>
+												</tr>
+											{% endfor %}
+										</tbody>
+										<tfoot>
+											<tr class="fw-bold table-light">
+												<td colspan="3">{{ trans('model-369-result') }}</td>
+												<td class="text-end">{{ money(fsc.result) }}</td>
+											</tr>
+										</tfoot>
+									</table>
+								</div>
+							</div>
+						{% endif %}
 					{% endif %}
 				</div>
 			</div>
@@ -226,15 +264,31 @@ document.getElementById('fModelo369').submit();
 document.getElementById('action').value = '';
 }
 
+// periodo equivalente al cambiar de régimen: el primer mes del trimestre o el trimestre del mes
+function equivalentPeriod369(current, toMonths) {
+if (toMonths) {
+const quarter = /^T([1-4])$/.exec(current);
+return quarter ? String((quarter[1] - 1) * 3 + 1).padStart(2, '0') : current;
+}
+const month = parseInt(current, 10);
+return month >= 1 && month <= 12 ? 'T' + Math.ceil(month / 3) : current;
+}
+
+// la plantilla pinta este script en el <head>: esperamos a que exista el formulario
+document.addEventListener('DOMContentLoaded', function () {
 document.getElementById('regime').addEventListener('change', function () {
 const periodoSelect = document.getElementById('periodo');
-const options = this.value === 'ioss' ? periodOptions369.months : periodOptions369.quarters;
+const toMonths = this.value === 'ioss';
+const selected = equivalentPeriod369(periodoSelect.value, toMonths);
+const options = toMonths ? periodOptions369.months : periodOptions369.quarters;
 periodoSelect.innerHTML = '';
 options.forEach(function (opt) {
 const o = document.createElement('option');
 o.value = opt.value;
 o.textContent = opt.label;
+o.selected = opt.value === selected;
 periodoSelect.appendChild(o);
+});
 });
 });
 	</script>

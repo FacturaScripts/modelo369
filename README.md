@@ -5,7 +5,7 @@ Plugin para FacturaScripts con el modelo 369 de la Hacienda española para la de
 ## Estructura y API
 El plugin sigue la misma estructura que el resto de modelos fiscales: `Lib/Modelo369` (cálculo), `Lib/Modelo369Api` (respuesta de la API) y `Lib/Modelo369File` (fichero de la AEAT).
 
-`GET /api/3/modelo369` es de solo lectura: `regimen` (`oss`, `external-oss` o `ioss`), `periodo` (T1-T4 en la OSS y 01-12 en la IOSS), `codejercicio` o `idempresa` y `anio`, y `detalle`. Devuelve el resumen, las líneas por país y tipo y el resultado. Una clave API sin acceso completo necesita el permiso de lectura del recurso `modelo369`.
+`GET /api/3/modelo369` es de solo lectura: `regimen` (`oss`, `external-oss` o `ioss`), `periodo` (T1-T4 en la OSS y 01-12 en la IOSS), `codejercicio` o `idempresa` y `anio`. Devuelve el resumen, las líneas por país y tipo y el resultado. Una clave API sin acceso completo necesita el permiso de lectura del recurso `modelo369`.
 
 ## Issues / Feedback
 https://facturascripts.com/contacto

@@ -37,7 +37,11 @@ use FacturaScripts\Dinamic\Model\Empresa;
  */
 class Modelo369 extends Controller
 {
-    /** @var string */
+    /**
+     * Código del ejercicio seleccionado: determina la empresa y el año declarados.
+     *
+     * @var string
+     */
     public $codejercicio;
 
     /**
@@ -47,23 +51,76 @@ class Modelo369 extends Controller
      */
     public $company;
 
-    /** @var array */
+    /**
+     * Correcciones de periodos anteriores por rectificativas, agrupadas por país y periodo original
+     * (codpais, ejercicio, periodo, baseimponible y cuotaiva).
+     *
+     * @var array
+     */
+    public $corrections = [];
+
+    /**
+     * Resultado de la declaración: cuota del periodo más las correcciones.
+     *
+     * @var float
+     */
+    public $result = 0.0;
+
+    /**
+     * Cuota total de las correcciones de periodos anteriores.
+     *
+     * @var float
+     */
+    public $totalCorrections = 0.0;
+
+    /**
+     * Filas calculadas (codpais, iva, kind, baseimponible y cuotaiva).
+     *
+     * @var array
+     */
     public $data = [];
 
-    /** @var string */
+    /**
+     * Periodo seleccionado: 'T1'-'T4' o '01'-'12'.
+     *
+     * @var string
+     */
     public $periodo;
 
-    /** @var string */
+    /**
+     * Régimen seleccionado: 'oss', 'external-oss' o 'ioss'.
+     *
+     * @var string
+     */
     public $regime = 'oss';
 
-    /** @var bool */
+    /**
+     * Indica si ya se han calculado los datos (formulario enviado o descarga).
+     *
+     * @var bool
+     */
     public $searched = false;
 
-    /** @var float */
+    /**
+     * Suma de las bases imponibles de todas las filas.
+     *
+     * @var float
+     */
     public $totalBase = 0.0;
 
-    /** @var float */
+    /**
+     * Suma de las cuotas de IVA de todas las filas.
+     *
+     * @var float
+     */
     public $totalCuota = 0.0;
+
+    /**
+     * Correcciones sin agrupar, tal y como las devuelve Modelo369::getDeclaration(), para el fichero.
+     *
+     * @var array
+     */
+    protected $rawCorrections = [];
 
     /**
      * Año declarado: el de la fecha de inicio del ejercicio seleccionado.
@@ -72,22 +129,58 @@ class Modelo369 extends Controller
      */
     public $year = 0;
 
+    /**
+     * Devuelve todas las empresas para el selector del formulario.
+     *
+     * @return array
+     */
     public function getCompanies(): array
     {
         return Empresas::all();
     }
 
+    /**
+     * Periodo original de una corrección para mostrarlo: año y trimestre o mes (2025 T1, 2025 03).
+     *
+     * @param array $row corrección de Modelo369::groupCorrections().
+     *
+     * @return string
+     */
+    public function getCorrectionPeriod(array $row): string
+    {
+        return $row['ejercicio'] . ' ' . $row['periodo'];
+    }
+
+    /**
+     * Nombre del país a partir de su código alfa-3.
+     *
+     * @param string $codpais código del país.
+     *
+     * @return string el nombre, o el propio código si el país no existe.
+     */
     public function getCountryName(string $codpais): string
     {
         $pais = Paises::get($codpais);
         return $pais->nombre ?? $codpais;
     }
 
+    /**
+     * Texto traducido del tipo de operación.
+     *
+     * @param string $kind 'services' o 'goods'.
+     *
+     * @return string
+     */
     public function getOperationType(string $kind): string
     {
         return $kind === 'services' ? Tools::trans('services') : Tools::trans('goods');
     }
 
+    /**
+     * Datos de la página: menú Informes > Modelos de impuestos.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -98,18 +191,29 @@ class Modelo369 extends Controller
         return $data;
     }
 
+    /**
+     * Opciones del selector de periodo según el régimen seleccionado.
+     *
+     * @return array
+     */
     public function getPeriodOptions(): array
     {
         return Modelo369Lib::getPeriodOptions($this->regime);
     }
 
+    /**
+     * Opciones del selector de régimen (clave => texto traducido).
+     *
+     * @return array
+     */
     public function getRegimeOptions(): array
     {
-        return [
-            'oss' => Tools::trans('oss-regime'),
-            'external-oss' => Tools::trans('external-oss-regime'),
-            'ioss' => Tools::trans('ioss-regime'),
-        ];
+        // la lista de regímenes es la de la API; la clave de traducción es el régimen con el sufijo -regime
+        $options = [];
+        foreach (Modelo369Api::REGIMES as $regime) {
+            $options[$regime] = Tools::trans($regime . '-regime');
+        }
+        return $options;
     }
 
     /**
@@ -129,7 +233,7 @@ class Modelo369 extends Controller
         $this->codejercicio = $this->request->input('codejercicio', Modelo369Lib::getDefaultExercise());
 
         $this->regime = $this->request->input('regime', 'oss');
-        if (false === in_array($this->regime, ['oss', 'external-oss', 'ioss'], true)) {
+        if (false === in_array($this->regime, Modelo369Api::REGIMES, true)) {
             $this->regime = 'oss';
         }
 
@@ -154,6 +258,13 @@ class Modelo369 extends Controller
         }
     }
 
+    /**
+     * Escapa un campo del CSV: lo entrecomilla si contiene ';', comillas o saltos de línea.
+     *
+     * @param string $value valor del campo.
+     *
+     * @return string
+     */
     protected function csvField(string $value): string
     {
         if (str_contains($value, ';') || str_contains($value, '"') || str_contains($value, "\n")) {
@@ -162,6 +273,9 @@ class Modelo369 extends Controller
         return $value;
     }
 
+    /**
+     * Calcula los datos y responde con el CSV (UTF-8 con BOM, separado por ';') con una fila de totales.
+     */
     protected function downloadCsv(): void
     {
         $this->setTemplate(false);
@@ -198,6 +312,28 @@ class Modelo369 extends Controller
             $this->csvField(Tools::number($this->totalCuota)),
         ]) . "\r\n";
 
+        // correcciones de periodos anteriores, con el periodo original en la columna del tipo de operación
+        if (false === empty($this->corrections)) {
+            $content .= "\r\n" . $this->csvField(Tools::trans('model-369-corrections')) . "\r\n";
+            foreach ($this->corrections as $row) {
+                $content .= implode(';', [
+                    $this->csvField($this->getCountryName($row['codpais'])),
+                    $this->csvField($this->getCorrectionPeriod($row)),
+                    '',
+                    $this->csvField(Tools::number($row['baseimponible'])),
+                    $this->csvField(Tools::number($row['cuotaiva'])),
+                ]) . "\r\n";
+            }
+        }
+
+        $content .= implode(';', [
+            $this->csvField(Tools::trans('model-369-result')),
+            '',
+            '',
+            '',
+            $this->csvField(Tools::number($this->result)),
+        ]) . "\r\n";
+
         $this->response
             ->header('Content-Type', 'text/csv; charset=UTF-8')
             ->header('Content-Disposition', 'attachment; filename="' . $fileName . '"')
@@ -206,6 +342,9 @@ class Modelo369 extends Controller
             ->setContent($content);
     }
 
+    /**
+     * Calcula los datos y responde con el fichero TXT de la AEAT generado por Modelo369File.
+     */
     protected function downloadTxt(): void
     {
         $this->setTemplate(false);
@@ -215,7 +354,7 @@ class Modelo369 extends Controller
         $fileName = 'modelo_369_' . $this->codejercicio . '_' . $this->periodo . '.txt';
 
         // El fichero del modelo 369 se genera en texto plano de ancho fijo (ISO-8859-1).
-        $content = Modelo369File::generate($this->codejercicio, $this->periodo, $this->regime, $this->data);
+        $content = Modelo369File::generate($this->codejercicio, $this->periodo, $this->regime, $this->data, $this->rawCorrections);
 
         $this->response
             ->header('Content-Type', 'text/plain; charset=ISO-8859-1')
@@ -238,7 +377,18 @@ class Modelo369 extends Controller
         }
         $this->company = null === $exercise ? null : Empresas::get($exercise->idempresa);
         $this->year = Modelo369Lib::getYear((string)$this->codejercicio);
-        $this->data = Modelo369Lib::getData((string)$this->codejercicio, (string)$this->periodo);
+        // quitamos las operaciones que el régimen no admite (bienes en el exterior, servicios en importación)
+        $declaration = Modelo369Lib::getDeclaration((string)$this->codejercicio, (string)$this->periodo);
+        $all = $declaration['data'];
+        $this->data = Modelo369Lib::filterByRegime($all, $this->regime);
+        $this->rawCorrections = $declaration['corrections'];
+        $this->corrections = Modelo369Lib::groupCorrections($this->rawCorrections, $this->regime);
+        $kept = count(Modelo369Lib::filterByRegime($this->rawCorrections, $this->regime));
+        if (count($all) !== count($this->data) || count($this->rawCorrections) !== $kept) {
+            Tools::log()->warning('model-369-excluded-by-regime', [
+                '%kind%' => mb_strtolower(Tools::trans($this->regime === 'ioss' ? 'services' : 'goods')),
+            ]);
+        }
 
         $this->totalBase = 0.0;
         $this->totalCuota = 0.0;
@@ -246,5 +396,8 @@ class Modelo369 extends Controller
             $this->totalBase += $row['baseimponible'];
             $this->totalCuota += $row['cuotaiva'];
         }
+
+        $this->totalCorrections = round(array_sum(array_column($this->corrections, 'cuotaiva')), 2);
+        $this->result = round($this->totalCuota + $this->totalCorrections, 2);
     }
 }

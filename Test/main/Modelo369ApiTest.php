@@ -112,8 +112,13 @@ final class Modelo369ApiTest extends TestCase
         $this->assertEquals('invalid-period', $result['body']['message']);
         $this->assertCount(12, $result['body']['allowed']);
 
-        $result = Modelo369Api::build(['periodo' => 'ANUAL']);
-        $this->assertEquals(400, $result['code']);
+        // el 369 no tiene periodo anual: ni ANUAL ni sus alias se convierten en un periodo
+        foreach (['ANUAL', 'annual', 'Y', 'A', '0A'] as $periodo) {
+            $this->assertEquals(strtoupper($periodo), Modelo369Api::normalizePeriod($periodo));
+            $result = Modelo369Api::build(['periodo' => $periodo]);
+            $this->assertEquals(400, $result['code'], $periodo);
+            $this->assertEquals('invalid-period', $result['body']['message'], $periodo);
+        }
 
         // periodos válidos con sus alias, sobre el ejercicio de una factura de hoy
         [$customer, $contact, $invoice] = $this->createEuInvoice(100);
@@ -130,6 +135,34 @@ final class Modelo369ApiTest extends TestCase
         $this->assertEquals('02', $result['body']['periodo']);
         $this->assertEquals('ioss', $result['body']['parametros']['regimen']);
         $this->assertEquals($year . '-02-01', $result['body']['fechainicio']);
+
+        $this->deleteEuInvoice($customer, $contact, $invoice);
+    }
+
+    /**
+     * Fallo corregido: el régimen exterior declaraba también los bienes. La venta de la factura de prueba
+     * es un bien (no tiene producto de tipo servicio): sale en la Unión pero no en el exterior, con aviso.
+     */
+    public function testRegimeFiltersOperationType(): void
+    {
+        [$customer, $contact, $invoice] = $this->createEuInvoice(250);
+        $params = ['codejercicio' => $invoice->codejercicio, 'periodo' => $this->currentQuarter()];
+
+        $oss = Modelo369Api::build($params + ['regimen' => 'oss']);
+        $this->assertEquals(200, $oss['code']);
+        $this->assertContains('bienes', array_column($oss['body']['detalle']['lineas'], 'tipo'));
+
+        $external = Modelo369Api::build($params + ['regimen' => 'external-oss']);
+        $this->assertEquals(200, $external['code']);
+        $this->assertNotContains('bienes', array_column($external['body']['detalle']['lineas'], 'tipo'));
+        // el exterior declara lo mismo que la Unión menos los bienes
+        $goods = 0.0;
+        foreach ($oss['body']['detalle']['lineas'] as $line) {
+            $goods += $line['tipo'] === 'bienes' ? $line['baseimponible'] : 0.0;
+        }
+        $this->assertEquals(round($oss['body']['resumen']['base_total'] - $goods, 2), $external['body']['resumen']['base_total']);
+        $warnings = implode(' ', $external['body']['avisos']);
+        $this->assertStringContainsString('son bienes y este régimen no los admite', $warnings);
 
         $this->deleteEuInvoice($customer, $contact, $invoice);
     }

@@ -38,10 +38,11 @@ use FacturaScripts\Dinamic\Lib\Modelo369Api;
 class ApiModelo369 extends ApiController
 {
     /** Parámetros de la query string que acepta el endpoint. */
-    private const PARAMS = ['codejercicio', 'idempresa', 'anio', 'periodo', 'detalle', 'regimen'];
+    private const PARAMS = ['codejercicio', 'idempresa', 'anio', 'periodo', 'regimen'];
 
     /**
-     * Valida el método, lee los parámetros y devuelve los datos del modelo.
+     * Valida el método, lee los parámetros y devuelve los datos del modelo. La respuesta incluye siempre el
+     * detalle por país, tipo de IVA y tipo de operación, así que no hay parámetro 'detalle'.
      */
     protected function runResource(): void
     {

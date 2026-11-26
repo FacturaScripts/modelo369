@@ -55,14 +55,22 @@ class Modelo369File
      * @param string $periodo periodo del plugin ("T1".."T4" o "01".."12")
      * @param string $regime régimen ("oss", "external-oss" o "ioss")
      * @param array $data filas devueltas por Modelo369::getData()
+     * @param array $corrections correcciones de periodos anteriores ('corrections' de Modelo369::getDeclaration()):
+     *                           van en la página de correcciones del régimen (T36908, T36902 o T36911)
+     *
+     * @return string contenido del fichero.
      */
-    public static function generate(string $codejercicio, string $periodo, string $regime, array $data): string
+    public static function generate(string $codejercicio, string $periodo, string $regime, array $data, array $corrections = []): string
     {
         $declarant = Modelo369Lib::getDeclarant($codejercicio);
         $dates = Modelo369Lib::getPeriodDates($codejercicio, $periodo);
 
         // el fichero lleva el año del ejercicio (de su fecha de inicio), no su código
         $year = sprintf('%04d', Modelo369Lib::getYear($codejercicio));
+
+        // cada régimen solo declara sus operaciones: servicios en el exterior y bienes en importación
+        $data = Modelo369Lib::filterByRegime($data, $regime);
+        $corrected = Modelo369Lib::groupCorrections($corrections, $regime);
         $sinActividad = empty($data) ? '1' : '0';
 
         // página común, obligatoria en todos los regímenes
@@ -72,14 +80,14 @@ class Modelo369File
             case 'external-oss':
                 // Régimen Exterior (VOES): sólo prestaciones de servicios
                 $content .= self::dataPages('36901', $declarant, $year, $periodo, $dates, $regime, $data, $sinActividad);
-                $content .= self::pageEmpty('36902');
+                $content .= self::correctionPages('36902', 'T', $corrected);
                 $content .= self::pageEmpty('36903');
                 break;
 
             case 'ioss':
                 // Régimen de Importación (IOSS): importaciones de bienes de menos de 150 €
                 $content .= self::dataPages('36910', $declarant, $year, $periodo, $dates, $regime, $data, $sinActividad);
-                $content .= self::pageEmpty('36911');
+                $content .= self::correctionPages('36911', 'M', $corrected);
                 $content .= self::pageEmpty('36912');
                 break;
 
@@ -93,7 +101,7 @@ class Modelo369File
                 }
                 $content .= self::pageEmpty('36906');
                 $content .= self::pageEmpty('36907');
-                $content .= self::pageEmpty('36908');
+                $content .= self::correctionPages('36908', 'T', $corrected);
                 $content .= self::pageEmpty('36909');
                 break;
         }
@@ -104,6 +112,11 @@ class Modelo369File
     /**
      * Campo alfanumérico: alineado a la izquierda, relleno con blancos a la derecha.
      * Convierte a ISO-8859-1 para que la longitud en bytes coincida con las posiciones.
+     *
+     * @param mixed $value valor del campo.
+     * @param int $len longitud fija en posiciones.
+     *
+     * @return string
      */
     protected static function an($value, int $len): string
     {
@@ -118,6 +131,13 @@ class Modelo369File
         return str_pad($latin, $len, ' ', STR_PAD_RIGHT);
     }
 
+    /**
+     * Cadena de blancos de la longitud indicada.
+     *
+     * @param int $len número de posiciones.
+     *
+     * @return string
+     */
     protected static function blanks(int $len): string
     {
         return str_repeat(' ', max(0, $len));
@@ -126,6 +146,17 @@ class Modelo369File
     /**
      * Genera todas las páginas de detalle de un régimen, troceando en bloques de 28 y
      * marcando como complementarias ("C") las páginas adicionales.
+     *
+     * @param string $page número de página de detalle ('36901', '36904', '36905' o '36910').
+     * @param array $declarant datos del declarante.
+     * @param string $year año del ejercicio.
+     * @param string $periodo periodo del plugin.
+     * @param array $dates fechas del periodo (from y to).
+     * @param string $regime régimen.
+     * @param array $rows filas de detalle de la página.
+     * @param string $sinActividad '1' si no hay datos, '0' en otro caso.
+     *
+     * @return string
      */
     protected static function dataPages(string $page, array $declarant, string $year, string $periodo, array $dates, string $regime, array $rows, string $sinActividad): string
     {
@@ -162,6 +193,10 @@ class Modelo369File
 
     /**
      * Convierte una fecha "DD-MM-YYYY" (formato de getPeriodDates) a "AAAAMMDD".
+     *
+     * @param string $date fecha.
+     *
+     * @return string ocho blancos si el formato no es válido.
      */
     protected static function dateField(string $date): string
     {
@@ -176,6 +211,10 @@ class Modelo369File
     /**
      * Construye los 28 bloques de detalle (42 posiciones cada uno). Los slots sin datos
      * se rellenan con blancos.
+     *
+     * @param array $chunk filas de la página.
+     *
+     * @return string
      */
     protected static function detailBlocks(array $chunk): string
     {
@@ -198,6 +237,11 @@ class Modelo369File
 
     /**
      * Filtra las filas por tipo de operación ("goods" o "services").
+     *
+     * @param array $data filas de getData().
+     * @param string $kind tipo de operación.
+     *
+     * @return array
      */
     protected static function filterKind(array $data, string $kind): array
     {
@@ -213,6 +257,13 @@ class Modelo369File
 
     /**
      * Envuelve el contenido con el registro de cabecera de apertura y cierre (T3690).
+     *
+     * @param string $year año del ejercicio.
+     * @param string $periodo periodo del plugin.
+     * @param string $nif NIF del declarante.
+     * @param string $content páginas ya generadas.
+     *
+     * @return string
      */
     protected static function headerWrap(string $year, string $periodo, string $nif, string $content): string
     {
@@ -233,6 +284,11 @@ class Modelo369File
     /**
      * Campo numérico: 15 enteros + 2 decimales sin separador (17 pos por defecto),
      * alineado a la derecha con ceros. Si no hay dato se rellena con blancos.
+     *
+     * @param mixed $value importe, o null para dejarlo en blanco.
+     * @param int $len longitud en posiciones.
+     *
+     * @return string
      */
     protected static function num($value, int $len = 17): string
     {
@@ -248,7 +304,55 @@ class Modelo369File
     }
 
     /**
+     * Páginas de correcciones de declaraciones de periodos anteriores (T36902, T36908 o T36911), 763 pos. cada
+     * una: 28 bloques de 26 posiciones con el país de consumo, el ejercicio, el tipo de periodo, el periodo y
+     * la cuota corregida (con signo menos si es negativa). Sin correcciones, la página va vacía.
+     *
+     * @param string $page número de página ('36902', '36908' o '36911').
+     * @param string $periodType 'T' (trimestral) o 'M' (mensual).
+     * @param array $rows correcciones de Modelo369::groupCorrections().
+     *
+     * @return string
+     */
+    protected static function correctionPages(string $page, string $periodType, array $rows): string
+    {
+        if (empty($rows)) {
+            return self::pageEmpty($page);
+        }
+
+        $out = '';
+        foreach (array_chunk($rows, self::BLOCKS_PER_PAGE) as $i => $chunk) {
+            $blocks = '';
+            for ($n = 0; $n < self::BLOCKS_PER_PAGE; $n++) {
+                if (false === isset($chunk[$n])) {
+                    $blocks .= self::blanks(26);
+                    continue;
+                }
+
+                $row = $chunk[$n];
+                $blocks .= self::an(Modelo369Lib::getCountryIso($row['codpais']), 2)
+                    . self::an(sprintf('%04d', $row['ejercicio']), 4)
+                    . self::an($periodType, 1)
+                    . self::an(Modelo369Lib::getPeriodNumber($row['periodo']), 2)
+                    . self::num($row['cuotaiva'], 17);
+            }
+
+            $out .= '<T' . $page . '>'
+                . self::an($i > 0 ? 'C' : ' ', 1)
+                . $blocks
+                . self::an('', 17)              // reservado
+                . '</T' . $page . '>';
+        }
+
+        return $out;
+    }
+
+    /**
      * Página totalmente vacía (sólo etiquetas de apertura/cierre y blancos).
+     *
+     * @param string $page número de página (clave de EMPTY_PAGES).
+     *
+     * @return string
      */
     protected static function pageEmpty(string $page): string
     {
@@ -258,6 +362,15 @@ class Modelo369File
 
     /**
      * Página T36901 (Régimen Exterior): datos del declarante + prestaciones de servicios. 1422 pos.
+     *
+     * @param array $declarant datos del declarante.
+     * @param string $year año del ejercicio.
+     * @param string $periodo periodo del plugin.
+     * @param array $chunk filas de la página.
+     * @param string $complementary 'C' si es página complementaria, blanco si no.
+     * @param string $sinActividad '1' si no hay datos.
+     *
+     * @return string
      */
     protected static function pageT36901(array $declarant, string $year, string $periodo, array $chunk, string $complementary, string $sinActividad): string
     {
@@ -283,6 +396,16 @@ class Modelo369File
 
     /**
      * Página T36904 (Régimen Unión): datos del declarante + prestaciones de servicios. 1423 pos.
+     *
+     * @param array $declarant datos del declarante.
+     * @param string $year año del ejercicio.
+     * @param string $periodo periodo del plugin.
+     * @param array $dates fechas del periodo (from y to).
+     * @param array $chunk filas de la página.
+     * @param string $complementary 'C' si es página complementaria, blanco si no.
+     * @param string $sinActividad '1' si no hay datos.
+     *
+     * @return string
      */
     protected static function pageT36904(array $declarant, string $year, string $periodo, array $dates, array $chunk, string $complementary, string $sinActividad): string
     {
@@ -309,6 +432,11 @@ class Modelo369File
 
     /**
      * Página T36905 (Régimen Unión): entregas de bienes desde España. 1211 pos.
+     *
+     * @param array $chunk filas de la página.
+     * @param string $complementary 'C' si es página complementaria, blanco si no.
+     *
+     * @return string
      */
     protected static function pageT36905(array $chunk, string $complementary): string
     {
@@ -321,6 +449,16 @@ class Modelo369File
 
     /**
      * Página T36910 (Régimen Importación): datos del declarante + importaciones de bienes. 1454 pos.
+     *
+     * @param array $declarant datos del declarante.
+     * @param string $year año del ejercicio.
+     * @param string $periodo periodo del plugin.
+     * @param array $dates fechas del periodo (from y to).
+     * @param array $chunk filas de la página.
+     * @param string $complementary 'C' si es página complementaria, blanco si no.
+     * @param string $sinActividad '1' si no hay datos.
+     *
+     * @return string
      */
     protected static function pageT36910(array $declarant, string $year, string $periodo, array $dates, array $chunk, string $complementary, string $sinActividad): string
     {
@@ -350,6 +488,10 @@ class Modelo369File
 
     /**
      * Tipo (%) de IVA: 3 enteros + 2 decimales sin separador (5 pos). 21,00 -> "02100".
+     *
+     * @param float $rate tipo de IVA en porcentaje.
+     *
+     * @return string
      */
     protected static function pct(float $rate): string
     {
