@@ -1,0 +1,80 @@
+{
+    "User": {
+        "como-hacer-el-modelo-369.md": {
+            "title": "Cómo hacer el modelo 369",
+            "title_short": "Modelo 369",
+            "permalink": "como-hacer-el-modelo-369",
+            "ordernum": 100,
+            "imageurl": "Doc/Assets/como-hacer-el-modelo-369/03-resultado-por-pais.png",
+            "icon": "fa-solid fa-globe",
+            "color": "primary",
+            "keywords": "modelo 369, IVA OSS, IOSS, ventanilla única, ventas UE, consumidores finales, autoliquidación, AEAT, fichero TXT, CSV",
+            "controllers": "Modelo369",
+            "visibility": true,
+            "idpublication": 3054
+        },
+        "regimenes-y-periodos-del-modelo-369.md": {
+            "title": "Regímenes y periodos del modelo 369",
+            "title_short": "Regímenes y periodos",
+            "permalink": "regimenes-y-periodos-del-modelo-369",
+            "parent": "como-hacer-el-modelo-369.md",
+            "ordernum": 110,
+            "imageurl": "Doc/Assets/regimenes-y-periodos-del-modelo-369/01-regimen-importacion-y-mes.png",
+            "icon": "fa-solid fa-calendar-days",
+            "color": "primary",
+            "keywords": "modelo 369, régimen de la Unión, OSS, exterior, importación, IOSS, trimestre, mes, periodo, plazo de presentación",
+            "controllers": "Modelo369",
+            "visibility": true
+        },
+        "como-se-calcula-el-modelo-369.md": {
+            "title": "Cómo se calcula el modelo 369",
+            "title_short": "Cómo se calcula",
+            "permalink": "como-se-calcula-el-modelo-369",
+            "parent": "como-hacer-el-modelo-369.md",
+            "ordernum": 120,
+            "imageurl": "Doc/Assets/como-se-calcula-el-modelo-369/01-servicios-prestados-a-alemania.png",
+            "icon": "fa-solid fa-calculator",
+            "color": "primary",
+            "keywords": "modelo 369, cálculo, país del cliente, bienes y servicios, tipo de producto, IVA, empresa, ejercicio, Grecia, Reino Unido",
+            "controllers": "Modelo369",
+            "visibility": true
+        },
+        "fichero-txt-del-modelo-369.md": {
+            "title": "Fichero TXT del modelo 369",
+            "title_short": "Fichero TXT",
+            "permalink": "fichero-txt-del-modelo-369",
+            "parent": "como-hacer-el-modelo-369.md",
+            "ordernum": 130,
+            "imageurl": "Doc/Assets/como-hacer-el-modelo-369/04-botones-de-descarga.png",
+            "icon": "fa-solid fa-file-lines",
+            "color": "primary",
+            "keywords": "modelo 369, fichero TXT, AEAT, presentación electrónica, NRC, tipo de pago, número de operador, sin actividad, datos en blanco",
+            "controllers": "Modelo369",
+            "visibility": true
+        }
+    },
+    "Dev": {
+        "logica-del-calculo-del-modelo-369.md": {
+            "title": "Lógica del cálculo del modelo 369",
+            "title_short": "Lógica del cálculo",
+            "permalink": "logica-del-calculo-del-modelo-369",
+            "ordernum": 200,
+            "icon": "fa-solid fa-globe",
+            "color": "info",
+            "keywords": "modelo 369,oss,ioss,ventanilla única,Modelo369::getData,Modelo369Api,Modelo369File,fichero txt,aeat",
+            "controllers": "Modelo369",
+            "visibility": true
+        },
+        "api-modelo-369.md": {
+            "title": "API REST del modelo 369",
+            "title_short": "API Modelo 369",
+            "permalink": "api-modelo-369",
+            "ordernum": 210,
+            "icon": "fa-solid fa-plug",
+            "color": "info",
+            "keywords": "api,rest,modelo 369,oss,ioss,ventanilla única,aeat,token,curl",
+            "controllers": "ApiModelo369",
+            "visibility": true
+        }
+    }
+}
