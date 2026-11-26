@@ -1,0 +1,3451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" version="3" xml:lang="en">
+	<!-- 
+=== HISTORY===
+    - 3.07      14/09/2021      Version Submitted for Acceptance - SfA. 
+	- 3.06      31/08/2021      Update for SAF-OSS : adding type with ZZ country, Kosovo (XK), MSCONCountryCode_Type used in SAF-OSS, 
+                                MSCountryCodeWithoutGB_Type, currCode_Type, MSCurrCode_Type and RegionalCountryCode_Type     
+	- 3.05		23/09/2020		Version Submitted for Acceptance - SfA - Linked to TS v5.00.
+	- 3.04		17/09/2020		Version Submitted for Review - SfR.	
+	- 3.03		16/07/2020		Moving Isle of Man from "PeculiarCountryCode_EU_Type" to "PeculiarCountryCode_NEU_Type"
+	- 3.02		13/07/2020		Implementation of review comments (Version Submitted for Acceptance - SfA) - Linked to TS v4.00.
+	- 3.01		07/07/2020	 	Assigning XC to Ceuta
+								Assigning XL to Melilla
+								Assigning XI to Northern Ireland
+								Assigning XU to United Kingdom without Northern Ireland
+								Assigning XM to Mount Athos
+								Moving Isle of Man from "PeculiarCountryCode_EU_Type" to "PeculiarCountryCode_NEU_Type"
+								New element created MSIDCountryCode_Type - including all MSs and XI
+	- 3.00      26/03/2020      Implementation of review comments (Version Submitted for Acceptance - SfA).
+	- 2.07      11/03/2020      Alignment of version (Version Submitted for Review - SfR).
+	- 2.02		26/07/2019		Alignment of version.
+	- 2.01		26/06/2019		Alignment of version.
+	- 2.00		-				Alignment of version.
+	- 1.00 		-				First issue of the schema as part of the MOSS Technical Specifications.
+-->
+	<xs:annotation>
+		<xs:documentation xml:lang="en"><![CDATA[
+		This schema defines the iso country codes and currency codes exchanged in the context of the special schemes within the framework of One Stop Shop.
+		]]></xs:documentation>
+	</xs:annotation>
+	<xs:simpleType name="CountryCode_Type">
+		<xs:union memberTypes="CountryCodeExMS_Type MSIDCountryCode_Type PeculiarCountryCode_EU_Type PeculiarCountryCode_NEU_Type"/>
+	</xs:simpleType>
+	<xs:simpleType name="CountryCodeWithUnknown_Type">
+		<xs:union memberTypes="CountryCode_Type CountryUnknown_Type"/>
+	</xs:simpleType>
+	<!-- All ISO codes except MS and VAT Territories (non-VAT territories with ISO codes are included in the list) -->
+	<xs:simpleType name="CountryCodeExMS_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				All ISO codes except MS and VAT Territories (non-VAT territories with ISO codes are included in the list).
+				The appropriate country code from the ISO 3166 two-byte alpha version for the state in which the party concerned is a resident. Omit this only if  no data is available.
+				This list excludes Member States of the European Union.
+				
+				Valid entries are:
+				- AF --  AFGHANISTAN 
+				- AX --  ÅLAND ISLANDS
+				- AL --  ALBANIA 
+				- DZ --  ALGERIA 
+				- AS --  AMERICAN SAMOA 
+				- AD --  ANDORRA 
+				- AO --  ANGOLA 
+				- AI --  ANGUILLA 
+				- AQ --  ANTARCTICA 
+				- AG --  ANTIGUA AND BARBUDA 
+				- AR --  ARGENTINA 
+				- AM --  ARMENIA 
+				- AW --  ARUBA 
+				- AU --  AUSTRALIA 
+				- AZ --  AZERBAIJAN 
+				- BS --  BAHAMAS 
+				- BH --  BAHRAIN 
+				- BD --  BANGLADESH 
+				- BB --  BARBADOS 
+				- BY --  BELARUS 
+				- BZ --  BELIZE 
+				- BJ --  BENIN 
+				- BM --  BERMUDA 
+				- BT --  BHUTAN 
+				- BO --  BOLIVIA 
+				- BA --  BOSNIA AND HERZEGOVINA 
+				- BW --  BOTSWANA 
+				- BV --  BOUVET ISLAND 
+				- BR --  BRAZIL 
+				- IO --  BRITISH INDIAN OCEAN TERRITORY 
+				- BN --  BRUNEI DARUSSALAM 
+				- BF --  BURKINA FASO 
+				- BI --  BURUNDI 
+				- KH --  CAMBODIA 
+				- CM --  CAMEROON 
+				- CA --  CANADA 
+				- CV --  CAPE VERDE 
+				- KY --  CAYMAN ISLANDS 
+				- CF --  CENTRAL AFRICAN REPUBLIC 
+				- TD --  CHAD 
+				- CL --  CHILE 
+				- CN --  CHINA 
+				- CX --  CHRISTMAS ISLAND 
+				- CC --  COCOS (KEELING) ISLANDS 
+				- CO --  COLOMBIA 
+				- KM --  COMOROS 
+				- CG --  CONGO 
+				- CD --  CONGO, THE DEMOCRATIC REPUBLIC OF THE 
+				- CK --  COOK ISLANDS 
+				- CR --  COSTA RICA 
+				- CI --  COTE D'IVOIRE 
+				- CU --  CUBA 
+				- DJ --  DJIBOUTI 
+				- DM --  DOMINICA 
+				- DO --  DOMINICAN REPUBLIC 
+				- EC --  ECUADOR 
+				- EG --  EGYPT 
+				- SV --  EL SALVADOR 
+				- GQ --  EQUATORIAL GUINEA 
+				- ER --  ERITREA 
+				- ET --  ETHIOPIA 
+				- FK --  FALKLAND ISLANDS (MALVINAS) 
+				- FO --  FAROE ISLANDS 
+				- FJ --  FIJI 
+				- GF --  FRENCH GUIANA 
+				- PF --  FRENCH POLYNESIA 
+				- TF --  FRENCH SOUTHERN TERRITORIES 
+				- GA --  GABON 
+				- GM --  GAMBIA 
+				- GE --  GEORGIA 
+				- GH --  GHANA 
+				- GI --  GIBRALTAR 
+				- GL --  GREENLAND 
+				- GD --  GRENADA 
+				- GP --  GUADELOUPE 
+				- GU --  GUAM 
+				- GT --  GUATEMALA 
+				- GG --  GUERNSEY
+				- GN --  GUINEA 
+				- GW --  GUINEA-BISSAU 
+				- GY --  GUYANA 
+				- HT --  HAITI 
+				- HM --  HEARD ISLAND AND MCDONALD ISLANDS 
+				- VA --  HOLY SEE (VATICAN CITY STATE) 
+				- HN --  HONDURAS 
+				- HK --  HONG KONG 
+				- IS --  ICELAND 
+				- IN --  INDIA 
+				- ID --  INDONESIA 
+				- IR --  IRAN, ISLAMIC REPUBLIC OF 
+				- IQ --  IRAQ 
+				- IL --  ISRAEL 
+				- JM --  JAMAICA 
+				- JP --  JAPAN 
+				- JE --	 JERSEY
+				- JO --  JORDAN 
+				- KZ --  KAZAKHSTAN 
+				- KE --  KENYA 
+				- KI --  KIRIBATI 
+				- KP --  KOREA, DEMOCRATIC PEOPLE'S REPUBLIC OF 
+				- KR --  KOREA, REPUBLIC OF 
+				- KW --  KUWAIT 
+				- KG --  KYRGYZSTAN 
+				- LA --  LAO PEOPLE'S DEMOCRATIC REPUBLIC 
+				- LB --  LEBANON 
+				- LS --  LESOTHO 
+				- LR --  LIBERIA 
+				- LY --  LIBYAN ARAB JAMAHIRIYA 
+				- LI --  LIECHTENSTEIN 
+				- MO --  MACAO 
+				- MK --  NORTH MACEDONIA 
+				- MG --  MADAGASCAR 
+				- MW --  MALAWI 
+				- MY --  MALAYSIA 
+				- MV --  MALDIVES 
+				- ML --  MALI 
+				- MH --  MARSHALL ISLANDS 
+				- MQ --  MARTINIQUE 
+				- MR --  MAURITANIA 
+				- MU --  MAURITIUS 
+				- YT --  MAYOTTE 
+				- MX --  MEXICO 
+				- FM --  MICRONESIA, FEDERATED STATES OF
+				- MD --  MOLDOVA, REPUBLIC OF 
+				- MN --  MONGOLIA 
+				- ME --  MONTENEGRO
+				- MS --  MONTSERRAT 
+				- MA --  MOROCCO 
+				- MZ --  MOZAMBIQUE 
+				- MM --  MYANMAR 
+				- NA --  NAMIBIA 
+				- NR --  NAURU 
+				- NP --  NEPAL 
+				- NC --  NEW CALEDONIA 
+				- NZ --  NEW ZEALAND 
+				- NI --  NICARAGUA 
+				- NE --  NIGER 
+				- NG --  NIGERIA 
+				- NU --  NIUE 
+				- NF --  NORFOLK ISLAND 
+				- MP --  NORTHERN MARIANA ISLANDS 
+				- NO --  NORWAY 
+				- OM --  OMAN 
+				- PK --  PAKISTAN 
+				- PW --  PALAU 
+				- PS --  PALESTINIAN TERRITORY, OCCUPIED 
+				- PA --  PANAMA 
+				- PG --  PAPUA NEW GUINEA 
+				- PY --  PARAGUAY 
+				- PE --  PERU 
+				- PH --  PHILIPPINES 
+				- PN --  PITCAIRN 
+				- PR --  PUERTO RICO 
+				- QA --  QATAR 
+				- RE --  REUNION 
+				- RU --  RUSSIAN FEDERATION 
+				- RW --  RWANDA 
+				- BL --  SAINT BARTHÉLEMY
+				- SH --  SAINT HELENA 
+				- KN --  SAINT KITTS AND NEVIS 
+				- LC --  SAINT LUCIA 
+				- MF --  SAINT MARTIN
+				- PM --  SAINT PIERRE AND MIQUELON 
+				- VC --  SAINT VINCENT AND THE GRENADINES 
+				- WS --  SAMOA 
+				- SM --  SAN MARINO 
+				- ST --  SAO TOME AND PRINCIPE 
+				- SA --  SAUDI ARABIA 
+				- SN --  SENEGAL 
+				- RS --  SERBIA
+				- SC --  SEYCHELLES 
+				- SL --  SIERRA LEONE 
+				- SG --  SINGAPORE 
+				- SB --  SOLOMON ISLANDS 
+				- SO --  SOMALIA 
+				- ZA --  SOUTH AFRICA 
+				- GS --  SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS 
+				- SS --  SOUTH SUDAN
+				- LK --  SRI LANKA 
+				- SD --  SUDAN 
+				- SR --  SURINAME 
+				- SJ --  SVALBARD AND JAN MAYEN 
+				- SZ --  SWAZILAND 
+				- CH --  SWITZERLAND 
+				- SY --  SYRIAN ARAB REPUBLIC 
+				- TW --  TAIWAN, PROVINCE OF CHINA 
+				- TJ --  TAJIKISTAN 
+				- TZ --  TANZANIA, UNITED REPUBLIC OF 
+				- TH --  THAILAND 
+				- TL --  TIMOR-LESTE 
+				- TG --  TOGO 
+				- TK --  TOKELAU 
+				- TO --  TONGA 
+				- TT --  TRINIDAD AND TOBAGO 
+				- TN --  TUNISIA 
+				- TR --  TURKEY 
+				- TM --  TURKMENISTAN 
+				- TC --  TURKS AND CAICOS ISLANDS 
+				- TV --  TUVALU 
+				- UG --  UGANDA 
+				- UA --  UKRAINE 
+				- AE --  UNITED ARAB EMIRATES 
+				- US --  UNITED STATES 
+				- UM --  UNITED STATES MINOR OUTLYING ISLANDS 
+				- UY --  URUGUAY 
+				- UZ --  UZBEKISTAN 
+				- VU --  VANUATU 
+				- VE --  VENEZUELA, BOLIVARIAN REPUBLIC OF
+				- VN --  VIET NAM 
+				- VG --  VIRGIN ISLANDS, BRITISH 
+				- VI --  VIRGIN ISLANDS, U.S. 
+				- WF --  WALLIS AND FUTUNA 
+				- EH --  WESTERN SAHARA 
+				- YE --  YEMEN 
+				- ZM --  ZAMBIA 
+				- ZW --  ZIMBABWE 
+				- IC --  CANARY ISLANDS
+				- CW --  CURACAO
+				- SX --  SAINT MARTIN (DUTCH PART)
+				- BQ --  BONAIRE, SAINT EUSTATIUS AND SABA
+				- GB --  GREAT BRITAIN
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AF"/>
+			<xs:enumeration value="AX"/>
+			<xs:enumeration value="AL"/>
+			<xs:enumeration value="DZ"/>
+			<xs:enumeration value="AS"/>
+			<xs:enumeration value="AD"/>
+			<xs:enumeration value="AO"/>
+			<xs:enumeration value="AI"/>
+			<xs:enumeration value="AQ"/>
+			<xs:enumeration value="AG"/>
+			<xs:enumeration value="AR"/>
+			<xs:enumeration value="AM"/>
+			<xs:enumeration value="AW"/>
+			<xs:enumeration value="AU"/>
+			<xs:enumeration value="AZ"/>
+			<xs:enumeration value="BS"/>
+			<xs:enumeration value="BH"/>
+			<xs:enumeration value="BD"/>
+			<xs:enumeration value="BB"/>
+			<xs:enumeration value="BY"/>
+			<xs:enumeration value="BZ"/>
+			<xs:enumeration value="BJ"/>
+			<xs:enumeration value="BM"/>
+			<xs:enumeration value="BT"/>
+			<xs:enumeration value="BO"/>
+			<xs:enumeration value="BA"/>
+			<xs:enumeration value="BW"/>
+			<xs:enumeration value="BV"/>
+			<xs:enumeration value="BR"/>
+			<xs:enumeration value="IO"/>
+			<xs:enumeration value="BN"/>
+			<xs:enumeration value="BF"/>
+			<xs:enumeration value="BI"/>
+			<xs:enumeration value="KH"/>
+			<xs:enumeration value="CM"/>
+			<xs:enumeration value="CA"/>
+			<xs:enumeration value="CV"/>
+			<xs:enumeration value="KY"/>
+			<xs:enumeration value="CF"/>
+			<xs:enumeration value="TD"/>
+			<xs:enumeration value="CL"/>
+			<xs:enumeration value="CN"/>
+			<xs:enumeration value="CX"/>
+			<xs:enumeration value="CC"/>
+			<xs:enumeration value="CO"/>
+			<xs:enumeration value="KM"/>
+			<xs:enumeration value="CG"/>
+			<xs:enumeration value="CD"/>
+			<xs:enumeration value="CK"/>
+			<xs:enumeration value="CR"/>
+			<xs:enumeration value="CI"/>
+			<xs:enumeration value="CU"/>
+			<xs:enumeration value="DJ"/>
+			<xs:enumeration value="DM"/>
+			<xs:enumeration value="DO"/>
+			<xs:enumeration value="EC"/>
+			<xs:enumeration value="EG"/>
+			<xs:enumeration value="SV"/>
+			<xs:enumeration value="GQ"/>
+			<xs:enumeration value="ER"/>
+			<xs:enumeration value="ET"/>
+			<xs:enumeration value="FK"/>
+			<xs:enumeration value="FO"/>
+			<xs:enumeration value="FJ"/>
+			<xs:enumeration value="GF"/>
+			<xs:enumeration value="PF"/>
+			<xs:enumeration value="TF"/>
+			<xs:enumeration value="GA"/>
+			<xs:enumeration value="GM"/>
+			<xs:enumeration value="GE"/>
+			<xs:enumeration value="GH"/>
+			<xs:enumeration value="GI"/>
+			<xs:enumeration value="GL"/>
+			<xs:enumeration value="GD"/>
+			<xs:enumeration value="GP"/>
+			<xs:enumeration value="GU"/>
+			<xs:enumeration value="GT"/>
+			<xs:enumeration value="GG"/>
+			<xs:enumeration value="GN"/>
+			<xs:enumeration value="GW"/>
+			<xs:enumeration value="GY"/>
+			<xs:enumeration value="HT"/>
+			<xs:enumeration value="HM"/>
+			<xs:enumeration value="VA"/>
+			<xs:enumeration value="HN"/>
+			<xs:enumeration value="HK"/>
+			<xs:enumeration value="IS"/>
+			<xs:enumeration value="IN"/>
+			<xs:enumeration value="ID"/>
+			<xs:enumeration value="IR"/>
+			<xs:enumeration value="IQ"/>
+			<xs:enumeration value="IL"/>
+			<xs:enumeration value="JM"/>
+			<xs:enumeration value="JP"/>
+			<xs:enumeration value="JE"/>
+			<xs:enumeration value="JO"/>
+			<xs:enumeration value="KZ"/>
+			<xs:enumeration value="KE"/>
+			<xs:enumeration value="KI"/>
+			<xs:enumeration value="KP"/>
+			<xs:enumeration value="KR"/>
+			<xs:enumeration value="KW"/>
+			<xs:enumeration value="KG"/>
+			<xs:enumeration value="LA"/>
+			<xs:enumeration value="LB"/>
+			<xs:enumeration value="LS"/>
+			<xs:enumeration value="LR"/>
+			<xs:enumeration value="LY"/>
+			<xs:enumeration value="LI"/>
+			<xs:enumeration value="MO"/>
+			<xs:enumeration value="MK"/>
+			<xs:enumeration value="MG"/>
+			<xs:enumeration value="MW"/>
+			<xs:enumeration value="MY"/>
+			<xs:enumeration value="MV"/>
+			<xs:enumeration value="ML"/>
+			<xs:enumeration value="MH"/>
+			<xs:enumeration value="MQ"/>
+			<xs:enumeration value="MR"/>
+			<xs:enumeration value="MU"/>
+			<xs:enumeration value="YT"/>
+			<xs:enumeration value="MX"/>
+			<xs:enumeration value="FM"/>
+			<xs:enumeration value="MD"/>
+			<xs:enumeration value="MN"/>
+			<xs:enumeration value="ME"/>
+			<xs:enumeration value="MS"/>
+			<xs:enumeration value="MA"/>
+			<xs:enumeration value="MZ"/>
+			<xs:enumeration value="MM"/>
+			<xs:enumeration value="NA"/>
+			<xs:enumeration value="NR"/>
+			<xs:enumeration value="NP"/>
+			<xs:enumeration value="NC"/>
+			<xs:enumeration value="NZ"/>
+			<xs:enumeration value="NI"/>
+			<xs:enumeration value="NE"/>
+			<xs:enumeration value="NG"/>
+			<xs:enumeration value="NU"/>
+			<xs:enumeration value="NF"/>
+			<xs:enumeration value="MP"/>
+			<xs:enumeration value="NO"/>
+			<xs:enumeration value="OM"/>
+			<xs:enumeration value="PK"/>
+			<xs:enumeration value="PW"/>
+			<xs:enumeration value="PS"/>
+			<xs:enumeration value="PA"/>
+			<xs:enumeration value="PG"/>
+			<xs:enumeration value="PY"/>
+			<xs:enumeration value="PE"/>
+			<xs:enumeration value="PH"/>
+			<xs:enumeration value="PN"/>
+			<xs:enumeration value="PR"/>
+			<xs:enumeration value="QA"/>
+			<xs:enumeration value="RE"/>
+			<xs:enumeration value="RU"/>
+			<xs:enumeration value="RW"/>
+			<xs:enumeration value="BL"/>
+			<xs:enumeration value="SH"/>
+			<xs:enumeration value="KN"/>
+			<xs:enumeration value="LC"/>
+			<xs:enumeration value="MF"/>
+			<xs:enumeration value="PM"/>
+			<xs:enumeration value="VC"/>
+			<xs:enumeration value="WS"/>
+			<xs:enumeration value="SM"/>
+			<xs:enumeration value="ST"/>
+			<xs:enumeration value="SA"/>
+			<xs:enumeration value="SN"/>
+			<xs:enumeration value="RS"/>
+			<xs:enumeration value="SC"/>
+			<xs:enumeration value="SL"/>
+			<xs:enumeration value="SG"/>
+			<xs:enumeration value="SB"/>
+			<xs:enumeration value="SO"/>
+			<xs:enumeration value="ZA"/>
+			<xs:enumeration value="GS"/>
+			<xs:enumeration value="SS"/>
+			<xs:enumeration value="LK"/>
+			<xs:enumeration value="SD"/>
+			<xs:enumeration value="SR"/>
+			<xs:enumeration value="SJ"/>
+			<xs:enumeration value="SZ"/>
+			<xs:enumeration value="CH"/>
+			<xs:enumeration value="SY"/>
+			<xs:enumeration value="TW"/>
+			<xs:enumeration value="TJ"/>
+			<xs:enumeration value="TZ"/>
+			<xs:enumeration value="TH"/>
+			<xs:enumeration value="TL"/>
+			<xs:enumeration value="TG"/>
+			<xs:enumeration value="TK"/>
+			<xs:enumeration value="TO"/>
+			<xs:enumeration value="TT"/>
+			<xs:enumeration value="TN"/>
+			<xs:enumeration value="TR"/>
+			<xs:enumeration value="TM"/>
+			<xs:enumeration value="TC"/>
+			<xs:enumeration value="TV"/>
+			<xs:enumeration value="UG"/>
+			<xs:enumeration value="UA"/>
+			<xs:enumeration value="AE"/>
+			<xs:enumeration value="US"/>
+			<xs:enumeration value="UM"/>
+			<xs:enumeration value="UY"/>
+			<xs:enumeration value="UZ"/>
+			<xs:enumeration value="VU"/>
+			<xs:enumeration value="VE"/>
+			<xs:enumeration value="VN"/>
+			<xs:enumeration value="VG"/>
+			<xs:enumeration value="VI"/>
+			<xs:enumeration value="WF"/>
+			<xs:enumeration value="EH"/>
+			<xs:enumeration value="YE"/>
+			<xs:enumeration value="ZM"/>
+			<xs:enumeration value="ZW"/>
+			<xs:enumeration value="IC"/>
+			<xs:enumeration value="CW"/>
+			<xs:enumeration value="SX"/>
+			<xs:enumeration value="BQ"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- List of the MS codes compliant with ISO-3166-1 alpha 2 standard (except for Greece which uses 'EL'). -->
+	<xs:simpleType name="MSCountryCode_Type">
+		<xs:annotation>
+			<xs:documentation>List of the MS codes compliant with ISO-3166-1 alpha 2 standard (except for Greece which uses 'EL'). 
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AT"/>
+			<xs:enumeration value="BE"/>
+			<xs:enumeration value="BG"/>
+			<xs:enumeration value="CY"/>
+			<xs:enumeration value="CZ"/>
+			<xs:enumeration value="DK"/>
+			<xs:enumeration value="EE"/>
+			<xs:enumeration value="FI"/>
+			<xs:enumeration value="FR"/>
+			<xs:enumeration value="DE"/>
+			<xs:enumeration value="EL"/>
+			<xs:enumeration value="HU"/>
+			<xs:enumeration value="HR"/>
+			<xs:enumeration value="IE"/>
+			<xs:enumeration value="IT"/>
+			<xs:enumeration value="LV"/>
+			<xs:enumeration value="LT"/>
+			<xs:enumeration value="LU"/>
+			<xs:enumeration value="MT"/>
+			<xs:enumeration value="NL"/>
+			<xs:enumeration value="PL"/>
+			<xs:enumeration value="PT"/>
+			<xs:enumeration value="RO"/>
+			<xs:enumeration value="SK"/>
+			<xs:enumeration value="SI"/>
+			<xs:enumeration value="ES"/>
+			<xs:enumeration value="SE"/>
+			<xs:enumeration value="GB"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- List of the MS codes compliant with ISO-3166-1 alpha 2 standard (except for Greece which uses 'EL'), without GB. -->
+	<xs:simpleType name="MSCountryCodeWithoutGB_Type">
+		<xs:annotation>
+			<xs:documentation>List of the MS codes compliant with ISO-3166-1 alpha 2 standard (except for Greece which uses 'EL'), without GB. 
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AT"/>
+			<xs:enumeration value="BE"/>
+			<xs:enumeration value="BG"/>
+			<xs:enumeration value="CY"/>
+			<xs:enumeration value="CZ"/>
+			<xs:enumeration value="DK"/>
+			<xs:enumeration value="EE"/>
+			<xs:enumeration value="FI"/>
+			<xs:enumeration value="FR"/>
+			<xs:enumeration value="DE"/>
+			<xs:enumeration value="EL"/>
+			<xs:enumeration value="HU"/>
+			<xs:enumeration value="HR"/>
+			<xs:enumeration value="IE"/>
+			<xs:enumeration value="IT"/>
+			<xs:enumeration value="LV"/>
+			<xs:enumeration value="LT"/>
+			<xs:enumeration value="LU"/>
+			<xs:enumeration value="MT"/>
+			<xs:enumeration value="NL"/>
+			<xs:enumeration value="PL"/>
+			<xs:enumeration value="PT"/>
+			<xs:enumeration value="RO"/>
+			<xs:enumeration value="SK"/>
+			<xs:enumeration value="SI"/>
+			<xs:enumeration value="ES"/>
+			<xs:enumeration value="SE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- Countries of non-VAT territories used for VATID - MS and XI (non ISO codes for EL) -->
+	<xs:simpleType name="NonMSCountryCode_Type">
+		<xs:annotation>
+			<xs:documentation>List of the countries of non-VAT territories that have a special regime. These non-EU country codes are used for VATID.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="XI"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- MSID codes used for VATID - MS (non ISO codes for EL) and countries with special regime -->
+	<xs:simpleType name="MSIDCountryCode_Type">
+		<xs:annotation>
+			<xs:documentation>List of the MSID code used for VATID - MS and XI (non ISO codes for EL).
+			</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="MSCountryCode_Type NonMSCountryCode_Type"/>
+	</xs:simpleType>
+	<!-- MSCON codes used for SAF-OSS - MS (non ISO codes for EL) and countries with special regime (without GB) -->
+	<xs:simpleType name="MSCONCountryCode_Type">
+		<xs:annotation>
+			<xs:documentation>List of the MSID code used for VATID - MS and XI (non ISO codes for EL).
+			</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="MSCountryCodeWithoutGB_Type NonMSCountryCode_Type"/>
+	</xs:simpleType>
+	<xs:simpleType name="PeculiarCountryCode_EU_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Country Codes of VAT territories that are within the ISO standard.
+				Monaco (MC) is not a member state but establishments there are treated as establishments in France (FR)
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MC"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PeculiarCountryCode_NEU_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Country codes of non-VAT territories that are not within the ISO standard (namely XX codes).
+				There are no ISO codes for Heligoland (DE), Buesingen (DE), Mount Athos (EL), Campione d'Italia (I), Lake Lugano (I), Livigno (I), Alderney (GB),  Sark (GB), Ceuta (ES), Melilla (ES), Isle of Man (IM), United Kingdom without Northern Ireland and Kosovo. For these territories, the following supplementary codes will be added (in the same order): XA, XB, XM, XD, XE, XF, XG, XH, XC, XL, IM, XU, XK.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="XA"/>
+			<xs:enumeration value="XB"/>
+			<xs:enumeration value="XM"/>
+			<xs:enumeration value="XD"/>
+			<xs:enumeration value="XE"/>
+			<xs:enumeration value="XF"/>
+			<xs:enumeration value="XG"/>
+			<xs:enumeration value="XH"/>
+			<xs:enumeration value="XC"/>
+			<xs:enumeration value="XL"/>
+			<xs:enumeration value="IM"/>
+			<xs:enumeration value="XU"/>
+			<xs:enumeration value="XK"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryUnknown_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Code "ZZ" is used for "unknown". This code can only be used for the Country of the Billing Address.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ZZ"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--  ISO 4217 alpha 3 Currency Code -->
+	<xs:simpleType name="currCode_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+			The appropriate currency code from the ISO 4217 three-byte alpha version for the currency in which a monetary amount is expressed.
+Valid entries are:
+AED United Arab Emirates, Dirhams 
+AFN Afghanistan, Afghanis 
+ALL Albania, Leke 
+AMD Armenia, Drams 
+ANG Netherlands Antilles, Guilders 
+AOA Angola, Kwanza 
+ARS Argentina, Pesos 
+AUD Australia, Dollars 
+AWG Aruba, Guilders 
+AZN Azerbaijan, Manats 
+BAM Bosnia and Herzegovina, Convertible Marka 
+BBD Barbados, Dollars 
+BDT Bangladesh, Taka 
+BGN Bulgaria, Leva 
+BHD Bahrain, Dinars 
+BIF Burundi, Francs 
+BMD Bermuda, Dollars 
+BND Brunei Darussalam, Dollars 
+BOB Bolivia, Bolivianos 
+BOV Bolivia, Mvdol
+BRL Brazil, Brazil Real 
+BSD Bahamas, Dollars 
+BTN Bhutan, Ngultrum 
+BWP Botswana, Pulas 
+BYN Belarus, Rubles 
+BYR Belarus, Rubles (Historic use)
+BZD Belize, Dollars 
+CAD Canada, Dollars 
+CDF Congo/Kinshasa, Congolese Francs 
+CHE Switzerland, WIR Euro
+CHF Switzerland, Swiss Francs 
+CHW Switzerland, WIR Francs 
+CLF Chile, Unidades de fomento 
+CLP Chile, Pesos 
+CNY China, Yuan Renminbi 
+COP Colombia, Pesos 
+COU Colombia, Unidad de Valor Real
+CRC Costa Rica, Colones 
+CUC Cuba, Convertible Pesos 
+CUP Cuba, Pesos 
+CVE Cape Verde, Escudos 
+CZK Czechia, Koruny 
+DJF Djibouti, Francs 
+DKK Denmark, Kroner 
+DOP Dominican Republic, Pesos 
+DZD Algeria, Algeria Dinars 
+EGP Egypt, Pounds 
+ERN Eritrea, Nakfa 
+ETB Ethiopia, Birr 
+EUR Euro Member Countries, Euro 
+FJD Fiji, Dollars 
+FKP Falkland Islands (Malvinas), Pounds 
+GBP United Kingdom, Pounds 
+GEL Georgia, Lari 
+GHS Ghana, Cedis 
+GIP Gibraltar, Pounds 
+GMD Gambia, Dalasi 
+GNF Guinea, Francs 
+GTQ Guatemala, Quetzales 
+GYD Guyana, Dollars 
+HKD Hong Kong, Dollars 
+HNL Honduras, Lempiras 
+HRK Croatia, Kuna
+HTG Haiti, Gourdes 
+HUF Hungary, Forint 
+IDR Indonesia, Rupiahs 
+ILS Israel, New Shekels 
+INR India, Rupees 
+IQD Iraq, Dinars 
+IRR Iran, Rials 
+ISK Iceland, Kronur  
+JMD Jamaica, Dollars 
+JOD Jordan, Dinars 
+JPY Japan, Yen 
+KES Kenya, Shillings 
+KGS Kyrgyzstan, Soms 
+KHR Cambodia, Riels 
+KMF Comoros, Francs 
+KPW Korea (North), Won 
+KRW Korea (South), Won 
+KWD Kuwait, Dinars 
+KYD Cayman Islands, Dollars 
+KZT Kazakstan, Tenge 
+LAK Laos, Kips 
+LBP Lebanon, Pounds 
+LKR Sri Lanka, Rupees 
+LRD Liberia, Dollars 
+LSL Lesotho, Maloti 
+LYD Libya, Dinars 
+MAD Morocco, Dirhams 
+MDL Moldova, Lei 
+MGA Madagascar, Malagasy Ariary 
+MKD North Macedonia, Denars 
+MMK Myanmar (Burma), Kyats 
+MNT Mongolia, Tugriks 
+MOP Macau, Patacas 
+MRU Mauritania, Ouguiyas 
+MTL Malta, Liri 
+MUR Mauritius, Rupees 
+MVR Maldives (Maldive Islands), Rufiyaa 
+MWK Malawi, Kwachas 
+MXN Mexico, Pesos 
+MXV Mexico, Mexican Unidad de Inversion
+MYR Malaysia, Ringgits 
+MZN Mozambique, Meticais 
+NAD Namibia, Dollars 
+NGN Nigeria, Nairas 
+NIO Nicaragua, Gold Cordobas 
+NOK Norway, Krone 
+NPR Nepal, Nepal Rupees 
+NZD New Zealand, Dollars 
+OMR Oman, Rials 
+PAB Panama, Balboa 
+PEN Peru, Nuevos Soles 
+PGK Papua New Guinea, Kina 
+PHP Philippines, Pesos 
+PKR Pakistan, Rupees 
+PLN Poland, Zlotych 
+PYG Paraguay, Guarani 
+QAR Qatar, Rials 
+RON Romania, New Lei 
+RSD Serbian Dinar
+RUB Russia, Rubles 
+RWF Rwanda, Rwanda Francs 
+SAR Saudi Arabia, Riyals 
+SBD Solomon Islands, Dollars 
+SCR Seychelles, Rupees 
+SDG Sudan, Dinars 
+SEK Sweden, Kronor 
+SGD Singapore, Dollars 
+SHP Saint Helena, Pounds 
+SLL Sierra Leone, Leones 
+SOS Somalia, Shillings 
+SRD Suriname, Dollar 
+SSP South Sudan, Pound
+STN São Tome and Principe, Dobras 
+SVC El Salvador, Colones 
+SYP Syria, Pounds 
+SZL Swaziland, Emalangeni 
+THB Thailand, Baht 
+TJS Tajikistan, Somoni 
+TMT Turkmenistan, Manats 
+TND Tunisia, Dinars 
+TOP Tonga, Pa'anga 
+TRY Turkey, Liras 
+TTD Trinidad and Tobago, Dollars 
+TWD Taiwan, New Dollars 
+TZS Tanzania, Shillings 
+UAH Ukraine, Hryvnia 
+UGX Uganda, Shillings 
+USD United States of America, Dollars 
+USN United States of America, Dollars (Next day)
+UYI Uruguay, Peso en Unidades 
+UYU Uruguay, Pesos 
+UYW Uruguayn Unidad Previsiional
+UZS Uzbekistan, Sums 
+VES Venezuela, Bolivares 
+VND Viet Nam, Dong 
+VUV Vanuatu, Vatu 
+WST Samoa, Tala 
+XAF Communauté Financière Africaine BEAC, Francs 
+XCD East Caribbean Dollars 
+XOF Communauté Financière Africaine BCEAO, Francs 
+XPD Palladium Ounces 
+XPF Comptoirs Français du Pacifique Francs 
+YER Yemen, Rials 
+ZAR South Africa, Rand 
+ZMW Zambia, Kwacha 
+ZWL Zimbabwe, Zimbabwe Dollars 
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AED"/>
+			<xs:enumeration value="AFN"/>
+			<xs:enumeration value="ALL"/>
+			<xs:enumeration value="AMD"/>
+			<xs:enumeration value="ANG"/>
+			<xs:enumeration value="AOA"/>
+			<xs:enumeration value="ARS"/>
+			<xs:enumeration value="AUD"/>
+			<xs:enumeration value="AWG"/>
+			<xs:enumeration value="AZN"/>
+			<xs:enumeration value="BAM"/>
+			<xs:enumeration value="BBD"/>
+			<xs:enumeration value="BDT"/>
+			<xs:enumeration value="BGN"/>
+			<xs:enumeration value="BHD"/>
+			<xs:enumeration value="BIF"/>
+			<xs:enumeration value="BMD"/>
+			<xs:enumeration value="BND"/>
+			<xs:enumeration value="BOB"/>
+			<xs:enumeration value="BOV"/>
+			<xs:enumeration value="BRL"/>
+			<xs:enumeration value="BSD"/>
+			<xs:enumeration value="BTN"/>
+			<xs:enumeration value="BWP"/>
+			<xs:enumeration value="BYN"/>
+			<xs:enumeration value="BYR"/>
+			<xs:enumeration value="BZD"/>
+			<xs:enumeration value="CAD"/>
+			<xs:enumeration value="CDF"/>
+			<xs:enumeration value="CHE"/>
+			<xs:enumeration value="CHF"/>
+			<xs:enumeration value="CHW"/>
+			<xs:enumeration value="CLF"/>
+			<xs:enumeration value="CLP"/>
+			<xs:enumeration value="CNY"/>
+			<xs:enumeration value="COP"/>
+			<xs:enumeration value="COU"/>
+			<xs:enumeration value="CRC"/>
+			<xs:enumeration value="CUC"/>
+			<xs:enumeration value="CUP"/>
+			<xs:enumeration value="CVE"/>
+			<xs:enumeration value="CZK"/>
+			<xs:enumeration value="DJF"/>
+			<xs:enumeration value="DKK"/>
+			<xs:enumeration value="DOP"/>
+			<xs:enumeration value="DZD"/>
+			<xs:enumeration value="EGP"/>
+			<xs:enumeration value="ERN"/>
+			<xs:enumeration value="ETB"/>
+			<xs:enumeration value="EUR"/>
+			<xs:enumeration value="FJD"/>
+			<xs:enumeration value="FKP"/>
+			<xs:enumeration value="GBP"/>
+			<xs:enumeration value="GEL"/>
+			<xs:enumeration value="GHS"/>
+			<xs:enumeration value="GIP"/>
+			<xs:enumeration value="GMD"/>
+			<xs:enumeration value="GNF"/>
+			<xs:enumeration value="GTQ"/>
+			<xs:enumeration value="GYD"/>
+			<xs:enumeration value="HKD"/>
+			<xs:enumeration value="HNL"/>
+			<xs:enumeration value="HRK"/>
+			<xs:enumeration value="HTG"/>
+			<xs:enumeration value="HUF"/>
+			<xs:enumeration value="IDR"/>
+			<xs:enumeration value="ILS"/>
+			<xs:enumeration value="INR"/>
+			<xs:enumeration value="IQD"/>
+			<xs:enumeration value="IRR"/>
+			<xs:enumeration value="ISK"/>
+			<xs:enumeration value="JMD"/>
+			<xs:enumeration value="JOD"/>
+			<xs:enumeration value="JPY"/>
+			<xs:enumeration value="KES"/>
+			<xs:enumeration value="KGS"/>
+			<xs:enumeration value="KHR"/>
+			<xs:enumeration value="KMF"/>
+			<xs:enumeration value="KPW"/>
+			<xs:enumeration value="KRW"/>
+			<xs:enumeration value="KWD"/>
+			<xs:enumeration value="KYD"/>
+			<xs:enumeration value="KZT"/>
+			<xs:enumeration value="LAK"/>
+			<xs:enumeration value="LBP"/>
+			<xs:enumeration value="LKR"/>
+			<xs:enumeration value="LRD"/>
+			<xs:enumeration value="LSL"/>
+			<xs:enumeration value="LYD"/>
+			<xs:enumeration value="MAD"/>
+			<xs:enumeration value="MDL"/>
+			<xs:enumeration value="MGA"/>
+			<xs:enumeration value="MKD"/>
+			<xs:enumeration value="MMK"/>
+			<xs:enumeration value="MNT"/>
+			<xs:enumeration value="MOP"/>
+			<xs:enumeration value="MRU"/>
+			<xs:enumeration value="MUR"/>
+			<xs:enumeration value="MVR"/>
+			<xs:enumeration value="MWK"/>
+			<xs:enumeration value="MXN"/>
+			<xs:enumeration value="MXV"/>
+			<xs:enumeration value="MYR"/>
+			<xs:enumeration value="MZN"/>
+			<xs:enumeration value="NAD"/>
+			<xs:enumeration value="NGN"/>
+			<xs:enumeration value="NIO"/>
+			<xs:enumeration value="NOK"/>
+			<xs:enumeration value="NPR"/>
+			<xs:enumeration value="NZD"/>
+			<xs:enumeration value="OMR"/>
+			<xs:enumeration value="PAB"/>
+			<xs:enumeration value="PEN"/>
+			<xs:enumeration value="PGK"/>
+			<xs:enumeration value="PHP"/>
+			<xs:enumeration value="PKR"/>
+			<xs:enumeration value="PLN"/>
+			<xs:enumeration value="PYG"/>
+			<xs:enumeration value="QAR"/>
+			<xs:enumeration value="RON"/>
+			<xs:enumeration value="RSD"/>
+			<xs:enumeration value="RUB"/>
+			<xs:enumeration value="RWF"/>
+			<xs:enumeration value="SAR"/>
+			<xs:enumeration value="SBD"/>
+			<xs:enumeration value="SCR"/>
+			<xs:enumeration value="SDG"/>
+			<xs:enumeration value="SEK"/>
+			<xs:enumeration value="SGD"/>
+			<xs:enumeration value="SHP"/>
+			<xs:enumeration value="SLL"/>
+			<xs:enumeration value="SOS"/>
+			<xs:enumeration value="SRD"/>
+			<xs:enumeration value="SSP"/>
+			<xs:enumeration value="STN"/>
+			<xs:enumeration value="SVC"/>
+			<xs:enumeration value="SYP"/>
+			<xs:enumeration value="SZL"/>
+			<xs:enumeration value="THB"/>
+			<xs:enumeration value="TJS"/>
+			<xs:enumeration value="TMT"/>
+			<xs:enumeration value="TND"/>
+			<xs:enumeration value="TOP"/>
+			<xs:enumeration value="TRY"/>
+			<xs:enumeration value="TTD"/>
+			<xs:enumeration value="TWD"/>
+			<xs:enumeration value="TZS"/>
+			<xs:enumeration value="UAH"/>
+			<xs:enumeration value="UGX"/>
+			<xs:enumeration value="USD"/>
+			<xs:enumeration value="USN"/>
+			<xs:enumeration value="UYI"/>
+			<xs:enumeration value="UYU"/>
+			<xs:enumeration value="UYW"/>
+			<xs:enumeration value="UZS"/>
+			<xs:enumeration value="VES"/>
+			<xs:enumeration value="VND"/>
+			<xs:enumeration value="VUV"/>
+			<xs:enumeration value="WST"/>
+			<xs:enumeration value="XAF"/>
+			<xs:enumeration value="XCD"/>
+			<xs:enumeration value="XOF"/>
+			<xs:enumeration value="XPD"/>
+			<xs:enumeration value="XPF"/>
+			<xs:enumeration value="YER"/>
+			<xs:enumeration value="ZAR"/>
+			<xs:enumeration value="ZMW"/>
+			<xs:enumeration value="ZWL"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MSCurrCode_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+			The appropriate currency code from the ISO 4217 three-byte alpha version for the currency in which a monetary amount is expressed. Currency codes are limited to those of Member States.
+Valid entries are:
+BGN Bulgaria, Leva 
+CZK Czechia, Koruny 
+DKK Denmark, Kroner 
+EUR Euro Member Countries, Euro 
+GBP United Kingdom, Pounds 
+HUF Hungary, Forint 
+HRK Croatia, Kuna 
+PLN Poland, Zlotych 
+RON Romania, New Lei 
+SEK Sweden, Kronor 
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BGN"/>
+			<xs:enumeration value="CZK"/>
+			<xs:enumeration value="DKK"/>
+			<xs:enumeration value="EUR"/>
+			<xs:enumeration value="GBP"/>
+			<xs:enumeration value="HUF"/>
+			<xs:enumeration value="HRK"/>
+			<xs:enumeration value="PLN"/>
+			<xs:enumeration value="RON"/>
+			<xs:enumeration value="SEK"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RegionalCountryCode_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				The appropriate regional (region, canton, province, département, etc.)country code from the ISO 3166-2. 				
+				Valid entries are:
+				AT AUSTRIA	
+					AT-1  Burgenland
+					AT-2  Kärnten
+					AT-3  Niederösterreich
+					AT-4  Oberösterreich
+					AT-5  Salzburg
+					AT-6  Steiermark
+					AT-7  Tirol
+					AT-8  Vorarlberg
+					AT-9  Wien
+				BE BELGIUM	  
+					BE-VAN  Antwerpen
+					BE-WBR  Brabant wallon
+					BE-BRU  Brussels Hoofdstedelijk Gewest
+					BE-WHT  Hainaut
+					BE-VLI  Limburg
+					BE-WLG  Liège
+					BE-WLX  Luxembourg
+					BE-WNA  Namur
+					BE-VOV  Oost-Vlaanderen
+					BE-VLG  Vlaams Gewest
+					BE-VBR  Vlaams-Brabant
+					BE-VWV  West-Vlaanderen
+					BE-WAL  wallonne, Région
+				BG BULGARIA	  
+					BG-01  Blagoevgrad
+					BG-02  Burgas
+					BG-08  Dobrich
+					BG-07  Gabrovo
+					BG-26  Haskovo
+					BG-09  Kardzhali
+					BG-10  Kyustendil
+					BG-11  Lovech
+					BG-12  Montana
+					BG-13  Pazardzhik
+					BG-14  Pernik
+					BG-15  Pleven
+					BG-16  Plovdiv
+					BG-17  Razgrad
+					BG-18  Ruse
+					BG-27  Shumen
+					BG-19  Silistra
+					BG-20  Sliven
+					BG-21  Smolyan
+					BG-23  Sofia
+					BG-22  Sofia (stolitsa)
+					BG-24  Stara Zagora
+					BG-25  Targovishte
+					BG-03  Varna
+					BG-04  Veliko Tarnovo
+					BG-05  Vidin
+					BG-06  Vratsa
+					BG-28  Yambol
+				CY CYPRUS	  
+					CY-01  Lefkosia
+					CY-02  Lemesos
+					CY-03  Larnaka
+					CY-04  Ammochostos
+					CY-05  Pafos
+					CY-06  Keryneia
+				CZ CZECHIA	  
+					CZ-201  Benešov
+					CZ-202  Beroun
+					CZ-641  Blansko
+					CZ-642  Brno-město
+					CZ-643  Brno-venkov
+					CZ-801  Bruntál
+					CZ-644  Břeclav
+					CZ-411  Cheb
+					CZ-422  Chomutov
+					CZ-531  Chrudim
+					CZ-321  Domažlice
+					CZ-421  Děčín
+					CZ-802  Frýdek-Místek
+					CZ-631  Havlíčkův Brod
+					CZ-645  Hodonín
+					CZ-521  Hradec Králové
+					CZ-512  Jablonec nad Nisou
+					CZ-711  Jeseník
+					CZ-632  Jihlava
+					CZ-64  Jihomoravský kraj
+					CZ-31  Jihočeský kraj
+					CZ-313  Jindřichův Hradec
+					CZ-522  Jičín
+					CZ-41  Karlovarský kraj
+					CZ-412  Karlovy Vary
+					CZ-803  Karviná
+					CZ-203  Kladno
+					CZ-322  Klatovy
+					CZ-204  Kolín
+					CZ-63  Kraj Vysočina
+					CZ-721  Kroměříž
+					CZ-52  Královéhradecký kraj
+					CZ-205  Kutná Hora
+					CZ-513  Liberec
+					CZ-51  Liberecký kraj
+					CZ-423  Litoměřice
+					CZ-424  Louny
+					CZ-207  Mladá Boleslav
+					CZ-80  Moravskoslezský kraj
+					CZ-425  Most
+					CZ-206  Mělník
+					CZ-804  Nový Jičín
+					CZ-208  Nymburk
+					CZ-523  Náchod
+					CZ-712  Olomouc
+					CZ-71  Olomoucký kraj
+					CZ-805  Opava
+					CZ-806  Ostrava-město
+					CZ-532  Pardubice
+					CZ-53  Pardubický kraj
+					CZ-633  Pelhřimov
+					CZ-324  Plzeň-jih
+					CZ-323  Plzeň-město
+					CZ-325  Plzeň-sever
+					CZ-32  Plzeňský kraj
+					CZ-315  Prachatice
+					CZ-10  Praha, Hlavní město
+					CZ-209  Praha-východ
+					CZ-20A  Praha-západ
+					CZ-713  Prostějov
+					CZ-314  Písek
+					CZ-714  Přerov
+					CZ-20B  Příbram
+					CZ-20C  Rakovník
+					CZ-326  Rokycany
+					CZ-524  Rychnov nad Kněžnou
+					CZ-514  Semily
+					CZ-413  Sokolov
+					CZ-316  Strakonice
+					CZ-20  Středočeský kraj
+					CZ-533  Svitavy
+					CZ-327  Tachov
+					CZ-426  Teplice
+					CZ-525  Trutnov
+					CZ-317  Tábor
+					CZ-634  Třebíč
+					CZ-722  Uherské Hradiště
+					CZ-723  Vsetín
+					CZ-646  Vyškov
+					CZ-724  Zlín
+					CZ-72  Zlínský kraj
+					CZ-647  Znojmo
+					CZ-42  Ústecký kraj
+					CZ-427  Ústí nad Labem
+					CZ-534  Ústí nad Orlicí
+					CZ-511  Česká Lípa
+					CZ-311  České Budějovice
+					CZ-312  Český Krumlov
+					CZ-715  Šumperk
+					CZ-635  Žďár nad Sázavou
+				DE GERMANY	  
+					DE-BW  Baden-Württemberg
+					DE-BY  Bayern
+					DE-BE  Berlin
+					DE-BB  Brandenburg
+					DE-HB  Bremen
+					DE-HH  Hamburg
+					DE-HE  Hessen
+					DE-MV  Mecklenburg-Vorpommern
+					DE-NI  Niedersachsen
+					DE-NW  Nordrhein-Westfalen
+					DE-RP  Rheinland-Pfalz
+					DE-SL  Saarland
+					DE-SN  Sachsen
+					DE-ST  Sachsen-Anhalt
+					DE-SH  Schleswig-Holstein
+					DE-TH  Thüringen
+				DK DENMARK	  
+					DK-84  Hovedstaden
+					DK-82  Midtjylland
+					DK-81  Nordjylland
+					DK-85  Sjælland
+					DK-83  Syddanmark
+				EE ESTONIA	  
+					EE-37  Harjumaa
+					EE-39  Hiiumaa
+					EE-44  Ida-Virumaa
+					EE-51  Järvamaa
+					EE-49  Jõgevamaa
+					EE-59  Lääne-Virumaa
+					EE-57  Läänemaa
+					EE-67  Pärnumaa
+					EE-65  Põlvamaa
+					EE-70  Raplamaa
+					EE-74  Saaremaa
+					EE-78  Tartumaa
+					EE-82  Valgamaa
+					EE-84  Viljandimaa
+					EE-86  Võrumaa
+				ES SPAIN	  
+					ES-A  Alicante
+					ES-AB  Albacete
+					ES-AL  Almería
+					ES-AN  Andalucía
+					ES-AR  Aragón
+					ES-AS  Asturias, Principado de
+					ES-AV  Ávila
+					ES-B  Barcelona [Barcelona]
+					ES-BA  Badajoz
+					ES-BI  Bizkaia
+					ES-BU  Burgos
+					ES-C  A Coruña [La Coruña]
+					ES-CA  Cádiz
+					ES-CB  Cantabria
+					ES-CC  Cáceres
+					ES-CE  Ceuta
+					ES-CL  Castilla y León
+					ES-CM  Castilla-La Mancha
+					ES-CN  Canarias
+					ES-CO  Córdoba
+					ES-CR  Ciudad Real
+					ES-CS  Castellón
+					ES-CT  Catalunya [Cataluña]
+					ES-CU  Cuenca
+					ES-EX  Extremadura
+					ES-GA  Galicia [Galicia]
+					ES-GC  Las Palmas
+					ES-GI  Girona [Gerona]
+					ES-GR  Granada
+					ES-GU  Guadalajara
+					ES-H  Huelva
+					ES-HU  Huesca
+					ES-IB  Illes Balears [Islas Baleares]
+					ES-J  Jaén
+					ES-L  Lleida [Lérida]
+					ES-LE  León
+					ES-LO  La Rioja
+					ES-LU  Lugo [Lugo]
+					ES-M  Madrid
+					ES-MA  Málaga
+					ES-MC  Murcia, Región de
+					ES-MD  Madrid, Comunidad de
+					ES-ML  Melilla
+					ES-MU  Murcia
+					ES-NA  Navarra
+					ES-NC  Navarra, Comunidad Foral de
+					ES-O  Asturias
+					ES-OR  Ourense [Orense]
+					ES-P  Palencia
+					ES-PM  Balears [Baleares]
+					ES-PO  Pontevedra [Pontevedra]
+					ES-PV  País Vasco
+					ES-RI  La Rioja
+					ES-S  Cantabria
+					ES-SA  Salamanca
+					ES-SE  Sevilla
+					ES-SG  Segovia
+					ES-SO  Soria
+					ES-SS  Gipuzkoa
+					ES-T  Tarragona [Tarragona]
+					ES-TE  Teruel
+					ES-TF  Santa Cruz de Tenerife
+					ES-TO  Toledo
+					ES-V  Valencia
+					ES-VA  Valladolid
+					ES-VC  Valenciana, Comunidad
+					ES-VI  Álava
+					ES-Z  Zaragoza
+					ES-ZA  Zamora
+				FI FINLAND	  
+					FI-01  Ahvenanmaan maakunta
+					FI-02  Etelä-Karjala
+					FI-03  Etelä-Pohjanmaa
+					FI-04  Etelä-Savo
+					FI-05  Kainuu
+					FI-06  Kanta-Häme
+					FI-07  Keski-Pohjanmaa
+					FI-08  Keski-Suomi
+					FI-09  Kymenlaakso
+					FI-10  Lappi
+					FI-11  Pirkanmaa
+					FI-12  Pohjanmaa
+					FI-13  Pohjois-Karjala
+					FI-14  Pohjois-Pohjanmaa
+					FI-15  Pohjois-Savo
+					FI-16  Päijät-Häme
+					FI-17  Satakunta
+					FI-18  Uusimaa
+					FI-19  Varsinais-Suomi
+				FR FRANCE	  
+					FR-01  Ain
+					FR-02  Aisne
+					FR-03  Allier
+					FR-06  Alpes-Maritimes
+					FR-04  Alpes-de-Haute-Provence
+					FR-08  Ardennes
+					FR-07  Ardèche
+					FR-09  Ariège
+					FR-10  Aube
+					FR-11  Aude
+					FR-ARA  Auvergne-Rhône-Alpes
+					FR-12  Aveyron
+					FR-67  Bas-Rhin
+					FR-13  Bouches-du-Rhône
+					FR-BFC  Bourgogne-Franche-Comté
+					FR-BRE  Bretagne
+					FR-14  Calvados
+					FR-15  Cantal
+					FR-CVL  Centre-Val de Loire
+					FR-16  Charente
+					FR-17  Charente-Maritime
+					FR-18  Cher
+					FR-CP  Clipperton
+					FR-19  Corrèze
+					FR-COR  Corse
+					FR-2A  Corse-du-Sud
+					FR-23  Creuse
+					FR-21  Côte-d'Or
+					FR-22  Côtes-d'Armor
+					FR-79  Deux-Sèvres
+					FR-24  Dordogne
+					FR-25  Doubs
+					FR-26  Drôme
+					FR-91  Essonne
+					FR-27  Eure
+					FR-28  Eure-et-Loir
+					FR-29  Finistère
+					FR-30  Gard
+					FR-32  Gers
+					FR-33  Gironde
+					FR-GES  Grand-Est
+					FR-GUA  Guadeloupe
+					FR-GP  Guadeloupe (see also separate country code entry under GP)
+					FR-GF  Guyane (française) (see also separate country code entry under GF)
+					FR-68  Haut-Rhin
+					FR-2B  Haute-Corse
+					FR-31  Haute-Garonne
+					FR-43  Haute-Loire
+					FR-52  Haute-Marne
+					FR-74  Haute-Savoie
+					FR-70  Haute-Saône
+					FR-87  Haute-Vienne
+					FR-05  Hautes-Alpes
+					FR-65  Hautes-Pyrénées
+					FR-HDF  Hauts-de-France
+					FR-92  Hauts-de-Seine
+					FR-34  Hérault
+					FR-35  Ille-et-Vilaine
+					FR-36  Indre
+					FR-37  Indre-et-Loire
+					FR-38  Isère
+					FR-39  Jura
+					FR-LRE  La Réunion
+					FR-RE  La Réunion (see also separate country code entry under RE)
+					FR-40  Landes
+					FR-41  Loir-et-Cher
+					FR-42  Loire
+					FR-44  Loire-Atlantique
+					FR-45  Loiret
+					FR-46  Lot
+					FR-47  Lot-et-Garonne
+					FR-48  Lozère
+					FR-49  Maine-et-Loire
+					FR-50  Manche
+					FR-51  Marne
+					FR-MQ  Martinique (see also separate country code entry under MQ)
+					FR-53  Mayenne
+					FR-MAY  Mayotte
+					FR-YT  Mayotte (see also separate country code entry under YT)
+					FR-54  Meurthe-et-Moselle
+					FR-55  Meuse
+					FR-56  Morbihan
+					FR-57  Moselle
+					FR-58  Nièvre
+					FR-59  Nord
+					FR-NOR  Normandie
+					FR-NAQ  Nouvelle-Aquitaine
+					FR-NC  Nouvelle-Calédonie (see also separate country code entry under NC)
+					FR-OCC  Occitanie
+					FR-60  Oise
+					FR-61  Orne
+					FR-75  Paris
+					FR-62  Pas-de-Calais
+					FR-PDL  Pays-de-la-Loire
+					FR-PF  Polynésie française (see also separate country code entry under PF)
+					FR-PAC  Provence-Alpes-Côte-d’Azur
+					FR-63  Puy-de-Dôme
+					FR-64  Pyrénées-Atlantiques
+					FR-66  Pyrénées-Orientales
+					FR-69  Rhône
+					FR-BL  Saint-Barthélemy (see also separate country code entry under BL)
+					FR-MF  Saint-Martin (see also separate country code entry under MF)
+					FR-PM  Saint-Pierre-et-Miquelon (see also separate country code entry under PM)
+					FR-72  Sarthe
+					FR-73  Savoie
+					FR-71  Saône-et-Loire
+					FR-76  Seine-Maritime
+					FR-93  Seine-Saint-Denis
+					FR-77  Seine-et-Marne
+					FR-80  Somme
+					FR-81  Tarn
+					FR-82  Tarn-et-Garonne
+					FR-TF  Terres australes françaises (see also separate country code entry under TF)
+					FR-90  Territoire de Belfort
+					FR-95  Val-d'Oise
+					FR-94  Val-de-Marne
+					FR-83  Var
+					FR-84  Vaucluse
+					FR-85  Vendée
+					FR-86  Vienne
+					FR-88  Vosges
+					FR-WF  Wallis-et-Futuna (see also separate country code entry under WF)
+					FR-89  Yonne
+					FR-78  Yvelines
+					FR-IDF  Île-de-France
+				GR GREECE	  
+					GR-A  Anatolikí Makedonía kai Thráki
+					GR-I  Attikí
+					GR-G  Dytikí Elláda
+					GR-C  Dytikí Makedonía
+					GR-F  Ionía Nísia
+					GR-B  Kentrikí Makedonía
+					GR-M  Kríti
+					GR-L  Nótio Aigaío
+					GR-J  Pelopónnisos
+					GR-H  Stereá Elláda
+					GR-E  Thessalía
+					GR-K  Vóreio Aigaío
+					GR-69  Ágion Óros
+					GR-D  Ípeiros
+				HR CROATIA	  
+					HR-07  Bjelovarsko-bilogorska županija
+					HR-12  Brodsko-posavska županija
+					HR-19  Dubrovačko-neretvanska županija
+					HR-21  Grad Zagreb
+					HR-18  Istarska županija
+					HR-04  Karlovačka županija
+					HR-06  Koprivničko-križevačka županija
+					HR-02  Krapinsko-zagorska županija
+					HR-09  Ličko-senjska županija
+					HR-20  Međimurska županija
+					HR-14  Osječko-baranjska županija
+					HR-11  Požeško-slavonska županija
+					HR-08  Primorsko-goranska županija
+					HR-03  Sisačko-moslavačka županija
+					HR-17  Splitsko-dalmatinska županija
+					HR-05  Varaždinska županija
+					HR-10  Virovitičko-podravska županija
+					HR-16  Vukovarsko-srijemska županija
+					HR-13  Zadarska županija
+					HR-01  Zagrebačka županija
+					HR-15  Šibensko-kninska županija
+				HU HUNGARY	  
+					HU-BA  Baranya
+					HU-BZ  Borsod-Abaúj-Zemplén
+					HU-BU  Budapest
+					HU-BK  Bács-Kiskun
+					HU-BE  Békés
+					HU-BC  Békéscsaba
+					HU-CS  Csongrád
+					HU-DE  Debrecen
+					HU-DU  Dunaújváros
+					HU-EG  Eger
+					HU-FE  Fejér
+					HU-GY  Győr
+					HU-GS  Győr-Moson-Sopron
+					HU-HB  Hajdú-Bihar
+					HU-HE  Heves
+					HU-HV  Hódmezővásárhely
+					HU-JN  Jász-Nagykun-Szolnok
+					HU-KV  Kaposvár
+					HU-KM  Kecskemét
+					HU-KE  Komárom-Esztergom
+					HU-MI  Miskolc
+					HU-NK  Nagykanizsa
+					HU-NY  Nyíregyháza
+					HU-NO  Nógrád
+					HU-PE  Pest
+					HU-PS  Pécs
+					HU-ST  Salgótarján
+					HU-SO  Somogy
+					HU-SN  Sopron
+					HU-SZ  Szabolcs-Szatmár-Bereg
+					HU-SD  Szeged
+					HU-SS  Szekszárd
+					HU-SK  Szolnok
+					HU-SH  Szombathely
+					HU-SF  Székesfehérvár
+					HU-TB  Tatabánya
+					HU-TO  Tolna
+					HU-VA  Vas
+					HU-VE  Veszprém
+					HU-VM  Veszprém
+					HU-ZA  Zala
+					HU-ZE  Zalaegerszeg
+					HU-ER  Érd
+				IT ITALY	  
+					IT-65  Abruzzo
+					IT-AG  Agrigento
+					IT-AL  Alessandria
+					IT-AN  Ancona
+					IT-AR  Arezzo
+					IT-AP  Ascoli Piceno
+					IT-AT  Asti
+					IT-AV  Avellino
+					IT-BA  Bari
+					IT-BT  Barletta-Andria-Trani
+					IT-77  Basilicata
+					IT-BL  Belluno
+					IT-BN  Benevento
+					IT-BG  Bergamo
+					IT-BI  Biella
+					IT-BO  Bologna
+					IT-BZ  Bolzano
+					IT-BS  Brescia
+					IT-BR  Brindisi
+					IT-CA  Cagliari
+					IT-78  Calabria
+					IT-CL  Caltanissetta
+					IT-72  Campania
+					IT-CB  Campobasso
+					IT-CE  Caserta
+					IT-CT  Catania
+					IT-CZ  Catanzaro
+					IT-CH  Chieti
+					IT-CO  Como
+					IT-CS  Cosenza
+					IT-CR  Cremona
+					IT-KR  Crotone
+					IT-CN  Cuneo
+					IT-45  Emilia-Romagna
+					IT-EN  Enna
+					IT-FM  Fermo
+					IT-FE  Ferrara
+					IT-FI  Firenze
+					IT-FG  Foggia
+					IT-FC  Forlì-Cesena
+					IT-36  Friuli Venezia Giulia
+					IT-FR  Frosinone
+					IT-GE  Genova
+					IT-GR  Grosseto
+					IT-IM  Imperia
+					IT-IS  Isernia
+					IT-AQ  L'Aquila
+					IT-SP  La Spezia
+					IT-LT  Latina
+					IT-62  Lazio
+					IT-LE  Lecce
+					IT-LC  Lecco
+					IT-42  Liguria
+					IT-LI  Livorno
+					IT-LO  Lodi
+					IT-25  Lombardia
+					IT-LU  Lucca
+					IT-MC  Macerata
+					IT-MN  Mantova
+					IT-57  Marche
+					IT-MS  Massa-Carrara
+					IT-MT  Matera
+					IT-ME  Messina
+					IT-MI  Milano
+					IT-MO  Modena
+					IT-67  Molise
+					IT-MB  Monza e Brianza
+					IT-NA  Napoli
+					IT-NO  Novara
+					IT-NU  Nuoro
+					IT-OR  Oristano
+					IT-PD  Padova
+					IT-PA  Palermo
+					IT-PR  Parma
+					IT-PV  Pavia
+					IT-PG  Perugia
+					IT-PU  Pesaro e Urbino
+					IT-PE  Pescara
+					IT-PC  Piacenza
+					IT-21  Piemonte
+					IT-PI  Pisa
+					IT-PT  Pistoia
+					IT-PZ  Potenza
+					IT-PO  Prato
+					IT-75  Puglia
+					IT-RG  Ragusa
+					IT-RA  Ravenna
+					IT-RC  Reggio Calabria
+					IT-RE  Reggio Emilia
+					IT-RI  Rieti
+					IT-RN  Rimini
+					IT-RM  Roma
+					IT-RO  Rovigo
+					IT-SA  Salerno
+					IT-88  Sardegna
+					IT-SS  Sassari
+					IT-SV  Savona
+					IT-82  Sicilia
+					IT-SI  Siena
+					IT-SR  Siracusa
+					IT-SO  Sondrio
+					IT-SD  Sud Sardegna
+					IT-TA  Taranto
+					IT-TE  Teramo
+					IT-TR  Terni
+					IT-TO  Torino
+					IT-52  Toscana
+					IT-TP  Trapani
+					IT-32  Trentino-Alto Adige
+					IT-TN  Trento
+					IT-TV  Treviso
+					IT-55  Umbria
+					IT-23  Valle d'Aosta
+					IT-VA  Varese
+					IT-34  Veneto
+					IT-VE  Venezia
+					IT-VB  Verbano-Cusio-Ossola
+					IT-VC  Vercelli
+					IT-VR  Verona
+					IT-VV  Vibo Valentia
+					IT-VI  Vicenza
+					IT-VT  Viterbo
+				LT LITHUANIA	  
+					LT-01  Akmenė
+					LT-AL  Alytaus apskritis
+					LT-02  Alytaus miestas
+					LT-03  Alytus
+					LT-04  Anykščiai
+					LT-05  Birštono
+					LT-06  Biržai
+					LT-07  Druskininkai
+					LT-08  Elektrėnai
+					LT-09  Ignalina
+					LT-10  Jonava
+					LT-11  Joniškis
+					LT-12  Jurbarkas
+					LT-13  Kaišiadorys
+					LT-14  Kalvarijos
+					LT-16  Kaunas
+					LT-KU  Kauno apskritis
+					LT-15  Kauno miestas
+					LT-17  Kazlų Rūdos
+					LT-19  Kelmė
+					LT-21  Klaipėda
+					LT-KL  Klaipėdos apskritis
+					LT-20  Klaipėdos miestas
+					LT-22  Kretinga
+					LT-23  Kupiškis
+					LT-18  Kėdainiai
+					LT-24  Lazdijai
+					LT-25  Marijampolė
+					LT-MR  Marijampolės apskritis
+					LT-26  Mažeikiai
+					LT-27  Molėtai
+					LT-28  Neringa
+					LT-29  Pagėgiai
+					LT-30  Pakruojis
+					LT-31  Palangos miestas
+					LT-PN  Panevėžio apskritis
+					LT-32  Panevėžio miestas
+					LT-33  Panevėžys
+					LT-34  Pasvalys
+					LT-35  Plungė
+					LT-36  Prienai
+					LT-37  Radviliškis
+					LT-38  Raseiniai
+					LT-39  Rietavo
+					LT-40  Rokiškis
+					LT-48  Skuodas
+					LT-50  Tauragė
+					LT-TA  Tauragės apskritis
+					LT-51  Telšiai
+					LT-TE  Telšių apskritis
+					LT-52  Trakai
+					LT-53  Ukmergė
+					LT-54  Utena
+					LT-UT  Utenos apskritis
+					LT-55  Varėna
+					LT-56  Vilkaviškis
+					LT-VL  Vilniaus apskritis
+					LT-57  Vilniaus miestas
+					LT-58  Vilnius
+					LT-59  Visaginas
+					LT-60  Zarasai
+					LT-41  Šakiai
+					LT-42  Šalčininkai
+					LT-44  Šiauliai
+					LT-SA  Šiaulių apskritis
+					LT-43  Šiaulių miestas
+					LT-45  Šilalė
+					LT-46  Šilutė
+					LT-47  Širvintos
+					LT-49  Švenčionys
+				LU LUXEMBOURG	  
+					LU-DI  Diekrech
+					LU-ES  Esch-Uelzecht
+					LU-GR  Gréivemaacher
+					LU-EC  Iechternach
+					LU-CA  Kapellen
+					LU-CL  Klierf
+					LU-LU  Lëtzebuerg
+					LU-ME  Miersch
+					LU-RD  Réiden-Atert
+					LU-RM  Réimech
+					LU-VD  Veianen
+					LU-WI  Wolz
+				LV LATVIA	  
+					LV-001  Aglonas novads
+					LV-002  Aizkraukles novads
+					LV-003  Aizputes novads
+					LV-004  Aknīstes novads
+					LV-005  Alojas novads
+					LV-006  Alsungas novads
+					LV-007  Alūksnes novads
+					LV-008  Amatas novads
+					LV-009  Apes novads
+					LV-010  Auces novads
+					LV-012  Babītes novads
+					LV-013  Baldones novads
+					LV-014  Baltinavas novads
+					LV-015  Balvu novads
+					LV-016  Bauskas novads
+					LV-017  Beverīnas novads
+					LV-018  Brocēnu novads
+					LV-019  Burtnieku novads
+					LV-020  Carnikavas novads
+					LV-021  Cesvaines novads
+					LV-023  Ciblas novads
+					LV-022  Cēsu novads
+					LV-024  Dagdas novads
+					LV-DGV  Daugavpils
+					LV-025  Daugavpils novads
+					LV-026  Dobeles novads
+					LV-027  Dundagas novads
+					LV-028  Durbes novads
+					LV-029  Engures novads
+					LV-031  Garkalnes novads
+					LV-032  Grobiņas novads
+					LV-033  Gulbenes novads
+					LV-034  Iecavas novads
+					LV-035  Ikšķiles novads
+					LV-036  Ilūkstes novads
+					LV-037  Inčukalna novads
+					LV-038  Jaunjelgavas novads
+					LV-039  Jaunpiebalgas novads
+					LV-040  Jaunpils novads
+					LV-JEL  Jelgava
+					LV-041  Jelgavas novads
+					LV-JKB  Jēkabpils
+					LV-042  Jēkabpils novads
+					LV-JUR  Jūrmala
+					LV-043  Kandavas novads
+					LV-045  Kocēnu novads
+					LV-046  Kokneses novads
+					LV-048  Krimuldas novads
+					LV-049  Krustpils novads
+					LV-047  Krāslavas novads
+					LV-050  Kuldīgas novads
+					LV-044  Kārsavas novads
+					LV-053  Lielvārdes novads
+					LV-LPX  Liepāja
+					LV-054  Limbažu novads
+					LV-057  Lubānas novads
+					LV-058  Ludzas novads
+					LV-055  Līgatnes novads
+					LV-056  Līvānu novads
+					LV-059  Madonas novads
+					LV-060  Mazsalacas novads
+					LV-061  Mālpils novads
+					LV-062  Mārupes novads
+					LV-063  Mērsraga novads
+					LV-064  Naukšēnu novads
+					LV-065  Neretas novads
+					LV-066  Nīcas novads
+					LV-067  Ogres novads
+					LV-068  Olaines novads
+					LV-069  Ozolnieku novads
+					LV-073  Preiļu novads
+					LV-074  Priekules novads
+					LV-075  Priekuļu novads
+					LV-070  Pārgaujas novads
+					LV-071  Pāvilostas novads
+					LV-072  Pļaviņu novads
+					LV-076  Raunas novads
+					LV-078  Riebiņu novads
+					LV-079  Rojas novads
+					LV-080  Ropažu novads
+					LV-081  Rucavas novads
+					LV-082  Rugāju novads
+					LV-083  Rundāles novads
+					LV-REZ  Rēzekne
+					LV-077  Rēzeknes novads
+					LV-RIX  Rīga
+					LV-084  Rūjienas novads
+					LV-086  Salacgrīvas novads
+					LV-085  Salas novads
+					LV-087  Salaspils novads
+					LV-088  Saldus novads
+					LV-089  Saulkrastu novads
+					LV-091  Siguldas novads
+					LV-093  Skrundas novads
+					LV-092  Skrīveru novads
+					LV-094  Smiltenes novads
+					LV-095  Stopiņu novads
+					LV-096  Strenču novads
+					LV-090  Sējas novads
+					LV-097  Talsu novads
+					LV-099  Tukuma novads
+					LV-098  Tērvetes novads
+					LV-100  Vaiņodes novads
+					LV-101  Valkas novads
+					LV-VMR  Valmiera
+					LV-102  Varakļānu novads
+					LV-104  Vecpiebalgas novads
+					LV-105  Vecumnieku novads
+					LV-VEN  Ventspils
+					LV-106  Ventspils novads
+					LV-107  Viesītes novads
+					LV-108  Viļakas novads
+					LV-109  Viļānu novads
+					LV-103  Vārkavas novads
+					LV-110  Zilupes novads
+					LV-011  Ādažu novads
+					LV-030  Ērgļu novads
+					LV-051  Ķeguma novads
+					LV-052  Ķekavas novads
+				MT MALTA	  
+					MT-01  Attard
+					MT-02  Balzan
+					MT-03  Birgu
+					MT-04  Birkirkara
+					MT-05  Birżebbuġa
+					MT-06  Bormla
+					MT-07  Dingli
+					MT-08  Fgura
+					MT-09  Floriana
+					MT-10  Fontana
+					MT-11  Gudja
+					MT-13  Għajnsielem
+					MT-14  Għarb
+					MT-15  Għargħur
+					MT-16  Għasri
+					MT-17  Għaxaq
+					MT-12  Gżira
+					MT-19  Iklin
+					MT-20  Isla
+					MT-21  Kalkara
+					MT-22  Kerċem
+					MT-23  Kirkop
+					MT-24  Lija
+					MT-25  Luqa
+					MT-26  Marsa
+					MT-27  Marsaskala
+					MT-28  Marsaxlokk
+					MT-29  Mdina
+					MT-30  Mellieħa
+					MT-32  Mosta
+					MT-33  Mqabba
+					MT-34  Msida
+					MT-35  Mtarfa
+					MT-36  Munxar
+					MT-31  Mġarr
+					MT-37  Nadur
+					MT-38  Naxxar
+					MT-39  Paola
+					MT-40  Pembroke
+					MT-41  Pietà
+					MT-42  Qala
+					MT-43  Qormi
+					MT-44  Qrendi
+					MT-45  Rabat Għawdex
+					MT-46  Rabat Malta
+					MT-47  Safi
+					MT-50  San Lawrenz
+					MT-51  San Pawl il-Baħar
+					MT-48  San Ġiljan
+					MT-49  San Ġwann
+					MT-52  Sannat
+					MT-53  Santa Luċija
+					MT-54  Santa Venera
+					MT-55  Siġġiewi
+					MT-56  Sliema
+					MT-57  Swieqi
+					MT-58  Ta' Xbiex
+					MT-59  Tarxien
+					MT-60  Valletta
+					MT-61  Xagħra
+					MT-62  Xewkija
+					MT-63  Xgħajra
+					MT-18  Ħamrun
+					MT-64  Żabbar
+					MT-65  Żebbuġ Għawdex
+					MT-66  Żebbuġ Malta
+					MT-67  Żejtun
+					MT-68  Żurrieq
+				NL NETHERLANDS (THE)	  
+					NL-AW  Aruba (see also separate country code entry under AW)
+					NL-BQ1  Bonaire (see also separate country code entry under BQ)
+					NL-CW  Curaçao (see also separate country code entry under CW)
+					NL-DR  Drenthe
+					NL-FL  Flevoland
+					NL-FR  Fryslân
+					NL-GE  Gelderland
+					NL-GR  Groningen
+					NL-LI  Limburg
+					NL-NB  Noord-Brabant
+					NL-NH  Noord-Holland
+					NL-OV  Overijssel
+					NL-BQ2  Saba (see also separate country code entry under BQ)
+					NL-BQ3  Sint Eustatius (see also separate country code entry under BQ)
+					NL-SX  Sint Maarten (see also separate country code entry under SX)
+					NL-UT  Utrecht
+					NL-ZE  Zeeland
+					NL-ZH  Zuid-Holland
+				PL POLAND	  
+					PL-02  Dolnośląskie
+					PL-04  Kujawsko-pomorskie
+					PL-06  Lubelskie
+					PL-08  Lubuskie
+					PL-14  Mazowieckie
+					PL-12  Małopolskie
+					PL-16  Opolskie
+					PL-18  Podkarpackie
+					PL-20  Podlaskie
+					PL-22  Pomorskie
+					PL-28  Warmińsko-mazurskie
+					PL-30  Wielkopolskie
+					PL-32  Zachodniopomorskie
+					PL-10  Łódzkie
+					PL-24  Śląskie
+					PL-26  Świętokrzyskie
+				PT PORTUGAL	  
+					PT-01  Aveiro
+					PT-02  Beja
+					PT-03  Braga
+					PT-04  Bragança
+					PT-05  Castelo Branco
+					PT-06  Coimbra
+					PT-08  Faro
+					PT-09  Guarda
+					PT-10  Leiria
+					PT-11  Lisboa
+					PT-12  Portalegre
+					PT-13  Porto
+					PT-30  Região Autónoma da Madeira
+					PT-20  Região Autónoma dos Açores
+					PT-14  Santarém
+					PT-15  Setúbal
+					PT-16  Viana do Castelo
+					PT-17  Vila Real
+					PT-18  Viseu
+					PT-07  Évora
+				RO ROMANIA	  
+					RO-AB  Alba
+					RO-AR  Arad
+					RO-AG  Argeș
+					RO-BC  Bacău
+					RO-BH  Bihor
+					RO-BN  Bistrița-Năsăud
+					RO-BT  Botoșani
+					RO-BV  Brașov
+					RO-BR  Brăila
+					RO-B  București
+					RO-BZ  Buzău
+					RO-CS  Caraș-Severin
+					RO-CJ  Cluj
+					RO-CT  Constanța
+					RO-CV  Covasna
+					RO-CL  Călărași
+					RO-DJ  Dolj
+					RO-DB  Dâmbovița
+					RO-GL  Galați
+					RO-GR  Giurgiu
+					RO-GJ  Gorj
+					RO-HR  Harghita
+					RO-HD  Hunedoara
+					RO-IL  Ialomița
+					RO-IS  Iași
+					RO-IF  Ilfov
+					RO-MM  Maramureș
+					RO-MH  Mehedinți
+					RO-MS  Mureș
+					RO-NT  Neamț
+					RO-OT  Olt
+					RO-PH  Prahova
+					RO-SM  Satu Mare
+					RO-SB  Sibiu
+					RO-SV  Suceava
+					RO-SJ  Sălaj
+					RO-TR  Teleorman
+					RO-TM  Timiș
+					RO-TL  Tulcea
+					RO-VS  Vaslui
+					RO-VN  Vrancea
+					RO-VL  Vâlcea
+				SE SWEDEN	  
+					SE-K  Blekinge län [SE-10]
+					SE-W  Dalarnas län [SE-20]
+					SE-I  Gotlands län [SE-09]
+					SE-X  Gävleborgs län [SE-21]
+					SE-N  Hallands län [SE-13]
+					SE-Z  Jämtlands län [SE-23]
+					SE-F  Jönköpings län [SE-06]
+					SE-H  Kalmar län [SE-08]
+					SE-G  Kronobergs län [SE-07]
+					SE-BD  Norrbottens län [SE-25]
+					SE-M  Skåne län [SE-12]
+					SE-AB  Stockholms län [SE-01]
+					SE-D  Södermanlands län [SE-04]
+					SE-C  Uppsala län [SE-03]
+					SE-S  Värmlands län [SE-17]
+					SE-AC  Västerbottens län [SE-24]
+					SE-Y  Västernorrlands län [SE-22]
+					SE-U  Västmanlands län [SE-19]
+					SE-O  Västra Götalands län [SE-14]
+					SE-T  Örebro län [SE-18]
+					SE-E  Östergötlands län [SE-05]
+				SI SLOVENIA	  
+					SI-001  Ajdovščina
+					SI-213  Ankaran
+					SI-195  Apače
+					SI-002  Beltinci
+					SI-148  Benedikt
+					SI-149  Bistrica ob Sotli
+					SI-003  Bled
+					SI-150  Bloke
+					SI-004  Bohinj
+					SI-005  Borovnica
+					SI-006  Bovec
+					SI-151  Braslovče
+					SI-007  Brda
+					SI-008  Brezovica
+					SI-009  Brežice
+					SI-152  Cankova
+					SI-011  Celje
+					SI-012  Cerklje na Gorenjskem
+					SI-013  Cerknica
+					SI-014  Cerkno
+					SI-153  Cerkvenjak
+					SI-196  Cirkulane
+					SI-018  Destrnik
+					SI-019  Divača
+					SI-154  Dobje
+					SI-020  Dobrepolje
+					SI-155  Dobrna
+					SI-021  Dobrova-Polhov Gradec
+					SI-156  Dobrovnik
+					SI-022  Dol pri Ljubljani
+					SI-157  Dolenjske Toplice
+					SI-023  Domžale
+					SI-024  Dornava
+					SI-025  Dravograd
+					SI-026  Duplek
+					SI-027  Gorenja vas-Poljane
+					SI-028  Gorišnica
+					SI-207  Gorje
+					SI-029  Gornja Radgona
+					SI-030  Gornji Grad
+					SI-031  Gornji Petrovci
+					SI-158  Grad
+					SI-032  Grosuplje
+					SI-159  Hajdina
+					SI-161  Hodoš
+					SI-162  Horjul
+					SI-160  Hoče-Slivnica
+					SI-034  Hrastnik
+					SI-035  Hrpelje-Kozina
+					SI-036  Idrija
+					SI-037  Ig
+					SI-038  Ilirska Bistrica
+					SI-039  Ivančna Gorica
+					SI-040  Izola
+					SI-041  Jesenice
+					SI-163  Jezersko
+					SI-042  Juršinci
+					SI-043  Kamnik
+					SI-044  Kanal
+					SI-045  Kidričevo
+					SI-046  Kobarid
+					SI-047  Kobilje
+					SI-049  Komen
+					SI-164  Komenda
+					SI-050  Koper
+					SI-197  Kosanjevica na Krki
+					SI-165  Kostel
+					SI-051  Kozje
+					SI-048  Kočevje
+					SI-052  Kranj
+					SI-053  Kranjska Gora
+					SI-166  Križevci
+					SI-054  Krško
+					SI-055  Kungota
+					SI-056  Kuzma
+					SI-057  Laško
+					SI-058  Lenart
+					SI-059  Lendava
+					SI-060  Litija
+					SI-061  Ljubljana
+					SI-062  Ljubno
+					SI-063  Ljutomer
+					SI-208  Log-Dragomer
+					SI-064  Logatec
+					SI-167  Lovrenc na Pohorju
+					SI-065  Loška Dolina
+					SI-066  Loški Potok
+					SI-068  Lukovica
+					SI-067  Luče
+					SI-069  Majšperk
+					SI-198  Makole
+					SI-070  Maribor
+					SI-168  Markovci
+					SI-071  Medvode
+					SI-072  Mengeš
+					SI-073  Metlika
+					SI-074  Mežica
+					SI-169  Miklavž na Dravskem Polju
+					SI-075  Miren-Kostanjevica
+					SI-212  Mirna
+					SI-170  Mirna Peč
+					SI-076  Mislinja
+					SI-199  Mokronog-Trebelno
+					SI-078  Moravske Toplice
+					SI-077  Moravče
+					SI-079  Mozirje
+					SI-080  Murska Sobota
+					SI-081  Muta
+					SI-082  Naklo
+					SI-083  Nazarje
+					SI-084  Nova Gorica
+					SI-085  Novo Mesto
+					SI-086  Odranci
+					SI-171  Oplotnica
+					SI-087  Ormož
+					SI-088  Osilnica
+					SI-089  Pesnica
+					SI-090  Piran
+					SI-091  Pivka
+					SI-172  Podlehnik
+					SI-093  Podvelka
+					SI-092  Podčetrtek
+					SI-200  Poljčane
+					SI-173  Polzela
+					SI-094  Postojna
+					SI-174  Prebold
+					SI-095  Preddvor
+					SI-175  Prevalje
+					SI-096  Ptuj
+					SI-097  Puconci
+					SI-100  Radenci
+					SI-099  Radeče
+					SI-101  Radlje ob Dravi
+					SI-102  Radovljica
+					SI-103  Ravne na Koroškem
+					SI-176  Razkrižje
+					SI-098  Rače-Fram
+					SI-201  Renče-Vogrsko
+					SI-209  Rečica ob Savinji
+					SI-104  Ribnica
+					SI-177  Ribnica na Pohorju
+					SI-107  Rogatec
+					SI-106  Rogaška Slatina
+					SI-105  Rogašovci
+					SI-108  Ruše
+					SI-178  Selnica ob Dravi
+					SI-109  Semič
+					SI-110  Sevnica
+					SI-111  Sežana
+					SI-112  Slovenj Gradec
+					SI-113  Slovenska Bistrica
+					SI-114  Slovenske Konjice
+					SI-179  Sodražica
+					SI-180  Solčava
+					SI-202  Središče ob Dravi
+					SI-115  Starše
+					SI-203  Straža
+					SI-181  Sveta Ana
+					SI-204  Sveta Trojica v Slovenskih Goricah
+					SI-182  Sveti Andraž v Slovenskih Goricah
+					SI-116  Sveti Jurij
+					SI-210  Sveti Jurij v Slovenskih Goricah
+					SI-205  Sveti Tomaž
+					SI-184  Tabor
+					SI-010  Tišina
+					SI-128  Tolmin
+					SI-129  Trbovlje
+					SI-130  Trebnje
+					SI-185  Trnovska Vas
+					SI-186  Trzin
+					SI-131  Tržič
+					SI-132  Turnišče
+					SI-133  Velenje
+					SI-187  Velika Polana
+					SI-134  Velike Lašče
+					SI-188  Veržej
+					SI-135  Videm
+					SI-136  Vipava
+					SI-137  Vitanje
+					SI-138  Vodice
+					SI-139  Vojnik
+					SI-189  Vransko
+					SI-140  Vrhnika
+					SI-141  Vuzenica
+					SI-142  Zagorje ob Savi
+					SI-143  Zavrč
+					SI-144  Zreče
+					SI-015  Črenšovci
+					SI-016  Črna na Koroškem
+					SI-017  Črnomelj
+					SI-033  Šalovci
+					SI-183  Šempeter-Vrtojba
+					SI-118  Šentilj
+					SI-119  Šentjernej
+					SI-120  Šentjur
+					SI-211  Šentrupert
+					SI-117  Šenčur
+					SI-121  Škocjan
+					SI-122  Škofja Loka
+					SI-123  Škofljica
+					SI-124  Šmarje pri Jelšah
+					SI-206  Šmarješke Toplice
+					SI-125  Šmartno ob Paki
+					SI-194  Šmartno pri Litiji
+					SI-126  Šoštanj
+					SI-127  Štore
+					SI-190  Žalec
+					SI-146  Železniki
+					SI-191  Žetale
+					SI-147  Žiri
+					SI-192  Žirovnica
+					SI-193  Žužemberk
+				SK SLOVAKIA	  
+					SK-BC  Banskobystrický kraj
+					SK-BL  Bratislavský kraj
+					SK-KI  Košický kraj
+					SK-NI  Nitriansky kraj
+					SK-PV  Prešovský kraj
+					SK-TC  Trenčiansky kraj
+					SK-TA  Trnavský kraj
+					SK-ZI  Žilinský kraj
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AT-1"/>
+			<xs:enumeration value="AT-2"/>
+			<xs:enumeration value="AT-3"/>
+			<xs:enumeration value="AT-4"/>
+			<xs:enumeration value="AT-5"/>
+			<xs:enumeration value="AT-6"/>
+			<xs:enumeration value="AT-7"/>
+			<xs:enumeration value="AT-8"/>
+			<xs:enumeration value="AT-9"/>
+			<xs:enumeration value="BE-VAN"/>
+			<xs:enumeration value="BE-WBR"/>
+			<xs:enumeration value="BE-BRU"/>
+			<xs:enumeration value="BE-WHT"/>
+			<xs:enumeration value="BE-VLI"/>
+			<xs:enumeration value="BE-WLG"/>
+			<xs:enumeration value="BE-WLX"/>
+			<xs:enumeration value="BE-WNA"/>
+			<xs:enumeration value="BE-VOV"/>
+			<xs:enumeration value="BE-VLG"/>
+			<xs:enumeration value="BE-VBR"/>
+			<xs:enumeration value="BE-VWV"/>
+			<xs:enumeration value="BE-WAL"/>
+			<xs:enumeration value="BG-01"/>
+			<xs:enumeration value="BG-02"/>
+			<xs:enumeration value="BG-08"/>
+			<xs:enumeration value="BG-07"/>
+			<xs:enumeration value="BG-26"/>
+			<xs:enumeration value="BG-09"/>
+			<xs:enumeration value="BG-10"/>
+			<xs:enumeration value="BG-11"/>
+			<xs:enumeration value="BG-12"/>
+			<xs:enumeration value="BG-13"/>
+			<xs:enumeration value="BG-14"/>
+			<xs:enumeration value="BG-15"/>
+			<xs:enumeration value="BG-16"/>
+			<xs:enumeration value="BG-17"/>
+			<xs:enumeration value="BG-18"/>
+			<xs:enumeration value="BG-27"/>
+			<xs:enumeration value="BG-19"/>
+			<xs:enumeration value="BG-20"/>
+			<xs:enumeration value="BG-21"/>
+			<xs:enumeration value="BG-23"/>
+			<xs:enumeration value="BG-22"/>
+			<xs:enumeration value="BG-24"/>
+			<xs:enumeration value="BG-25"/>
+			<xs:enumeration value="BG-03"/>
+			<xs:enumeration value="BG-04"/>
+			<xs:enumeration value="BG-05"/>
+			<xs:enumeration value="BG-06"/>
+			<xs:enumeration value="BG-28"/>
+			<xs:enumeration value="CY-01"/>
+			<xs:enumeration value="CY-02"/>
+			<xs:enumeration value="CY-03"/>
+			<xs:enumeration value="CY-04"/>
+			<xs:enumeration value="CY-05"/>
+			<xs:enumeration value="CY-06"/>
+			<xs:enumeration value="CZ-201"/>
+			<xs:enumeration value="CZ-202"/>
+			<xs:enumeration value="CZ-641"/>
+			<xs:enumeration value="CZ-642"/>
+			<xs:enumeration value="CZ-643"/>
+			<xs:enumeration value="CZ-801"/>
+			<xs:enumeration value="CZ-644"/>
+			<xs:enumeration value="CZ-411"/>
+			<xs:enumeration value="CZ-422"/>
+			<xs:enumeration value="CZ-531"/>
+			<xs:enumeration value="CZ-321"/>
+			<xs:enumeration value="CZ-421"/>
+			<xs:enumeration value="CZ-802"/>
+			<xs:enumeration value="CZ-631"/>
+			<xs:enumeration value="CZ-645"/>
+			<xs:enumeration value="CZ-521"/>
+			<xs:enumeration value="CZ-512"/>
+			<xs:enumeration value="CZ-711"/>
+			<xs:enumeration value="CZ-632"/>
+			<xs:enumeration value="CZ-64"/>
+			<xs:enumeration value="CZ-31"/>
+			<xs:enumeration value="CZ-313"/>
+			<xs:enumeration value="CZ-522"/>
+			<xs:enumeration value="CZ-41"/>
+			<xs:enumeration value="CZ-412"/>
+			<xs:enumeration value="CZ-803"/>
+			<xs:enumeration value="CZ-203"/>
+			<xs:enumeration value="CZ-322"/>
+			<xs:enumeration value="CZ-204"/>
+			<xs:enumeration value="CZ-63"/>
+			<xs:enumeration value="CZ-721"/>
+			<xs:enumeration value="CZ-52"/>
+			<xs:enumeration value="CZ-205"/>
+			<xs:enumeration value="CZ-513"/>
+			<xs:enumeration value="CZ-51"/>
+			<xs:enumeration value="CZ-423"/>
+			<xs:enumeration value="CZ-424"/>
+			<xs:enumeration value="CZ-207"/>
+			<xs:enumeration value="CZ-80"/>
+			<xs:enumeration value="CZ-425"/>
+			<xs:enumeration value="CZ-206"/>
+			<xs:enumeration value="CZ-804"/>
+			<xs:enumeration value="CZ-208"/>
+			<xs:enumeration value="CZ-523"/>
+			<xs:enumeration value="CZ-712"/>
+			<xs:enumeration value="CZ-71"/>
+			<xs:enumeration value="CZ-805"/>
+			<xs:enumeration value="CZ-806"/>
+			<xs:enumeration value="CZ-532"/>
+			<xs:enumeration value="CZ-53"/>
+			<xs:enumeration value="CZ-633"/>
+			<xs:enumeration value="CZ-324"/>
+			<xs:enumeration value="CZ-323"/>
+			<xs:enumeration value="CZ-325"/>
+			<xs:enumeration value="CZ-32"/>
+			<xs:enumeration value="CZ-315"/>
+			<xs:enumeration value="CZ-10"/>
+			<xs:enumeration value="CZ-209"/>
+			<xs:enumeration value="CZ-20A"/>
+			<xs:enumeration value="CZ-713"/>
+			<xs:enumeration value="CZ-314"/>
+			<xs:enumeration value="CZ-714"/>
+			<xs:enumeration value="CZ-20B"/>
+			<xs:enumeration value="CZ-20C"/>
+			<xs:enumeration value="CZ-326"/>
+			<xs:enumeration value="CZ-524"/>
+			<xs:enumeration value="CZ-514"/>
+			<xs:enumeration value="CZ-413"/>
+			<xs:enumeration value="CZ-316"/>
+			<xs:enumeration value="CZ-20"/>
+			<xs:enumeration value="CZ-533"/>
+			<xs:enumeration value="CZ-327"/>
+			<xs:enumeration value="CZ-426"/>
+			<xs:enumeration value="CZ-525"/>
+			<xs:enumeration value="CZ-317"/>
+			<xs:enumeration value="CZ-634"/>
+			<xs:enumeration value="CZ-722"/>
+			<xs:enumeration value="CZ-723"/>
+			<xs:enumeration value="CZ-646"/>
+			<xs:enumeration value="CZ-724"/>
+			<xs:enumeration value="CZ-72"/>
+			<xs:enumeration value="CZ-647"/>
+			<xs:enumeration value="CZ-42"/>
+			<xs:enumeration value="CZ-427"/>
+			<xs:enumeration value="CZ-534"/>
+			<xs:enumeration value="CZ-511"/>
+			<xs:enumeration value="CZ-311"/>
+			<xs:enumeration value="CZ-312"/>
+			<xs:enumeration value="CZ-715"/>
+			<xs:enumeration value="CZ-635"/>
+			<xs:enumeration value="DE-BW"/>
+			<xs:enumeration value="DE-BY"/>
+			<xs:enumeration value="DE-BE"/>
+			<xs:enumeration value="DE-BB"/>
+			<xs:enumeration value="DE-HB"/>
+			<xs:enumeration value="DE-HH"/>
+			<xs:enumeration value="DE-HE"/>
+			<xs:enumeration value="DE-MV"/>
+			<xs:enumeration value="DE-NI"/>
+			<xs:enumeration value="DE-NW"/>
+			<xs:enumeration value="DE-RP"/>
+			<xs:enumeration value="DE-SL"/>
+			<xs:enumeration value="DE-SN"/>
+			<xs:enumeration value="DE-ST"/>
+			<xs:enumeration value="DE-SH"/>
+			<xs:enumeration value="DE-TH"/>
+			<xs:enumeration value="DK-84"/>
+			<xs:enumeration value="DK-82"/>
+			<xs:enumeration value="DK-81"/>
+			<xs:enumeration value="DK-85"/>
+			<xs:enumeration value="DK-83"/>
+			<xs:enumeration value="EE-37"/>
+			<xs:enumeration value="EE-39"/>
+			<xs:enumeration value="EE-44"/>
+			<xs:enumeration value="EE-51"/>
+			<xs:enumeration value="EE-49"/>
+			<xs:enumeration value="EE-59"/>
+			<xs:enumeration value="EE-57"/>
+			<xs:enumeration value="EE-67"/>
+			<xs:enumeration value="EE-65"/>
+			<xs:enumeration value="EE-70"/>
+			<xs:enumeration value="EE-74"/>
+			<xs:enumeration value="EE-78"/>
+			<xs:enumeration value="EE-82"/>
+			<xs:enumeration value="EE-84"/>
+			<xs:enumeration value="EE-86"/>
+			<xs:enumeration value="ES-A"/>
+			<xs:enumeration value="ES-AB"/>
+			<xs:enumeration value="ES-AL"/>
+			<xs:enumeration value="ES-AN"/>
+			<xs:enumeration value="ES-AR"/>
+			<xs:enumeration value="ES-AS"/>
+			<xs:enumeration value="ES-AV"/>
+			<xs:enumeration value="ES-B"/>
+			<xs:enumeration value="ES-BA"/>
+			<xs:enumeration value="ES-BI"/>
+			<xs:enumeration value="ES-BU"/>
+			<xs:enumeration value="ES-C"/>
+			<xs:enumeration value="ES-CA"/>
+			<xs:enumeration value="ES-CB"/>
+			<xs:enumeration value="ES-CC"/>
+			<xs:enumeration value="ES-CE"/>
+			<xs:enumeration value="ES-CL"/>
+			<xs:enumeration value="ES-CM"/>
+			<xs:enumeration value="ES-CN"/>
+			<xs:enumeration value="ES-CO"/>
+			<xs:enumeration value="ES-CR"/>
+			<xs:enumeration value="ES-CS"/>
+			<xs:enumeration value="ES-CT"/>
+			<xs:enumeration value="ES-CU"/>
+			<xs:enumeration value="ES-EX"/>
+			<xs:enumeration value="ES-GA"/>
+			<xs:enumeration value="ES-GC"/>
+			<xs:enumeration value="ES-GI"/>
+			<xs:enumeration value="ES-GR"/>
+			<xs:enumeration value="ES-GU"/>
+			<xs:enumeration value="ES-H"/>
+			<xs:enumeration value="ES-HU"/>
+			<xs:enumeration value="ES-IB"/>
+			<xs:enumeration value="ES-J"/>
+			<xs:enumeration value="ES-L"/>
+			<xs:enumeration value="ES-LE"/>
+			<xs:enumeration value="ES-LO"/>
+			<xs:enumeration value="ES-LU"/>
+			<xs:enumeration value="ES-M"/>
+			<xs:enumeration value="ES-MA"/>
+			<xs:enumeration value="ES-MC"/>
+			<xs:enumeration value="ES-MD"/>
+			<xs:enumeration value="ES-ML"/>
+			<xs:enumeration value="ES-MU"/>
+			<xs:enumeration value="ES-NA"/>
+			<xs:enumeration value="ES-NC"/>
+			<xs:enumeration value="ES-O"/>
+			<xs:enumeration value="ES-OR"/>
+			<xs:enumeration value="ES-P"/>
+			<xs:enumeration value="ES-PM"/>
+			<xs:enumeration value="ES-PO"/>
+			<xs:enumeration value="ES-PV"/>
+			<xs:enumeration value="ES-RI"/>
+			<xs:enumeration value="ES-S"/>
+			<xs:enumeration value="ES-SA"/>
+			<xs:enumeration value="ES-SE"/>
+			<xs:enumeration value="ES-SG"/>
+			<xs:enumeration value="ES-SO"/>
+			<xs:enumeration value="ES-SS"/>
+			<xs:enumeration value="ES-T"/>
+			<xs:enumeration value="ES-TE"/>
+			<xs:enumeration value="ES-TF"/>
+			<xs:enumeration value="ES-TO"/>
+			<xs:enumeration value="ES-V"/>
+			<xs:enumeration value="ES-VA"/>
+			<xs:enumeration value="ES-VC"/>
+			<xs:enumeration value="ES-VI"/>
+			<xs:enumeration value="ES-Z"/>
+			<xs:enumeration value="ES-ZA"/>
+			<xs:enumeration value="FI-01"/>
+			<xs:enumeration value="FI-02"/>
+			<xs:enumeration value="FI-03"/>
+			<xs:enumeration value="FI-04"/>
+			<xs:enumeration value="FI-05"/>
+			<xs:enumeration value="FI-06"/>
+			<xs:enumeration value="FI-07"/>
+			<xs:enumeration value="FI-08"/>
+			<xs:enumeration value="FI-09"/>
+			<xs:enumeration value="FI-10"/>
+			<xs:enumeration value="FI-11"/>
+			<xs:enumeration value="FI-12"/>
+			<xs:enumeration value="FI-13"/>
+			<xs:enumeration value="FI-14"/>
+			<xs:enumeration value="FI-15"/>
+			<xs:enumeration value="FI-16"/>
+			<xs:enumeration value="FI-17"/>
+			<xs:enumeration value="FI-18"/>
+			<xs:enumeration value="FI-19"/>
+			<xs:enumeration value="FR-01"/>
+			<xs:enumeration value="FR-02"/>
+			<xs:enumeration value="FR-03"/>
+			<xs:enumeration value="FR-06"/>
+			<xs:enumeration value="FR-04"/>
+			<xs:enumeration value="FR-08"/>
+			<xs:enumeration value="FR-07"/>
+			<xs:enumeration value="FR-09"/>
+			<xs:enumeration value="FR-10"/>
+			<xs:enumeration value="FR-11"/>
+			<xs:enumeration value="FR-ARA"/>
+			<xs:enumeration value="FR-12"/>
+			<xs:enumeration value="FR-67"/>
+			<xs:enumeration value="FR-13"/>
+			<xs:enumeration value="FR-BFC"/>
+			<xs:enumeration value="FR-BRE"/>
+			<xs:enumeration value="FR-14"/>
+			<xs:enumeration value="FR-15"/>
+			<xs:enumeration value="FR-CVL"/>
+			<xs:enumeration value="FR-16"/>
+			<xs:enumeration value="FR-17"/>
+			<xs:enumeration value="FR-18"/>
+			<xs:enumeration value="FR-CP"/>
+			<xs:enumeration value="FR-19"/>
+			<xs:enumeration value="FR-COR"/>
+			<xs:enumeration value="FR-2A"/>
+			<xs:enumeration value="FR-23"/>
+			<xs:enumeration value="FR-21"/>
+			<xs:enumeration value="FR-22"/>
+			<xs:enumeration value="FR-79"/>
+			<xs:enumeration value="FR-24"/>
+			<xs:enumeration value="FR-25"/>
+			<xs:enumeration value="FR-26"/>
+			<xs:enumeration value="FR-91"/>
+			<xs:enumeration value="FR-27"/>
+			<xs:enumeration value="FR-28"/>
+			<xs:enumeration value="FR-29"/>
+			<xs:enumeration value="FR-30"/>
+			<xs:enumeration value="FR-32"/>
+			<xs:enumeration value="FR-33"/>
+			<xs:enumeration value="FR-GES"/>
+			<xs:enumeration value="FR-GUA"/>
+			<xs:enumeration value="FR-GP"/>
+			<xs:enumeration value="FR-GF"/>
+			<xs:enumeration value="FR-68"/>
+			<xs:enumeration value="FR-2B"/>
+			<xs:enumeration value="FR-31"/>
+			<xs:enumeration value="FR-43"/>
+			<xs:enumeration value="FR-52"/>
+			<xs:enumeration value="FR-74"/>
+			<xs:enumeration value="FR-70"/>
+			<xs:enumeration value="FR-87"/>
+			<xs:enumeration value="FR-05"/>
+			<xs:enumeration value="FR-65"/>
+			<xs:enumeration value="FR-HDF"/>
+			<xs:enumeration value="FR-92"/>
+			<xs:enumeration value="FR-34"/>
+			<xs:enumeration value="FR-35"/>
+			<xs:enumeration value="FR-36"/>
+			<xs:enumeration value="FR-37"/>
+			<xs:enumeration value="FR-38"/>
+			<xs:enumeration value="FR-39"/>
+			<xs:enumeration value="FR-LRE"/>
+			<xs:enumeration value="FR-RE"/>
+			<xs:enumeration value="FR-40"/>
+			<xs:enumeration value="FR-41"/>
+			<xs:enumeration value="FR-42"/>
+			<xs:enumeration value="FR-44"/>
+			<xs:enumeration value="FR-45"/>
+			<xs:enumeration value="FR-46"/>
+			<xs:enumeration value="FR-47"/>
+			<xs:enumeration value="FR-48"/>
+			<xs:enumeration value="FR-49"/>
+			<xs:enumeration value="FR-50"/>
+			<xs:enumeration value="FR-51"/>
+			<xs:enumeration value="FR-MQ"/>
+			<xs:enumeration value="FR-53"/>
+			<xs:enumeration value="FR-MAY"/>
+			<xs:enumeration value="FR-YT"/>
+			<xs:enumeration value="FR-54"/>
+			<xs:enumeration value="FR-55"/>
+			<xs:enumeration value="FR-56"/>
+			<xs:enumeration value="FR-57"/>
+			<xs:enumeration value="FR-58"/>
+			<xs:enumeration value="FR-59"/>
+			<xs:enumeration value="FR-NOR"/>
+			<xs:enumeration value="FR-NAQ"/>
+			<xs:enumeration value="FR-NC"/>
+			<xs:enumeration value="FR-OCC"/>
+			<xs:enumeration value="FR-60"/>
+			<xs:enumeration value="FR-61"/>
+			<xs:enumeration value="FR-75"/>
+			<xs:enumeration value="FR-62"/>
+			<xs:enumeration value="FR-PDL"/>
+			<xs:enumeration value="FR-PF"/>
+			<xs:enumeration value="FR-PAC"/>
+			<xs:enumeration value="FR-63"/>
+			<xs:enumeration value="FR-64"/>
+			<xs:enumeration value="FR-66"/>
+			<xs:enumeration value="FR-69"/>
+			<xs:enumeration value="FR-BL"/>
+			<xs:enumeration value="FR-MF"/>
+			<xs:enumeration value="FR-PM"/>
+			<xs:enumeration value="FR-72"/>
+			<xs:enumeration value="FR-73"/>
+			<xs:enumeration value="FR-71"/>
+			<xs:enumeration value="FR-76"/>
+			<xs:enumeration value="FR-93"/>
+			<xs:enumeration value="FR-77"/>
+			<xs:enumeration value="FR-80"/>
+			<xs:enumeration value="FR-81"/>
+			<xs:enumeration value="FR-82"/>
+			<xs:enumeration value="FR-TF"/>
+			<xs:enumeration value="FR-90"/>
+			<xs:enumeration value="FR-95"/>
+			<xs:enumeration value="FR-94"/>
+			<xs:enumeration value="FR-83"/>
+			<xs:enumeration value="FR-84"/>
+			<xs:enumeration value="FR-85"/>
+			<xs:enumeration value="FR-86"/>
+			<xs:enumeration value="FR-88"/>
+			<xs:enumeration value="FR-WF"/>
+			<xs:enumeration value="FR-89"/>
+			<xs:enumeration value="FR-78"/>
+			<xs:enumeration value="FR-IDF"/>
+			<xs:enumeration value="GR-A"/>
+			<xs:enumeration value="GR-I"/>
+			<xs:enumeration value="GR-G"/>
+			<xs:enumeration value="GR-C"/>
+			<xs:enumeration value="GR-F"/>
+			<xs:enumeration value="GR-B"/>
+			<xs:enumeration value="GR-M"/>
+			<xs:enumeration value="GR-L"/>
+			<xs:enumeration value="GR-J"/>
+			<xs:enumeration value="GR-H"/>
+			<xs:enumeration value="GR-E"/>
+			<xs:enumeration value="GR-K"/>
+			<xs:enumeration value="GR-69"/>
+			<xs:enumeration value="GR-D"/>
+			<xs:enumeration value="HR-07"/>
+			<xs:enumeration value="HR-12"/>
+			<xs:enumeration value="HR-19"/>
+			<xs:enumeration value="HR-21"/>
+			<xs:enumeration value="HR-18"/>
+			<xs:enumeration value="HR-04"/>
+			<xs:enumeration value="HR-06"/>
+			<xs:enumeration value="HR-02"/>
+			<xs:enumeration value="HR-09"/>
+			<xs:enumeration value="HR-20"/>
+			<xs:enumeration value="HR-14"/>
+			<xs:enumeration value="HR-11"/>
+			<xs:enumeration value="HR-08"/>
+			<xs:enumeration value="HR-03"/>
+			<xs:enumeration value="HR-17"/>
+			<xs:enumeration value="HR-05"/>
+			<xs:enumeration value="HR-10"/>
+			<xs:enumeration value="HR-16"/>
+			<xs:enumeration value="HR-13"/>
+			<xs:enumeration value="HR-01"/>
+			<xs:enumeration value="HR-15"/>
+			<xs:enumeration value="HU-BA"/>
+			<xs:enumeration value="HU-BZ"/>
+			<xs:enumeration value="HU-BU"/>
+			<xs:enumeration value="HU-BK"/>
+			<xs:enumeration value="HU-BE"/>
+			<xs:enumeration value="HU-BC"/>
+			<xs:enumeration value="HU-CS"/>
+			<xs:enumeration value="HU-DE"/>
+			<xs:enumeration value="HU-DU"/>
+			<xs:enumeration value="HU-EG"/>
+			<xs:enumeration value="HU-FE"/>
+			<xs:enumeration value="HU-GY"/>
+			<xs:enumeration value="HU-GS"/>
+			<xs:enumeration value="HU-HB"/>
+			<xs:enumeration value="HU-HE"/>
+			<xs:enumeration value="HU-HV"/>
+			<xs:enumeration value="HU-JN"/>
+			<xs:enumeration value="HU-KV"/>
+			<xs:enumeration value="HU-KM"/>
+			<xs:enumeration value="HU-KE"/>
+			<xs:enumeration value="HU-MI"/>
+			<xs:enumeration value="HU-NK"/>
+			<xs:enumeration value="HU-NY"/>
+			<xs:enumeration value="HU-NO"/>
+			<xs:enumeration value="HU-PE"/>
+			<xs:enumeration value="HU-PS"/>
+			<xs:enumeration value="HU-ST"/>
+			<xs:enumeration value="HU-SO"/>
+			<xs:enumeration value="HU-SN"/>
+			<xs:enumeration value="HU-SZ"/>
+			<xs:enumeration value="HU-SD"/>
+			<xs:enumeration value="HU-SS"/>
+			<xs:enumeration value="HU-SK"/>
+			<xs:enumeration value="HU-SH"/>
+			<xs:enumeration value="HU-SF"/>
+			<xs:enumeration value="HU-TB"/>
+			<xs:enumeration value="HU-TO"/>
+			<xs:enumeration value="HU-VA"/>
+			<xs:enumeration value="HU-VE"/>
+			<xs:enumeration value="HU-VM"/>
+			<xs:enumeration value="HU-ZA"/>
+			<xs:enumeration value="HU-ZE"/>
+			<xs:enumeration value="HU-ER"/>
+			<xs:enumeration value="IT-65"/>
+			<xs:enumeration value="IT-AG"/>
+			<xs:enumeration value="IT-AL"/>
+			<xs:enumeration value="IT-AN"/>
+			<xs:enumeration value="IT-AR"/>
+			<xs:enumeration value="IT-AP"/>
+			<xs:enumeration value="IT-AT"/>
+			<xs:enumeration value="IT-AV"/>
+			<xs:enumeration value="IT-BA"/>
+			<xs:enumeration value="IT-BT"/>
+			<xs:enumeration value="IT-77"/>
+			<xs:enumeration value="IT-BL"/>
+			<xs:enumeration value="IT-BN"/>
+			<xs:enumeration value="IT-BG"/>
+			<xs:enumeration value="IT-BI"/>
+			<xs:enumeration value="IT-BO"/>
+			<xs:enumeration value="IT-BZ"/>
+			<xs:enumeration value="IT-BS"/>
+			<xs:enumeration value="IT-BR"/>
+			<xs:enumeration value="IT-CA"/>
+			<xs:enumeration value="IT-78"/>
+			<xs:enumeration value="IT-CL"/>
+			<xs:enumeration value="IT-72"/>
+			<xs:enumeration value="IT-CB"/>
+			<xs:enumeration value="IT-CE"/>
+			<xs:enumeration value="IT-CT"/>
+			<xs:enumeration value="IT-CZ"/>
+			<xs:enumeration value="IT-CH"/>
+			<xs:enumeration value="IT-CO"/>
+			<xs:enumeration value="IT-CS"/>
+			<xs:enumeration value="IT-CR"/>
+			<xs:enumeration value="IT-KR"/>
+			<xs:enumeration value="IT-CN"/>
+			<xs:enumeration value="IT-45"/>
+			<xs:enumeration value="IT-EN"/>
+			<xs:enumeration value="IT-FM"/>
+			<xs:enumeration value="IT-FE"/>
+			<xs:enumeration value="IT-FI"/>
+			<xs:enumeration value="IT-FG"/>
+			<xs:enumeration value="IT-FC"/>
+			<xs:enumeration value="IT-36"/>
+			<xs:enumeration value="IT-FR"/>
+			<xs:enumeration value="IT-GE"/>
+			<xs:enumeration value="IT-GR"/>
+			<xs:enumeration value="IT-IM"/>
+			<xs:enumeration value="IT-IS"/>
+			<xs:enumeration value="IT-AQ"/>
+			<xs:enumeration value="IT-SP"/>
+			<xs:enumeration value="IT-LT"/>
+			<xs:enumeration value="IT-62"/>
+			<xs:enumeration value="IT-LE"/>
+			<xs:enumeration value="IT-LC"/>
+			<xs:enumeration value="IT-42"/>
+			<xs:enumeration value="IT-LI"/>
+			<xs:enumeration value="IT-LO"/>
+			<xs:enumeration value="IT-25"/>
+			<xs:enumeration value="IT-LU"/>
+			<xs:enumeration value="IT-MC"/>
+			<xs:enumeration value="IT-MN"/>
+			<xs:enumeration value="IT-57"/>
+			<xs:enumeration value="IT-MS"/>
+			<xs:enumeration value="IT-MT"/>
+			<xs:enumeration value="IT-ME"/>
+			<xs:enumeration value="IT-MI"/>
+			<xs:enumeration value="IT-MO"/>
+			<xs:enumeration value="IT-67"/>
+			<xs:enumeration value="IT-MB"/>
+			<xs:enumeration value="IT-NA"/>
+			<xs:enumeration value="IT-NO"/>
+			<xs:enumeration value="IT-NU"/>
+			<xs:enumeration value="IT-OR"/>
+			<xs:enumeration value="IT-PD"/>
+			<xs:enumeration value="IT-PA"/>
+			<xs:enumeration value="IT-PR"/>
+			<xs:enumeration value="IT-PV"/>
+			<xs:enumeration value="IT-PG"/>
+			<xs:enumeration value="IT-PU"/>
+			<xs:enumeration value="IT-PE"/>
+			<xs:enumeration value="IT-PC"/>
+			<xs:enumeration value="IT-21"/>
+			<xs:enumeration value="IT-PI"/>
+			<xs:enumeration value="IT-PT"/>
+			<xs:enumeration value="IT-PZ"/>
+			<xs:enumeration value="IT-PO"/>
+			<xs:enumeration value="IT-75"/>
+			<xs:enumeration value="IT-RG"/>
+			<xs:enumeration value="IT-RA"/>
+			<xs:enumeration value="IT-RC"/>
+			<xs:enumeration value="IT-RE"/>
+			<xs:enumeration value="IT-RI"/>
+			<xs:enumeration value="IT-RN"/>
+			<xs:enumeration value="IT-RM"/>
+			<xs:enumeration value="IT-RO"/>
+			<xs:enumeration value="IT-SA"/>
+			<xs:enumeration value="IT-88"/>
+			<xs:enumeration value="IT-SS"/>
+			<xs:enumeration value="IT-SV"/>
+			<xs:enumeration value="IT-82"/>
+			<xs:enumeration value="IT-SI"/>
+			<xs:enumeration value="IT-SR"/>
+			<xs:enumeration value="IT-SO"/>
+			<xs:enumeration value="IT-SD"/>
+			<xs:enumeration value="IT-TA"/>
+			<xs:enumeration value="IT-TE"/>
+			<xs:enumeration value="IT-TR"/>
+			<xs:enumeration value="IT-TO"/>
+			<xs:enumeration value="IT-52"/>
+			<xs:enumeration value="IT-TP"/>
+			<xs:enumeration value="IT-32"/>
+			<xs:enumeration value="IT-TN"/>
+			<xs:enumeration value="IT-TV"/>
+			<xs:enumeration value="IT-55"/>
+			<xs:enumeration value="IT-23"/>
+			<xs:enumeration value="IT-VA"/>
+			<xs:enumeration value="IT-34"/>
+			<xs:enumeration value="IT-VE"/>
+			<xs:enumeration value="IT-VB"/>
+			<xs:enumeration value="IT-VC"/>
+			<xs:enumeration value="IT-VR"/>
+			<xs:enumeration value="IT-VV"/>
+			<xs:enumeration value="IT-VI"/>
+			<xs:enumeration value="IT-VT"/>
+			<xs:enumeration value="LT-01"/>
+			<xs:enumeration value="LT-AL"/>
+			<xs:enumeration value="LT-02"/>
+			<xs:enumeration value="LT-03"/>
+			<xs:enumeration value="LT-04"/>
+			<xs:enumeration value="LT-05"/>
+			<xs:enumeration value="LT-06"/>
+			<xs:enumeration value="LT-07"/>
+			<xs:enumeration value="LT-08"/>
+			<xs:enumeration value="LT-09"/>
+			<xs:enumeration value="LT-10"/>
+			<xs:enumeration value="LT-11"/>
+			<xs:enumeration value="LT-12"/>
+			<xs:enumeration value="LT-13"/>
+			<xs:enumeration value="LT-14"/>
+			<xs:enumeration value="LT-16"/>
+			<xs:enumeration value="LT-KU"/>
+			<xs:enumeration value="LT-15"/>
+			<xs:enumeration value="LT-17"/>
+			<xs:enumeration value="LT-19"/>
+			<xs:enumeration value="LT-21"/>
+			<xs:enumeration value="LT-KL"/>
+			<xs:enumeration value="LT-20"/>
+			<xs:enumeration value="LT-22"/>
+			<xs:enumeration value="LT-23"/>
+			<xs:enumeration value="LT-18"/>
+			<xs:enumeration value="LT-24"/>
+			<xs:enumeration value="LT-25"/>
+			<xs:enumeration value="LT-MR"/>
+			<xs:enumeration value="LT-26"/>
+			<xs:enumeration value="LT-27"/>
+			<xs:enumeration value="LT-28"/>
+			<xs:enumeration value="LT-29"/>
+			<xs:enumeration value="LT-30"/>
+			<xs:enumeration value="LT-31"/>
+			<xs:enumeration value="LT-PN"/>
+			<xs:enumeration value="LT-32"/>
+			<xs:enumeration value="LT-33"/>
+			<xs:enumeration value="LT-34"/>
+			<xs:enumeration value="LT-35"/>
+			<xs:enumeration value="LT-36"/>
+			<xs:enumeration value="LT-37"/>
+			<xs:enumeration value="LT-38"/>
+			<xs:enumeration value="LT-39"/>
+			<xs:enumeration value="LT-40"/>
+			<xs:enumeration value="LT-48"/>
+			<xs:enumeration value="LT-50"/>
+			<xs:enumeration value="LT-TA"/>
+			<xs:enumeration value="LT-51"/>
+			<xs:enumeration value="LT-TE"/>
+			<xs:enumeration value="LT-52"/>
+			<xs:enumeration value="LT-53"/>
+			<xs:enumeration value="LT-54"/>
+			<xs:enumeration value="LT-UT"/>
+			<xs:enumeration value="LT-55"/>
+			<xs:enumeration value="LT-56"/>
+			<xs:enumeration value="LT-VL"/>
+			<xs:enumeration value="LT-57"/>
+			<xs:enumeration value="LT-58"/>
+			<xs:enumeration value="LT-59"/>
+			<xs:enumeration value="LT-60"/>
+			<xs:enumeration value="LT-41"/>
+			<xs:enumeration value="LT-42"/>
+			<xs:enumeration value="LT-44"/>
+			<xs:enumeration value="LT-SA"/>
+			<xs:enumeration value="LT-43"/>
+			<xs:enumeration value="LT-45"/>
+			<xs:enumeration value="LT-46"/>
+			<xs:enumeration value="LT-47"/>
+			<xs:enumeration value="LT-49"/>
+			<xs:enumeration value="LU-DI"/>
+			<xs:enumeration value="LU-ES"/>
+			<xs:enumeration value="LU-GR"/>
+			<xs:enumeration value="LU-EC"/>
+			<xs:enumeration value="LU-CA"/>
+			<xs:enumeration value="LU-CL"/>
+			<xs:enumeration value="LU-LU"/>
+			<xs:enumeration value="LU-ME"/>
+			<xs:enumeration value="LU-RD"/>
+			<xs:enumeration value="LU-RM"/>
+			<xs:enumeration value="LU-VD"/>
+			<xs:enumeration value="LU-WI"/>
+			<xs:enumeration value="LV-001"/>
+			<xs:enumeration value="LV-002"/>
+			<xs:enumeration value="LV-003"/>
+			<xs:enumeration value="LV-004"/>
+			<xs:enumeration value="LV-005"/>
+			<xs:enumeration value="LV-006"/>
+			<xs:enumeration value="LV-007"/>
+			<xs:enumeration value="LV-008"/>
+			<xs:enumeration value="LV-009"/>
+			<xs:enumeration value="LV-010"/>
+			<xs:enumeration value="LV-012"/>
+			<xs:enumeration value="LV-013"/>
+			<xs:enumeration value="LV-014"/>
+			<xs:enumeration value="LV-015"/>
+			<xs:enumeration value="LV-016"/>
+			<xs:enumeration value="LV-017"/>
+			<xs:enumeration value="LV-018"/>
+			<xs:enumeration value="LV-019"/>
+			<xs:enumeration value="LV-020"/>
+			<xs:enumeration value="LV-021"/>
+			<xs:enumeration value="LV-023"/>
+			<xs:enumeration value="LV-022"/>
+			<xs:enumeration value="LV-024"/>
+			<xs:enumeration value="LV-DGV"/>
+			<xs:enumeration value="LV-025"/>
+			<xs:enumeration value="LV-026"/>
+			<xs:enumeration value="LV-027"/>
+			<xs:enumeration value="LV-028"/>
+			<xs:enumeration value="LV-029"/>
+			<xs:enumeration value="LV-031"/>
+			<xs:enumeration value="LV-032"/>
+			<xs:enumeration value="LV-033"/>
+			<xs:enumeration value="LV-034"/>
+			<xs:enumeration value="LV-035"/>
+			<xs:enumeration value="LV-036"/>
+			<xs:enumeration value="LV-037"/>
+			<xs:enumeration value="LV-038"/>
+			<xs:enumeration value="LV-039"/>
+			<xs:enumeration value="LV-040"/>
+			<xs:enumeration value="LV-JEL"/>
+			<xs:enumeration value="LV-041"/>
+			<xs:enumeration value="LV-JKB"/>
+			<xs:enumeration value="LV-042"/>
+			<xs:enumeration value="LV-JUR"/>
+			<xs:enumeration value="LV-043"/>
+			<xs:enumeration value="LV-045"/>
+			<xs:enumeration value="LV-046"/>
+			<xs:enumeration value="LV-048"/>
+			<xs:enumeration value="LV-049"/>
+			<xs:enumeration value="LV-047"/>
+			<xs:enumeration value="LV-050"/>
+			<xs:enumeration value="LV-044"/>
+			<xs:enumeration value="LV-053"/>
+			<xs:enumeration value="LV-LPX"/>
+			<xs:enumeration value="LV-054"/>
+			<xs:enumeration value="LV-057"/>
+			<xs:enumeration value="LV-058"/>
+			<xs:enumeration value="LV-055"/>
+			<xs:enumeration value="LV-056"/>
+			<xs:enumeration value="LV-059"/>
+			<xs:enumeration value="LV-060"/>
+			<xs:enumeration value="LV-061"/>
+			<xs:enumeration value="LV-062"/>
+			<xs:enumeration value="LV-063"/>
+			<xs:enumeration value="LV-064"/>
+			<xs:enumeration value="LV-065"/>
+			<xs:enumeration value="LV-066"/>
+			<xs:enumeration value="LV-067"/>
+			<xs:enumeration value="LV-068"/>
+			<xs:enumeration value="LV-069"/>
+			<xs:enumeration value="LV-073"/>
+			<xs:enumeration value="LV-074"/>
+			<xs:enumeration value="LV-075"/>
+			<xs:enumeration value="LV-070"/>
+			<xs:enumeration value="LV-071"/>
+			<xs:enumeration value="LV-072"/>
+			<xs:enumeration value="LV-076"/>
+			<xs:enumeration value="LV-078"/>
+			<xs:enumeration value="LV-079"/>
+			<xs:enumeration value="LV-080"/>
+			<xs:enumeration value="LV-081"/>
+			<xs:enumeration value="LV-082"/>
+			<xs:enumeration value="LV-083"/>
+			<xs:enumeration value="LV-REZ"/>
+			<xs:enumeration value="LV-077"/>
+			<xs:enumeration value="LV-RIX"/>
+			<xs:enumeration value="LV-084"/>
+			<xs:enumeration value="LV-086"/>
+			<xs:enumeration value="LV-085"/>
+			<xs:enumeration value="LV-087"/>
+			<xs:enumeration value="LV-088"/>
+			<xs:enumeration value="LV-089"/>
+			<xs:enumeration value="LV-091"/>
+			<xs:enumeration value="LV-093"/>
+			<xs:enumeration value="LV-092"/>
+			<xs:enumeration value="LV-094"/>
+			<xs:enumeration value="LV-095"/>
+			<xs:enumeration value="LV-096"/>
+			<xs:enumeration value="LV-090"/>
+			<xs:enumeration value="LV-097"/>
+			<xs:enumeration value="LV-099"/>
+			<xs:enumeration value="LV-098"/>
+			<xs:enumeration value="LV-100"/>
+			<xs:enumeration value="LV-101"/>
+			<xs:enumeration value="LV-VMR"/>
+			<xs:enumeration value="LV-102"/>
+			<xs:enumeration value="LV-104"/>
+			<xs:enumeration value="LV-105"/>
+			<xs:enumeration value="LV-VEN"/>
+			<xs:enumeration value="LV-106"/>
+			<xs:enumeration value="LV-107"/>
+			<xs:enumeration value="LV-108"/>
+			<xs:enumeration value="LV-109"/>
+			<xs:enumeration value="LV-103"/>
+			<xs:enumeration value="LV-110"/>
+			<xs:enumeration value="LV-011"/>
+			<xs:enumeration value="LV-030"/>
+			<xs:enumeration value="LV-051"/>
+			<xs:enumeration value="LV-052"/>
+			<xs:enumeration value="MT-01"/>
+			<xs:enumeration value="MT-02"/>
+			<xs:enumeration value="MT-03"/>
+			<xs:enumeration value="MT-04"/>
+			<xs:enumeration value="MT-05"/>
+			<xs:enumeration value="MT-06"/>
+			<xs:enumeration value="MT-07"/>
+			<xs:enumeration value="MT-08"/>
+			<xs:enumeration value="MT-09"/>
+			<xs:enumeration value="MT-10"/>
+			<xs:enumeration value="MT-11"/>
+			<xs:enumeration value="MT-13"/>
+			<xs:enumeration value="MT-14"/>
+			<xs:enumeration value="MT-15"/>
+			<xs:enumeration value="MT-16"/>
+			<xs:enumeration value="MT-17"/>
+			<xs:enumeration value="MT-12"/>
+			<xs:enumeration value="MT-19"/>
+			<xs:enumeration value="MT-20"/>
+			<xs:enumeration value="MT-21"/>
+			<xs:enumeration value="MT-22"/>
+			<xs:enumeration value="MT-23"/>
+			<xs:enumeration value="MT-24"/>
+			<xs:enumeration value="MT-25"/>
+			<xs:enumeration value="MT-26"/>
+			<xs:enumeration value="MT-27"/>
+			<xs:enumeration value="MT-28"/>
+			<xs:enumeration value="MT-29"/>
+			<xs:enumeration value="MT-30"/>
+			<xs:enumeration value="MT-32"/>
+			<xs:enumeration value="MT-33"/>
+			<xs:enumeration value="MT-34"/>
+			<xs:enumeration value="MT-35"/>
+			<xs:enumeration value="MT-36"/>
+			<xs:enumeration value="MT-31"/>
+			<xs:enumeration value="MT-37"/>
+			<xs:enumeration value="MT-38"/>
+			<xs:enumeration value="MT-39"/>
+			<xs:enumeration value="MT-40"/>
+			<xs:enumeration value="MT-41"/>
+			<xs:enumeration value="MT-42"/>
+			<xs:enumeration value="MT-43"/>
+			<xs:enumeration value="MT-44"/>
+			<xs:enumeration value="MT-45"/>
+			<xs:enumeration value="MT-46"/>
+			<xs:enumeration value="MT-47"/>
+			<xs:enumeration value="MT-50"/>
+			<xs:enumeration value="MT-51"/>
+			<xs:enumeration value="MT-48"/>
+			<xs:enumeration value="MT-49"/>
+			<xs:enumeration value="MT-52"/>
+			<xs:enumeration value="MT-53"/>
+			<xs:enumeration value="MT-54"/>
+			<xs:enumeration value="MT-55"/>
+			<xs:enumeration value="MT-56"/>
+			<xs:enumeration value="MT-57"/>
+			<xs:enumeration value="MT-58"/>
+			<xs:enumeration value="MT-59"/>
+			<xs:enumeration value="MT-60"/>
+			<xs:enumeration value="MT-61"/>
+			<xs:enumeration value="MT-62"/>
+			<xs:enumeration value="MT-63"/>
+			<xs:enumeration value="MT-18"/>
+			<xs:enumeration value="MT-64"/>
+			<xs:enumeration value="MT-65"/>
+			<xs:enumeration value="MT-66"/>
+			<xs:enumeration value="MT-67"/>
+			<xs:enumeration value="MT-68"/>
+			<xs:enumeration value="NL-AW"/>
+			<xs:enumeration value="NL-BQ1"/>
+			<xs:enumeration value="NL-CW"/>
+			<xs:enumeration value="NL-DR"/>
+			<xs:enumeration value="NL-FL"/>
+			<xs:enumeration value="NL-FR"/>
+			<xs:enumeration value="NL-GE"/>
+			<xs:enumeration value="NL-GR"/>
+			<xs:enumeration value="NL-LI"/>
+			<xs:enumeration value="NL-NB"/>
+			<xs:enumeration value="NL-NH"/>
+			<xs:enumeration value="NL-OV"/>
+			<xs:enumeration value="NL-BQ2"/>
+			<xs:enumeration value="NL-BQ3"/>
+			<xs:enumeration value="NL-SX"/>
+			<xs:enumeration value="NL-UT"/>
+			<xs:enumeration value="NL-ZE"/>
+			<xs:enumeration value="NL-ZH"/>
+			<xs:enumeration value="PL-02"/>
+			<xs:enumeration value="PL-04"/>
+			<xs:enumeration value="PL-06"/>
+			<xs:enumeration value="PL-08"/>
+			<xs:enumeration value="PL-14"/>
+			<xs:enumeration value="PL-12"/>
+			<xs:enumeration value="PL-16"/>
+			<xs:enumeration value="PL-18"/>
+			<xs:enumeration value="PL-20"/>
+			<xs:enumeration value="PL-22"/>
+			<xs:enumeration value="PL-28"/>
+			<xs:enumeration value="PL-30"/>
+			<xs:enumeration value="PL-32"/>
+			<xs:enumeration value="PL-10"/>
+			<xs:enumeration value="PL-24"/>
+			<xs:enumeration value="PL-26"/>
+			<xs:enumeration value="PT-01"/>
+			<xs:enumeration value="PT-02"/>
+			<xs:enumeration value="PT-03"/>
+			<xs:enumeration value="PT-04"/>
+			<xs:enumeration value="PT-05"/>
+			<xs:enumeration value="PT-06"/>
+			<xs:enumeration value="PT-08"/>
+			<xs:enumeration value="PT-09"/>
+			<xs:enumeration value="PT-10"/>
+			<xs:enumeration value="PT-11"/>
+			<xs:enumeration value="PT-12"/>
+			<xs:enumeration value="PT-13"/>
+			<xs:enumeration value="PT-30"/>
+			<xs:enumeration value="PT-20"/>
+			<xs:enumeration value="PT-14"/>
+			<xs:enumeration value="PT-15"/>
+			<xs:enumeration value="PT-16"/>
+			<xs:enumeration value="PT-17"/>
+			<xs:enumeration value="PT-18"/>
+			<xs:enumeration value="PT-07"/>
+			<xs:enumeration value="RO-AB"/>
+			<xs:enumeration value="RO-AR"/>
+			<xs:enumeration value="RO-AG"/>
+			<xs:enumeration value="RO-BC"/>
+			<xs:enumeration value="RO-BH"/>
+			<xs:enumeration value="RO-BN"/>
+			<xs:enumeration value="RO-BT"/>
+			<xs:enumeration value="RO-BV"/>
+			<xs:enumeration value="RO-BR"/>
+			<xs:enumeration value="RO-B"/>
+			<xs:enumeration value="RO-BZ"/>
+			<xs:enumeration value="RO-CS"/>
+			<xs:enumeration value="RO-CJ"/>
+			<xs:enumeration value="RO-CT"/>
+			<xs:enumeration value="RO-CV"/>
+			<xs:enumeration value="RO-CL"/>
+			<xs:enumeration value="RO-DJ"/>
+			<xs:enumeration value="RO-DB"/>
+			<xs:enumeration value="RO-GL"/>
+			<xs:enumeration value="RO-GR"/>
+			<xs:enumeration value="RO-GJ"/>
+			<xs:enumeration value="RO-HR"/>
+			<xs:enumeration value="RO-HD"/>
+			<xs:enumeration value="RO-IL"/>
+			<xs:enumeration value="RO-IS"/>
+			<xs:enumeration value="RO-IF"/>
+			<xs:enumeration value="RO-MM"/>
+			<xs:enumeration value="RO-MH"/>
+			<xs:enumeration value="RO-MS"/>
+			<xs:enumeration value="RO-NT"/>
+			<xs:enumeration value="RO-OT"/>
+			<xs:enumeration value="RO-PH"/>
+			<xs:enumeration value="RO-SM"/>
+			<xs:enumeration value="RO-SB"/>
+			<xs:enumeration value="RO-SV"/>
+			<xs:enumeration value="RO-SJ"/>
+			<xs:enumeration value="RO-TR"/>
+			<xs:enumeration value="RO-TM"/>
+			<xs:enumeration value="RO-TL"/>
+			<xs:enumeration value="RO-VS"/>
+			<xs:enumeration value="RO-VN"/>
+			<xs:enumeration value="RO-VL"/>
+			<xs:enumeration value="SE-K"/>
+			<xs:enumeration value="SE-W"/>
+			<xs:enumeration value="SE-I"/>
+			<xs:enumeration value="SE-X"/>
+			<xs:enumeration value="SE-N"/>
+			<xs:enumeration value="SE-Z"/>
+			<xs:enumeration value="SE-F"/>
+			<xs:enumeration value="SE-H"/>
+			<xs:enumeration value="SE-G"/>
+			<xs:enumeration value="SE-BD"/>
+			<xs:enumeration value="SE-M"/>
+			<xs:enumeration value="SE-AB"/>
+			<xs:enumeration value="SE-D"/>
+			<xs:enumeration value="SE-C"/>
+			<xs:enumeration value="SE-S"/>
+			<xs:enumeration value="SE-AC"/>
+			<xs:enumeration value="SE-Y"/>
+			<xs:enumeration value="SE-U"/>
+			<xs:enumeration value="SE-O"/>
+			<xs:enumeration value="SE-T"/>
+			<xs:enumeration value="SE-E"/>
+			<xs:enumeration value="SI-001"/>
+			<xs:enumeration value="SI-213"/>
+			<xs:enumeration value="SI-195"/>
+			<xs:enumeration value="SI-002"/>
+			<xs:enumeration value="SI-148"/>
+			<xs:enumeration value="SI-149"/>
+			<xs:enumeration value="SI-003"/>
+			<xs:enumeration value="SI-150"/>
+			<xs:enumeration value="SI-004"/>
+			<xs:enumeration value="SI-005"/>
+			<xs:enumeration value="SI-006"/>
+			<xs:enumeration value="SI-151"/>
+			<xs:enumeration value="SI-007"/>
+			<xs:enumeration value="SI-008"/>
+			<xs:enumeration value="SI-009"/>
+			<xs:enumeration value="SI-152"/>
+			<xs:enumeration value="SI-011"/>
+			<xs:enumeration value="SI-012"/>
+			<xs:enumeration value="SI-013"/>
+			<xs:enumeration value="SI-014"/>
+			<xs:enumeration value="SI-153"/>
+			<xs:enumeration value="SI-196"/>
+			<xs:enumeration value="SI-018"/>
+			<xs:enumeration value="SI-019"/>
+			<xs:enumeration value="SI-154"/>
+			<xs:enumeration value="SI-020"/>
+			<xs:enumeration value="SI-155"/>
+			<xs:enumeration value="SI-021"/>
+			<xs:enumeration value="SI-156"/>
+			<xs:enumeration value="SI-022"/>
+			<xs:enumeration value="SI-157"/>
+			<xs:enumeration value="SI-023"/>
+			<xs:enumeration value="SI-024"/>
+			<xs:enumeration value="SI-025"/>
+			<xs:enumeration value="SI-026"/>
+			<xs:enumeration value="SI-027"/>
+			<xs:enumeration value="SI-028"/>
+			<xs:enumeration value="SI-207"/>
+			<xs:enumeration value="SI-029"/>
+			<xs:enumeration value="SI-030"/>
+			<xs:enumeration value="SI-031"/>
+			<xs:enumeration value="SI-158"/>
+			<xs:enumeration value="SI-032"/>
+			<xs:enumeration value="SI-159"/>
+			<xs:enumeration value="SI-161"/>
+			<xs:enumeration value="SI-162"/>
+			<xs:enumeration value="SI-160"/>
+			<xs:enumeration value="SI-034"/>
+			<xs:enumeration value="SI-035"/>
+			<xs:enumeration value="SI-036"/>
+			<xs:enumeration value="SI-037"/>
+			<xs:enumeration value="SI-038"/>
+			<xs:enumeration value="SI-039"/>
+			<xs:enumeration value="SI-040"/>
+			<xs:enumeration value="SI-041"/>
+			<xs:enumeration value="SI-163"/>
+			<xs:enumeration value="SI-042"/>
+			<xs:enumeration value="SI-043"/>
+			<xs:enumeration value="SI-044"/>
+			<xs:enumeration value="SI-045"/>
+			<xs:enumeration value="SI-046"/>
+			<xs:enumeration value="SI-047"/>
+			<xs:enumeration value="SI-049"/>
+			<xs:enumeration value="SI-164"/>
+			<xs:enumeration value="SI-050"/>
+			<xs:enumeration value="SI-197"/>
+			<xs:enumeration value="SI-165"/>
+			<xs:enumeration value="SI-051"/>
+			<xs:enumeration value="SI-048"/>
+			<xs:enumeration value="SI-052"/>
+			<xs:enumeration value="SI-053"/>
+			<xs:enumeration value="SI-166"/>
+			<xs:enumeration value="SI-054"/>
+			<xs:enumeration value="SI-055"/>
+			<xs:enumeration value="SI-056"/>
+			<xs:enumeration value="SI-057"/>
+			<xs:enumeration value="SI-058"/>
+			<xs:enumeration value="SI-059"/>
+			<xs:enumeration value="SI-060"/>
+			<xs:enumeration value="SI-061"/>
+			<xs:enumeration value="SI-062"/>
+			<xs:enumeration value="SI-063"/>
+			<xs:enumeration value="SI-208"/>
+			<xs:enumeration value="SI-064"/>
+			<xs:enumeration value="SI-167"/>
+			<xs:enumeration value="SI-065"/>
+			<xs:enumeration value="SI-066"/>
+			<xs:enumeration value="SI-068"/>
+			<xs:enumeration value="SI-067"/>
+			<xs:enumeration value="SI-069"/>
+			<xs:enumeration value="SI-198"/>
+			<xs:enumeration value="SI-070"/>
+			<xs:enumeration value="SI-168"/>
+			<xs:enumeration value="SI-071"/>
+			<xs:enumeration value="SI-072"/>
+			<xs:enumeration value="SI-073"/>
+			<xs:enumeration value="SI-074"/>
+			<xs:enumeration value="SI-169"/>
+			<xs:enumeration value="SI-075"/>
+			<xs:enumeration value="SI-212"/>
+			<xs:enumeration value="SI-170"/>
+			<xs:enumeration value="SI-076"/>
+			<xs:enumeration value="SI-199"/>
+			<xs:enumeration value="SI-078"/>
+			<xs:enumeration value="SI-077"/>
+			<xs:enumeration value="SI-079"/>
+			<xs:enumeration value="SI-080"/>
+			<xs:enumeration value="SI-081"/>
+			<xs:enumeration value="SI-082"/>
+			<xs:enumeration value="SI-083"/>
+			<xs:enumeration value="SI-084"/>
+			<xs:enumeration value="SI-085"/>
+			<xs:enumeration value="SI-086"/>
+			<xs:enumeration value="SI-171"/>
+			<xs:enumeration value="SI-087"/>
+			<xs:enumeration value="SI-088"/>
+			<xs:enumeration value="SI-089"/>
+			<xs:enumeration value="SI-090"/>
+			<xs:enumeration value="SI-091"/>
+			<xs:enumeration value="SI-172"/>
+			<xs:enumeration value="SI-093"/>
+			<xs:enumeration value="SI-092"/>
+			<xs:enumeration value="SI-200"/>
+			<xs:enumeration value="SI-173"/>
+			<xs:enumeration value="SI-094"/>
+			<xs:enumeration value="SI-174"/>
+			<xs:enumeration value="SI-095"/>
+			<xs:enumeration value="SI-175"/>
+			<xs:enumeration value="SI-096"/>
+			<xs:enumeration value="SI-097"/>
+			<xs:enumeration value="SI-100"/>
+			<xs:enumeration value="SI-099"/>
+			<xs:enumeration value="SI-101"/>
+			<xs:enumeration value="SI-102"/>
+			<xs:enumeration value="SI-103"/>
+			<xs:enumeration value="SI-176"/>
+			<xs:enumeration value="SI-098"/>
+			<xs:enumeration value="SI-201"/>
+			<xs:enumeration value="SI-209"/>
+			<xs:enumeration value="SI-104"/>
+			<xs:enumeration value="SI-177"/>
+			<xs:enumeration value="SI-107"/>
+			<xs:enumeration value="SI-106"/>
+			<xs:enumeration value="SI-105"/>
+			<xs:enumeration value="SI-108"/>
+			<xs:enumeration value="SI-178"/>
+			<xs:enumeration value="SI-109"/>
+			<xs:enumeration value="SI-110"/>
+			<xs:enumeration value="SI-111"/>
+			<xs:enumeration value="SI-112"/>
+			<xs:enumeration value="SI-113"/>
+			<xs:enumeration value="SI-114"/>
+			<xs:enumeration value="SI-179"/>
+			<xs:enumeration value="SI-180"/>
+			<xs:enumeration value="SI-202"/>
+			<xs:enumeration value="SI-115"/>
+			<xs:enumeration value="SI-203"/>
+			<xs:enumeration value="SI-181"/>
+			<xs:enumeration value="SI-204"/>
+			<xs:enumeration value="SI-182"/>
+			<xs:enumeration value="SI-116"/>
+			<xs:enumeration value="SI-210"/>
+			<xs:enumeration value="SI-205"/>
+			<xs:enumeration value="SI-184"/>
+			<xs:enumeration value="SI-010"/>
+			<xs:enumeration value="SI-128"/>
+			<xs:enumeration value="SI-129"/>
+			<xs:enumeration value="SI-130"/>
+			<xs:enumeration value="SI-185"/>
+			<xs:enumeration value="SI-186"/>
+			<xs:enumeration value="SI-131"/>
+			<xs:enumeration value="SI-132"/>
+			<xs:enumeration value="SI-133"/>
+			<xs:enumeration value="SI-187"/>
+			<xs:enumeration value="SI-134"/>
+			<xs:enumeration value="SI-188"/>
+			<xs:enumeration value="SI-135"/>
+			<xs:enumeration value="SI-136"/>
+			<xs:enumeration value="SI-137"/>
+			<xs:enumeration value="SI-138"/>
+			<xs:enumeration value="SI-139"/>
+			<xs:enumeration value="SI-189"/>
+			<xs:enumeration value="SI-140"/>
+			<xs:enumeration value="SI-141"/>
+			<xs:enumeration value="SI-142"/>
+			<xs:enumeration value="SI-143"/>
+			<xs:enumeration value="SI-144"/>
+			<xs:enumeration value="SI-015"/>
+			<xs:enumeration value="SI-016"/>
+			<xs:enumeration value="SI-017"/>
+			<xs:enumeration value="SI-033"/>
+			<xs:enumeration value="SI-183"/>
+			<xs:enumeration value="SI-118"/>
+			<xs:enumeration value="SI-119"/>
+			<xs:enumeration value="SI-120"/>
+			<xs:enumeration value="SI-211"/>
+			<xs:enumeration value="SI-117"/>
+			<xs:enumeration value="SI-121"/>
+			<xs:enumeration value="SI-122"/>
+			<xs:enumeration value="SI-123"/>
+			<xs:enumeration value="SI-124"/>
+			<xs:enumeration value="SI-206"/>
+			<xs:enumeration value="SI-125"/>
+			<xs:enumeration value="SI-194"/>
+			<xs:enumeration value="SI-126"/>
+			<xs:enumeration value="SI-127"/>
+			<xs:enumeration value="SI-190"/>
+			<xs:enumeration value="SI-146"/>
+			<xs:enumeration value="SI-191"/>
+			<xs:enumeration value="SI-147"/>
+			<xs:enumeration value="SI-192"/>
+			<xs:enumeration value="SI-193"/>
+			<xs:enumeration value="SK-BC"/>
+			<xs:enumeration value="SK-BL"/>
+			<xs:enumeration value="SK-KI"/>
+			<xs:enumeration value="SK-NI"/>
+			<xs:enumeration value="SK-PV"/>
+			<xs:enumeration value="SK-TC"/>
+			<xs:enumeration value="SK-TA"/>
+			<xs:enumeration value="SK-ZI"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

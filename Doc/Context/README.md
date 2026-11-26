@@ -28,4 +28,13 @@ en el mismo trabajo que cambia el código.
 
 ## Normativa
 
-- [`dr369e21.md`](Normativa/dr369e21.md): resumen del diseño de registro oficial DR369e21 (páginas, correcciones y formato de importes).
+- [`Normativa/`](Normativa/): documentación **oficial** del modelo 369 (AEAT y BOE), descargada con la skill
+  `download-modelo369` (`.agents/skills/`). Contiene `actual/` (diseño de registro DR369e21, descripción de la
+  presentación por fichero y ejemplos, guía y notas explicativas de la ventanilla única, folletos, XSD del formulario
+  normalizado de registros de operaciones y normativa del BOE en `actual/normativa/`), `paginas/` (texto de la ficha
+  G420, la ayuda técnica, la ayuda por régimen, «IVA y comercio electrónico», las novedades de normativa y el manual
+  del IVA), `historico/` (versiones sustituidas), `manifest.json` y [`CHANGELOG.md`](Normativa/CHANGELOG.md) (qué se
+  bajó, versiones vigentes, alertas y lo que queda por descargar a mano). Contrasta con ella cualquier decisión sobre
+  páginas, campos, regímenes o plazos; para refrescarla, ejecuta la skill.
+- [`dr369e21.md`](Normativa/dr369e21.md): resumen escrito a mano del diseño de registro oficial DR369e21 (páginas,
+  correcciones y formato de importes). No lo toca la skill: si el diseño cambia, se actualiza a mano.

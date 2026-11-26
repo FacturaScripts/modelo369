@@ -1,0 +1,2413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:saf="urn:safoss:v1" targetNamespace="urn:safoss:v1" elementFormDefault="qualified" version="1.00">
+	<!--
+=======*** DISCLAIMER ***=======
+When introducing a new version of the XSD, the new version must be added to the SAFOSSVersionEnum_Type.
+
+============ HISTORY ===========
+  		- 1.00 		14/09/2021		Version Submitted for Acceptance - SfA - implementing review comments.
+		- 0.01		30/08/2021		Initial version Submitted for Review - SfR.
+-->
+	<xs:include schemaLocation="isotypes_v3.xsd">
+		<xs:annotation>
+			<xs:documentation>
+			This "isotypes_v3.xsd" file contains the definition of all the ISO codes (Country and Currency codes) used in this schema.
+			This schema is the one used by the One Stop Shop system, extended to consider the 'ZZ' country code, 'XK' code (assigned to Kosovo), 'MSCONCountryCode_Type' to only list Member States including Northern Ireland and 'RegionalCountryCode_Type' to list the EU regional country code. It is important to note that it uses the list of the country codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').
+			</xs:documentation>
+		</xs:annotation>
+	</xs:include>
+	<xs:complexType name="AddressFreeOrStruct_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				This type defines the structure of the address, which can be defined as a text in free format, as structured format, or as a mix of both.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:choice>
+				<xs:element name="AddressFree" type="xs:string">
+					<xs:annotation>
+						<xs:documentation>The address defined in free format.
+						Notes:
+						- The postal code must be provided, if available;
+						- This element must contain the address as it should appear on an envelope with each line separated by a carriage return character;
+						- If the address is not known, this element must be filled in with "Unknown".</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:sequence>
+					<xs:element name="AddressStruct" type="saf:AddressStruct_Type">
+						<xs:annotation>
+							<xs:documentation>The address defined in structured format.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="AddressFree" type="xs:string" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>The address defined in free format.
+							Notes:
+							- The postal code must be provided, if available;
+							- This element must contain the address as it should appear on an envelope with each line separated by a carriage return character;
+							- If provided, this address in free format is always accompanied with an address in structured format (see "AddressStruct" element).</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:choice>
+			<xs:element name="Country" type="saf:CountryCode_Type">
+				<xs:annotation>
+					<xs:documentation>Country of the address, excluding the "Unknown" value (ZZ).
+					It uses the list of the country codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AddressStruct_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				This type defines the structure of the address, in structured format.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Street" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The street.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BuildingIdentifier" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The identifier of the building on the street, typically a number.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SuiteIdentifier" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The identifier of an office or similar part of a building.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="FloorIdentifier" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The identifier of a floor within a building.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DistrictName" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The name of the district of the address.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="POB" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The post office box.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PostCode" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The post code of the address, which must be provided if available.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="City" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>The city of the address.
+					If the city is not known, this element must be filled in with "Unknown".</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CountrySubentity" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>A geographic area of the country larger than district or city, for example a county, a department, a land, a canton, etc.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OtherLocalId" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Some other component of the address.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="BillingAddress_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the billing address of the customer, based on the information contained in the issued invoice (Article 63c 1(j) and 2(i) of [REG218/2011]).
+				It is worth mentioning that the country code of the billing address could be outside the European Union. The billing address shall be seen as the customer address and not necessarily the place of consumption.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="BillingAddressID" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>
+						The identifier of the billing address. This identifier must be unique in time and space.
+						The list of billing addresses shall not include more than one billing address with the same BillingAddressID.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="AddressFree" type="xs:string">
+					<xs:annotation>
+						<xs:documentation>The address defined in free format.
+						Notes:
+						- The postal code must be provided, if available;
+						- This element must contain the address as it should appear on an envelope with each line separated by a carriage return character;
+						- If the address is not known, this element must be filled in with "Unknown".</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:sequence>
+					<xs:element name="AddressStruct" type="saf:AddressStruct_Type">
+						<xs:annotation>
+							<xs:documentation>The address defined in structured format.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="AddressFree" type="xs:string" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>The address defined in free format.
+							Notes:
+							- The postal code must be provided, if available;
+							- This element must contain the address as it should appear on an envelope with each line separated by a carriage return character;
+							- If provided, this address in free format is always accompanied with an address in structured format (see "AddressStruct" element).</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:choice>
+			<xs:element name="Country" type="saf:CountryCodeWithUnknown_Type">
+				<xs:annotation>
+					<xs:documentation>The country of the address, including the "Unknown" value (ZZ). The "Unknown" value (ZZ) must be used if and only if the country is not known.
+					It uses the list of the country codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="BillingIndicators_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type indicates whether it concerns transactions/documents issued by the taxable person, or on behalf of the taxable person by a third party.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="PartyBillingIndicator" type="saf:PartyBillingIndicatorEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The indicator whether it concerns transactions/documents issued by the taxable person (0), or on behalf of the taxable person by a third party (1).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SourceBilling" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>
+						Each unique key identifies a different programme where "0" identifies the transactions/documents issued 
+						by the programme that generates the SAF-OSS.
+						The remaining keys identify the transactions/documents issued in other programmes which have been integrated 
+						into the programme that generates the SAF-OSS.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Currency_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the original currency used when issuing the transaction/invoice.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="CurrencyCode" type="saf:currCode_Type">
+				<xs:annotation>
+					<xs:documentation>The currency code, which must be filled in according to norm ISO 4217.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CurrencyAmount" type="saf:PositiveMonetaryAmount_Type">
+				<xs:annotation>
+					<xs:documentation>The gross total in the original currency of the document/transaction (not only EUR).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ExchangeRate" type="saf:PositiveAmount_Type">
+				<xs:annotation>
+					<xs:documentation>The exchange rate used in the conversion into EUR.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustomerLocation_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining all the evidence used in the decision-making process even if, in the end, only one has been used to determine the country of consumption.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="EvidenceforCustomerLocation" type="saf:CustomerLocationEvidenceEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Evidence for the customer location (e.g. "Billing address of the customer", "IP address or geolocation", etc.) (Article 63c 1(k) of [REG282/2011]).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LocationEvidence" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The evidence that made possible to determine the country of consumption according to the  field "EvidenceforCustomerLocation", 
+						e.g., IP Address, phone number with country calling code, International Bank Account Number (IBAN) or other payment service reference used, etc.
+						When the billing address is used as evidence, this field must be filled in with one of the BillingAddressID's unique identifiers from the Customer element (see "Customer/BillingAddressID").
+						If the place of consumption is determined by the place of delivery, the present element must be filled in with "Place of delivery" and the ShipToAddress  element (see "MSC/ShipToAddress") must be filled in with the address.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LocationEvidenceIndicator" type="saf:CustomerLocationEvidenceIndicatorEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Indicator whether the evidence is discarded or used during the decision-making process.
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="CustomerLocationEvidenceEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the evidence for customer location (Article 63c 1(k) of [REG282/2011]).
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="A">
+				<xs:annotation>
+					<xs:documentation>Billing address of the customer.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="B">
+				<xs:annotation>
+					<xs:documentation>IP address or geolocation.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="C">
+				<xs:annotation>
+					<xs:documentation>Bank details.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="D">
+				<xs:annotation>
+					<xs:documentation>Mobile country codes or SIM card used by the customer.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="E">
+				<xs:annotation>
+					<xs:documentation>Location of the fixed landline used for service.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="F">
+				<xs:annotation>
+					<xs:documentation>Other means.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="G">
+				<xs:annotation>
+					<xs:documentation>Place of delivery.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="H">
+				<xs:annotation>
+					<xs:documentation>Other payment services.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="I">
+				<xs:annotation>
+					<xs:documentation>ID card/passport.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomerLocationEvidenceIndicatorEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the indicator defining whether the evidence is discarded or used during the decision-making process.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:int">
+			<xs:enumeration value="0">
+				<xs:annotation>
+					<xs:documentation>The evidence is discarded during the decision-making process.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="1">
+				<xs:annotation>
+					<xs:documentation>The evidence is used during the decision-making process.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Customer_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows providing information regarding one customer of the taxable person.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="CustomerID" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The identifier of the customer. This identifier must be unique in time and space.
+						The list of customers shall not include more than one registration with the same CustomerID. 
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomerTaxID" type="saf:CustomerTaxID_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The tax identification number/tax registration number of the customer, if known.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomerName" type="saf:NameOfCustomer_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The name of the customer.
+						This element must be filled in if requested and an invoice has been issued (Article 63c 1(j) and 2(i) of [REG282/2011]). 
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BillingAddress" type="saf:BillingAddress_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The billing address of the customer.
+						This element must be filled in if requested and an invoice has been issued (Article 63c 1(j) and 2(i) of [REG282/2011]).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipToAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The known different permanent places of delivery associated to the customer file.
+						If a different place of delivery is mentioned in a transportation document or invoice 
+						which will not be in the customer file for future use, there is no need for it to be mentioned in this element (Article 63c 1(a), 1(k), 2(a) and 2(j) of [REG282/2011]).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Telephone" type="saf:PhoneNumber_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The telephone number of the customer.
+						It is worth mentioning that the country's calling code must be populated in this field, if any.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Email" type="saf:EMail_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The e-mail address of the customer.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustomerTaxID_Type">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="TaxCountryID" type="saf:CountryCode_Type" use="required">
+					<xs:annotation>
+						<xs:documentation>
+							The country code of the country that provided the tax identification number/tax registration number.
+							It uses the list of the country codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="DataLocation_Type">
+		<xs:annotation>
+			<xs:documentation>
+				The identification of the service provider on which the data is kept and/or 
+				the identification of the third party that issues documents on behalf of the taxable person.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ProviderTaxID" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The tax identification number/tax registration number of the service provider and/or 
+						the third party that issue(s) documents on behalf of the taxable person.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ProviderName" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The name of the service provider and/or the third party that issue(s) documents on behalf of the taxable person.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Country" type="saf:CountryCode_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The country code where data is kept and/or the third party's country of origin code.
+						It uses the list of the country codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="DocTypeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the document type.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DN">
+				<xs:annotation>
+					<xs:documentation>Delivery note</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TG">
+				<xs:annotation>
+					<xs:documentation>Transport guide (include here the global transport documents)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CN">
+				<xs:annotation>
+					<xs:documentation>Consignment note</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RN">
+				<xs:annotation>
+					<xs:documentation>Return note</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OT">
+				<xs:annotation>
+					<xs:documentation>Other</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="DocumentReference_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining information regarding the document references (Article 63c 2(m) of [REG282/2011]).
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="DocumentType" type="saf:DocTypeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The type of the document (e.g. "Delivery note", "Consignment note", etc.).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentReference" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unique consignment number.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentDate" type="saf:RestrictedDate_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The document date.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="DocumentStatusEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the indicator whether the status is Normal (N) or Cancelled (C).
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="N">
+				<xs:annotation>
+					<xs:documentation>Normal</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="C">
+				<xs:annotation>
+					<xs:documentation>Cancelled document/transaction</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="DocumentTotals_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the document/transaction totals.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TaxPayable" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The total amount of taxes in EUR (Article 63c 1(g) and 2(g) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TaxableAmount" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The total of the document/transaction without taxes in EUR (Article 63c 1(d) and 2(d) of [REG282/2011]).
+						It is worth mentioning that this element must not include the amounts relating to taxes.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GrossTotal" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The total of the document/transaction with taxes in EUR.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Currency" type="saf:Currency_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The original currency used when issuing the transaction/invoice.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Payment" type="saf:Payment_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The type of payment.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="EMail_Type">
+		<xs:annotation>
+			<xs:documentation>This type enforces the format for the e-mail address.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:token">
+			<xs:pattern value="[^@]+@[^\.]+\..+">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">A regular expression for e-mail addresses.
+						This regular expression matches amongst other "something@someserver.com", "firstname.lastname@mailserver.domain.com",
+						"username-something@some-server.tld".</xs:documentation>
+				</xs:annotation>
+			</xs:pattern>
+			<!--<xs:pattern value="([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})">-->
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GoodsCodeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>This type enumerates the allowed values for the product category for goods.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GD">
+				<xs:annotation>
+					<xs:documentation>Goods</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TX">
+				<xs:annotation>
+					<xs:documentation>Other taxes besides VAT (e.g. environmental taxes)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OT">
+				<xs:annotation>
+					<xs:documentation>Other (e.g. freights, insurances, etc.)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Header_Type">
+		<xs:annotation>
+			<xs:documentation>
+				The Header contains the general information relating to the taxpayer to whom the records refer. 
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="SAF-OSSFileVersion" type="saf:SAFOSSVersionEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Identification of the SAF-OSS version being used.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SAF-OSSFileDateCreated" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Date of production of SAF-OSS.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SAF-OSSFileCountry" type="saf:CountryCode_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The taxable person's country of origin code. This could be a non-EU country.
+						It uses the list of the country codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OSSVATRegistrationNumber" type="saf:TraderID_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The VAT Registration Number assigned by the Member State of identification (MSID).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CompanyName" type="saf:NameOfCompany_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Official designation of the company’s or taxpayer’s name.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BusinessName" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Commercial designation of the taxable person.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StartDate" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date of the first day of the reporting period for this XML file.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="EndDate" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date of the last day of the reporting period for this XML file.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CurrencyCode" type="saf:currCode_Type" fixed="EUR">
+				<xs:annotation>
+					<xs:documentation>
+						The standard currency to be used in the monetary type fields, which is "EUR" (defined as fixed value).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DataLocation" type="saf:DataLocation_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The identification of the service provider on which the data is kept and/or 
+						the identification of the third party that issues documents on behalf of the taxable person.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="HeaderComment" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Additional comments.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Telephone" type="saf:PhoneNumber_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The telephone number of the taxable person.
+						It is worth mentioning that the country's calling code must be populated in this field, if any.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Email" type="saf:EMail_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The e-mail address of the taxable person.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Website" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The website URL of the taxable person.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Line_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type defines the information regarding each line of a transaction/invoice.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LineNumber" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>
+						The number of the line as it appears in the original transaction/invoice.
+						It is worth mentioning that the lines must be exported following the same order as in the original transaction/invoice and must be unique within the transaction/invoice.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MSC" type="saf:MSC_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place of consumption (Article 63c 1(a) and 2(a) of [REG282/2011]).
+						This element must be filled in whenever the place of consumption differs in each line, otherwise it is possible to fill in solely the "MSC" element of parent element Transaction_Type.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OrderReferences" type="saf:OrderReference_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The order number or unique transaction number (Article 63c 2(l) of [REG282/2011]).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentReferences" type="saf:DocumentReference_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The document references (Article 63c 2(m) of [REG282/2011]).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ProductCode" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unique code in the list of goods/services (Article 63c 2(b) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ProductCategory" type="saf:ServicesGoodsCodeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The product category (Article 63c 1(b) of [REG282/2011]).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ClassificationCode" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The Combined Nomenclature (CN) codes for goods or Classification of Products by Activity (CPA) codes for services.
+						Examples:
+						- 92029030 for CN code;
+						- 611051 for CPA code.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Description" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The description of the transaction/invoice line (Article 63c 1(b) and 2(b) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Quantity" type="saf:PositiveAmount_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The quantity of the services/goods supplies (Article 63c 1(b) and 2(b) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UnitOfMeasure" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unit of measure.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UnitPrice" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The unit price in EUR.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DateofSupply" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date of the dispatch of the goods or of the delivery of the service (Article 63c 1(c) and 2(c) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="References" type="saf:Reference_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						References to sales correction documents (Article 63c 1(e) and 2(e) of [REG282/2011]).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="DebitAmount" type="saf:PositiveMonetaryAmountEUR_Type">
+					<xs:annotation>
+						<xs:documentation>
+							The debit amount entry line in the sales account (issued credit notes) in EUR (Article 63c 1(d), 1(e), 2(d) and 2(e) of [REG282/2011]).
+						</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="CreditAmount" type="saf:PositiveMonetaryAmountEUR_Type">
+					<xs:annotation>
+						<xs:documentation>
+							The credit amount entry line in the sales account (issued transactions or invoices and debit notes) in EUR (Article 63c 1(d), 1(e), 2(d) and 2(e) of [REG282/2011]).
+						</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="Tax" type="saf:Tax_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The type of tax (Article 63c 1(f) and 2(f) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SettlementAmount" type="saf:PositiveMonetaryAmountEUR_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The amount of line discount and proportional global discount in EUR (Article 63c 1(d), 1(e), 2(d) and 2(e) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MasterFiles_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type contains information regarding the Customers of the Company or Taxpayer for a given tax period.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Customer" type="saf:Customer_Type" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						Information regarding one of the customers of the taxpayer.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+				<xs:unique name="BillingAddressIDUnique">
+					<xs:annotation>
+						<xs:documentation>The BillingAddressID identifier must unique within the billing addresses of one Customer.</xs:documentation>
+					</xs:annotation>
+					<xs:selector xpath="saf:BillingAddress"/>
+					<xs:field xpath="saf:BillingAddressID"/>
+				</xs:unique>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MovementOfGoods_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the movement of goods (i.e. list of transportation documents and transactions).
+				Cancelled transportation documents and transactions should be shown, making it possible to verify the sequence of the documents' numeration. Except for lines without fiscal relevance, namely technical descriptions, installation instructions and guarantee conditions, all transportation document and transaction lines should be exported.
+				
+				It is worth mentioning that there is a possibility of no transportation of goods occurred in a period. If this happens, the fields "NumberOfMovementLines" and "TotalQuantityIssued" will have to be filled in with the value "0" and no "StockMovement" shall be reported.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="NumberOfMovementLines" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>The total number of transactions, including cancelled ones.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TotalQuantityIssued" type="saf:PositiveAmount_Type">
+				<xs:annotation>
+					<xs:documentation>The control sum of the quantity field, excluding any cancelled transactions.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StockMovement" type="saf:StockMovement_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The transport transactions/documents.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+				<xs:unique name="uniqueLineNumberinMovementOfGoods">
+					<xs:annotation>
+						<xs:documentation>The line number must be unique within the movement of goods.</xs:documentation>
+					</xs:annotation>
+					<xs:selector xpath="saf:Line"/>
+					<xs:field xpath="saf:LineNumber"/>
+				</xs:unique>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MSC_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the place of consumption (Article 63c 1(a) and 2(a) of [REG282/2011]).
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Country" type="saf:MSCONCountryCode_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The country of the place of consumption, which must be a Member State, including Northern Ireland (XI).
+						It uses the list of the MS codes compliant with ISO-3166-1 Alpha 2 standard (except for Greece which uses 'EL').
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomerLocation" type="saf:CustomerLocation_Type" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						All the evidence used in the decision-making process even if, in the end, only one has been used to determine the country of consumption.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipToAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the delivery place where goods or services have been made available for the client or anyone the client has assigned (Article 63c 1(k) and 2(j) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipFromAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place of the shipping of the articles sold to the customer (Article 63c 1(k) and 2(j) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementEndTime" type="saf:RestrictedDateTime_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the end of goods transport, including hour, minute and second and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementStartTime" type="saf:RestrictedDateTime_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the beginning of goods transport, including hour, minute and second and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="NameStruct_Type">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				This type defines the structure of the name, in structured format.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="PrecedingTitle" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Preceding title, for example "Her Excellency".</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Title" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The list of titles, for example "Mr.", "Ms.", "Doctor".
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="FirstName" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>The first name.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MiddleName" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The list of middle names.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="NamePrefix" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The name prefix, for example "von".</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LastName" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>The last name/family name.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GenerationIdentifier" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+							The list of generation identifiers, for example "Junior", "Senior".
+							If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Suffix" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The list of suffixes, for example "PhD", "UOM".
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GeneralSuffix" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>A general suffix, for example "Retired".</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MaidenName" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>A prior surname, for example "Before marriage".</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="NameType_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the type of name.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="indiv">
+				<xs:annotation>
+					<xs:documentation>Individual</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="alias">
+				<xs:annotation>
+					<xs:documentation>Otherwise called</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="nick">
+				<xs:annotation>
+					<xs:documentation>Nickname</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="aka">
+				<xs:annotation>
+					<xs:documentation>Also known as</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="dba">
+				<xs:annotation>
+					<xs:documentation>Doing business as</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="legal">
+				<xs:annotation>
+					<xs:documentation>Legal name</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="atbirth">
+				<xs:annotation>
+					<xs:documentation>At birth</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="unknown">
+				<xs:annotation>
+					<xs:documentation>If unknown, fill in "unknown"</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="NameOfCustomer_Type">
+		<xs:annotation>
+			<xs:documentation>This type allows defining the customer name as a text in free format, as structured format, or as a mix of both; preceded by the type of the customer name (e.g. "Individual", "Legal Name", etc.), based on the information contained in the issued invoice (Article 63c 1(j) and 2(i) of [REG218/2011]).</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="NameType" type="saf:NameType_Type">
+				<xs:annotation>
+					<xs:documentation>The type of the customer name (e.g. "Individual", "Legal Name", etc.).
+					The value of this element must be selected from a pre-defined enumeration list.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<!--<xs:annotation>
+					<xs:documentation>NameOfCustomer_Type is composed of a "choice" allowing to define a name as free text, structured format, or a mix of both. Permitting to add an address in free format after the structure format ensures that at least, a name is provided but also both if the taxable person desires.</xs:documentation>
+				</xs:annotation> -->
+				<xs:element name="NameFree" type="xs:string">
+					<xs:annotation>
+						<xs:documentation>The name defined in free format.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:sequence>
+					<xs:element name="NameStruct" type="saf:NameStruct_Type">
+						<xs:annotation>
+							<xs:documentation>The name defined in structured format.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="NameFree" type="xs:string" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>The name defined in free format.
+							If provided, this name in free format is always accompanied with a name in structured format (see "NameStruct" element).</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="NameOfCompany_Type">
+		<xs:annotation>
+			<xs:documentation>Type allowing to define the company name as a text in free format, as structured format, or as a mix of both.</xs:documentation>
+		</xs:annotation>
+		<xs:choice>
+			<xs:element name="NameFree" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>The company name defined in free format.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:sequence>
+				<xs:element name="NameStruct" type="saf:NameStruct_Type">
+					<xs:annotation>
+						<xs:documentation>The company name defined in structured format.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="NameFree" type="xs:string" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The company name defined in free format.
+						If provided, this company name in free format is always accompanied with a company name in structured format (see "NameStruct" element).</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="OrderReference_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the order number or the unique transaction number.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="OriginatingON" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>The order number or the unique transaction number.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OrderDate" type="saf:RestrictedDate_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The order date.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="OSSSchemeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the OSS Scheme applicable to the transaction/document.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:int">
+			<xs:enumeration value="0">
+				<xs:annotation>
+					<xs:documentation>Non-Union scheme</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="1">
+				<xs:annotation>
+					<xs:documentation>Union scheme</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="2">
+				<xs:annotation>
+					<xs:documentation>Import scheme</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="9">
+				<xs:annotation>
+					<xs:documentation>Other sales (sales not made under the aforementioned schemes)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OSSSchemeWoNUEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the OSS Scheme applicable to the transaction/document, without the Non-Union Scheme.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:int">
+			<xs:enumeration value="1">
+				<xs:annotation>
+					<xs:documentation>Union scheme</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="2">
+				<xs:annotation>
+					<xs:documentation>Import scheme</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="9">
+				<xs:annotation>
+					<xs:documentation>Other sales (sales not made under the aforementioned schemes)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PartyBillingIndicatorEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the definition of billing indicator.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:int">
+			<xs:enumeration value="0">
+				<xs:annotation>
+					<xs:documentation>If it concerns transactions/documents issued by the taxable person.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="1">
+				<xs:annotation>
+					<xs:documentation>For transactions/documents issued on behalf of the taxable person by a third party.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentMechanismEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the payment mechanism.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CD">
+				<xs:annotation>
+					<xs:documentation>Cash on delivery</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CH">
+				<xs:annotation>
+					<xs:documentation>Cheque</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="DC">
+				<xs:annotation>
+					<xs:documentation>Debit Card</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CC">
+				<xs:annotation>
+					<xs:documentation>Credit Card</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="BT">
+				<xs:annotation>
+					<xs:documentation>Bank Transfer (including direct debit)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="GC">
+				<xs:annotation>
+					<xs:documentation>Gift card/voucher</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PP">
+				<xs:annotation>
+					<xs:documentation>E-money (E-wallet and E-money payments)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OT">
+				<xs:annotation>
+					<xs:documentation>Other</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentTypeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the type of payment.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AP">
+				<xs:annotation>
+					<xs:documentation>Advanced Payment</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PP">
+				<xs:annotation>
+					<xs:documentation>Partial Payment</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TP">
+				<xs:annotation>
+					<xs:documentation>Total Payment</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Payment_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information about the type of payment.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="PaymentType" type="saf:PaymentTypeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The type of payment (Article 63c 1(i) of [REG282/2011]).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PaymentDate" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date when the payment was made (Article 63c 1(h) and 2(h) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PaymentAmount" type="saf:PositiveMonetaryAmount_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The amount of the payment, in any currency (not only EUR) (Article 63c 1(h) and 2(h) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="PaymentMechanism" type="saf:PaymentMechanismEnum_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The payment mechanism.
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="Period_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enforces the format of the taxable period.
+				For Union scheme and non-Union scheme: Q1.yyyy to Q4.yyyy.
+				For Import scheme: M1.yyyy to M12.yyyy.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="Q[1-4][.]{1}[0-9]{4}|M0[1-9][.]{1}[0-9]{4}||M1[0-2][.]{1}[0-9]{4}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PhoneNumber_Type">
+		<xs:annotation>
+			<xs:documentation>This type enforces the format for the telephone number.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="(\+)?[0-9 \-]{0,20}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PositiveAmount_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enforces the format for decimal value greater than 0. 
+				Note that decimal and monetary elements include values without rounding.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:decimal">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="PositiveMonetaryAmount_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining positive amount with a currency. 
+				Decimal and monetary fields include values without rounding.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="saf:PositiveAmount_Type">
+				<xs:attribute name="Currency" type="saf:currCode_Type" use="required">
+					<xs:annotation>
+						<xs:documentation>
+							This attribute allows defining the currency. 							
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="PositiveMonetaryAmountEUR_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining positive amount with a currency fixed to "EUR". 
+				Decimal and monetary fields include values without rounding.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="saf:PositiveAmount_Type">
+				<xs:attribute name="Currency" type="saf:currCode_Type" use="required" fixed="EUR">
+					<xs:annotation>
+						<xs:documentation>
+							This attribute allows defining the currency. 							
+						</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="Reference_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining information related to the reference to sales correction documents.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Reference" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						In the case of credit or debit notes or equivalent transactions, reference to the invoice/transaction, through the unique identification of the invoice/transaction, if it exists in the respective systems.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Reason" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The credit or debit reason.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="RestrictedDate_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enforces the format for the date elements, which must follow  "YYYY-MM-DD", where:
+				- YYYY represents the year;
+				- MM represents the month;
+				- DD represents the day.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:date">
+			<xs:pattern value="\d{4}-\d{2}-\d{2}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RestrictedDateTime_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enforces the format for the date and time elements, which must follow the format "YYYY-MM-DDThh:mm:ssTimezone", where:
+				- YYYY represents the year;
+				- MM represents the month;
+				- DD represents the day;
+				- T is a static separator;
+				- hh represents the hours;
+				- mm represents the minutes;
+				- ss represents the seconds;
+				- Timezone represents the appropriate time zone (UTC offset), representing by "±hh:mm" (± sign is either + or -). 
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:dateTime">
+			<xs:pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\+|\-)\d{2}:\d{2}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Root_Type">
+		<xs:annotation>
+			<xs:documentation>
+				The Root element of current XSD file.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Header" type="saf:Header_Type">
+				<xs:annotation>
+					<xs:documentation>
+						General information relating to the taxpayer to whom the records refer. 
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MasterFiles" type="saf:MasterFiles_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Information regarding the Customers of the Company or Taxpayer mentioned in the Header for a given Tax Period.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SourceDocuments" type="saf:SourceDocuments_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Information regarding transactions, movements of goods or both.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="SAF-OSS" type="saf:Root_Type">
+		<xs:annotation>
+			<xs:documentation>
+				The entry point of the XSD file.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:key name="MasterFile_CustomerId_Key">
+			<xs:annotation>
+				<xs:documentation>The list of clients shall not include more than one registration with the same CustomerID.</xs:documentation>
+			</xs:annotation>
+			<xs:selector xpath="saf:MasterFiles/saf:Customer"/>
+			<xs:field xpath="saf:CustomerID"/>
+		</xs:key>
+		<xs:keyref name="Transaction_CustomerId_RefKey" refer="saf:MasterFile_CustomerId_Key">
+			<xs:annotation>
+				<xs:documentation>The CustomerID in each Transaction must be declared in the Customer MasterFile.</xs:documentation>
+			</xs:annotation>
+			<xs:selector xpath="saf:SourceDocuments/saf:Transactions/saf:Transaction"/>
+			<xs:field xpath="saf:CustomerID"/>
+		</xs:keyref>
+		<xs:keyref name="StockMovement_CustomerId_RefKey" refer="saf:MasterFile_CustomerId_Key">
+			<xs:annotation>
+				<xs:documentation>The CustomerID in each StockMovement must be declared in the Customer MasterFile.</xs:documentation>
+			</xs:annotation>
+			<xs:selector xpath="saf:SourceDocuments/saf:MovementOfGoods/saf:StockMovement"/>
+			<xs:field xpath="saf:CustomerID"/>
+		</xs:keyref>
+	</xs:element>
+	<xs:simpleType name="SAFOSSVersionEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the version of the SAF-OSS being used.
+				It is worth mentioning that the list of values will be updated each time a new version of the SAF-OSS is produced.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="1.00">
+				<xs:annotation>
+					<xs:documentation>
+						Version 1.00 of SAF-OSS.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="SalesStatus_Type">
+		<xs:annotation>
+			<xs:documentation>
+				The status of the sales transaction/document.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TransactionStatus" type="saf:DocumentStatusEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Indicator whether the status of the sales transaction/document is Normal (N) or Cancelled (C).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TransactionStatusDate" type="saf:RestrictedDateTime_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the last recording of transaction status, including hours, minutes and seconds and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Reason" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Reason of transaction status change.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="ServicesGoodsCodeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the product category for goods and services.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BA">
+				<xs:annotation>
+					<xs:documentation>
+						Radio or television programmes transmitted or retransmitted over a radio or television network.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="BB">
+				<xs:annotation>
+					<xs:documentation>
+						Radio or television programmes distributed via the Internet or similar electronic network (IP streaming) if broadcast live or simultaneous to their being transmitted or retransmitted over a radio or television network.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TA">
+				<xs:annotation>
+					<xs:documentation>
+						Fixed and mobile telephone services for the transmission and switching of voice, data and video, including telephone services with an imaging component, otherwise known as videophone services.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TB">
+				<xs:annotation>
+					<xs:documentation>
+						Telephone services provided through the Internet, including voice over Internet Protocol (VoIP).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TC">
+				<xs:annotation>
+					<xs:documentation>
+						Voice mail, call waiting, call forwarding, caller identification, three-way calling and other call management services.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TD">
+				<xs:annotation>
+					<xs:documentation>Paging services.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TE">
+				<xs:annotation>
+					<xs:documentation>Audiotext services.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TF">
+				<xs:annotation>
+					<xs:documentation>Facsimile, telegraph and telex.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TG">
+				<xs:annotation>
+					<xs:documentation>
+						Telephone helpdesk services by which assistance is provided to users in case of problems with their radio or television network, Internet or similar electronic network.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TH">
+				<xs:annotation>
+					<xs:documentation>
+						Access to the Internet, including the World Wide Web.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TI">
+				<xs:annotation>
+					<xs:documentation>
+						Private network connections providing telecommunications links for the exclusive use of the client.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TJ">
+				<xs:annotation>
+					<xs:documentation>
+						Private network connections providing telecommunications links for the exclusive use of the client.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TK">
+				<xs:annotation>
+					<xs:documentation>
+						The onward supply of the audio and audio-visual output of a media service provider via communications networks by someone other than the media service provider.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SA">
+				<xs:annotation>
+					<xs:documentation>
+						Website supply, web-hosting, distance maintenance of programmes and equipment.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SB">
+				<xs:annotation>
+					<xs:documentation>
+						Supply of software and updating thereof.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SC">
+				<xs:annotation>
+					<xs:documentation>
+						Supply of images, text and information and making available of databases.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SD">
+				<xs:annotation>
+					<xs:documentation>
+						Supply of music, films and games, including games of chance and gambling games, and of political, cultural, artistic, sporting, scientific and entertainment broadcasts and events.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SE">
+				<xs:annotation>
+					<xs:documentation>
+						Supply of distance teaching.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="GD">
+				<xs:annotation>
+					<xs:documentation>
+						Goods.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OS">
+				<xs:annotation>
+					<xs:documentation>
+						Other services.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="TX">
+				<xs:annotation>
+					<xs:documentation>
+						Other taxes besides VAT (e.g. environmental taxes).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OT">
+				<xs:annotation>
+					<xs:documentation>
+						Other (e.g. freights, insurances, etc.).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="SourceDocuments_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding transactions, movements of goods or both.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Transactions" type="saf:Transactions_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information regarding all the sales transactions/documents of the taxable person.
+						The cancelled documents/transactions should be shown, making it possible to verify the sequence of the documents’ numeration.
+						Except for lines without fiscal relevance, namely technical descriptions, installation instructions and guarantee conditions, 
+						all document/transaction lines should be exported.
+					</xs:documentation>
+				</xs:annotation>
+				<xs:unique name="uniqueTransactionNo">
+					<xs:annotation>
+						<xs:documentation>The number of the transaction/document must be unique within the transactions.</xs:documentation>
+					</xs:annotation>
+					<xs:selector xpath="saf:Transaction"/>
+					<xs:field xpath="saf:TransactionNo"/>
+				</xs:unique>
+			</xs:element>
+			<xs:element name="MovementOfGoods" type="saf:MovementOfGoods_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						List of transportation documents and transactions.
+						Cancelled transportation documents and transactions should be shown, making it possible to verify the sequence of the documents' numeration. Except for lines without fiscal relevance, namely technical descriptions, installation instructions and guarantee conditions, all transportation document and transaction lines should be exported.
+					</xs:documentation>
+				</xs:annotation>
+				<xs:unique name="uniqueMovementNo">
+					<xs:annotation>
+						<xs:documentation>The number of the transaction/document must be unique within the movements of goods.</xs:documentation>
+					</xs:annotation>
+					<xs:selector xpath="saf:StockMovement"/>
+					<xs:field xpath="saf:MovementNo"/>
+				</xs:unique>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="StockDocumentTotal_Type">
+		<xs:annotation>
+			<xs:documentation>
+				Information about the transactions/documents total.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TaxPayable" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The total amount of taxes in EUR (Article 63c 1(g) and 2(g) of [REG282/2011]).
+						Note that when this is not valued in the database, this element must be filled in with "0.00".
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TaxableAmount" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The total of the document/transaction without taxes in EUR (Article 63c 1(d) and 2(d) of [REG282/2011]).
+						Notes:
+						- This element must not include the amounts relating to taxes.
+						- When this is not valued in the database, this element must be filled in with "0.00".
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GrossTotal" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The total of the document/transaction with taxes in EUR.
+						When not valued in the database, it must be filled in with "0.00".
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Currency" type="saf:Currency_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The original currency used when issuing the transaction/invoice.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="StockLine_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type defines the information regarding each line of a transport document/transaction.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LineNumber" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>
+						The number of the line as it appears in the original transport document/transaction.
+						It is worth mentioning that the lines must be exported following the same order as in the original document/transaction and must be unique within the document/transaction.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipToAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place where the transport ends and goods have been made available to the client or anyone the client has assigned (Article 63c 1(k) and 2(j) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipFromAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place where the dispatch or the transport begins (Article 63c 1(k) and 2(j) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementEndTime" type="saf:RestrictedDateTime_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the end of goods transport, including hour, minute and second and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementStartTime" type="saf:RestrictedDateTime_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the beginning of goods transport, including hour, minute and second and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OrderReferences" type="saf:OrderReference_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The order number or unique transaction number (Article 63c 2(l) of [REG282/2011]).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ProductCode" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unique code in the list of goods (Article 63c 1(b) and 2(b) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ProductCategory" type="saf:GoodsCodeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The product category.
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ClassificationCode" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The Combined Nomenclature (CN) codes for goods (Classification of Products by Activity (CPA) codes for services, if mentioned).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Description" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						Description of the document/transaction line (Article 63c 1(b) and 2(b) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Quantity" type="saf:PositiveAmount_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The quantity of the goods supplies (Article 63c 1(b) and 2(b) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UnitOfMeasure" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unit of measure.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UnitPrice" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The unit price in EUR.
+						Note that when this is not valued in the database, this element must be filled in with "0.00".
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DateofSupply" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date of the dispatch of the goods (Article 63c 1(c) and 2(c) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="DebitAmount" type="saf:PositiveMonetaryAmountEUR_Type">
+					<xs:annotation>
+						<xs:documentation>
+							The debit amount for entry of goods in EUR (Article 63c 1(l) and 2(k) of [REG282/2011]).
+							Note that when this is not valued in the database, this element must be filled in with "0.00".
+						</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="CreditAmount" type="saf:PositiveMonetaryAmountEUR_Type">
+					<xs:annotation>
+						<xs:documentation>
+							The credit amount for exit of goods in EUR.
+							Note that when this is not valued in the database, this element must be filled in with "0.00".
+						</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="Tax" type="saf:Tax_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The type of tax (Article 63c 1(f), 1(l), 2(f) and 2(k) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SettlementAmount" type="saf:PositiveMonetaryAmountEUR_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The amount of line discount and proportional global discount in EUR (Article 63c 1(d), 1(e), 2(d) and 2(e) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="StockMovement_Type">
+		<xs:annotation>
+			<xs:documentation>This type allows defining the information regarding transport transactions/documents.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="MovementNo" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unique number of the transport transaction/document (Article 63c 2(m) of [REG282/2011]).
+						This number must be unique in time and space.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentStatus" type="saf:TransportStatus_Type">
+				<xs:annotation>
+					<xs:documentation>The status of the transport transaction/document.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Period" type="saf:Period_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The quarter/month of the taxation period.
+						For Union scheme and non-Union scheme: Q1.yyyy to Q4.yyyy.
+						For Import scheme: M1.yyyy to M12.yyyy.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementDate" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date of the transport document/transaction's issue.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementType" type="saf:DocTypeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The type of the transport document/transaction (e.g. "Delivery note", "Consignment note", etc.) (Article 63c 1(l) and 2(k) of [REG282/2011]).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SystemEntryDate" type="saf:RestrictedDateTime_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the last time the record was saved before its issuance, including hours, minutes and seconds and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BillingIndicators" type="saf:BillingIndicators_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Indicator whether it concerns transactions/documents issued by the taxable person, or on behalf of the taxable person by a third party.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomerID" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unique identifier of the customer (see "Customer/CustomerID" element) respecting the rule defined for CustomerID.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OSSScheme" type="saf:OSSSchemeWoNUEnum_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The OSS scheme applicable to the transport transaction/document.
+						Note that the "Non-Union scheme" is not applicable to the transport transaction/document, since this OSS scheme is limited to the supply of services.
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipToAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place where the transport ends and goods have been made available for the client or anyone the client has assigned (Article 63c 1(a), 1(k), 2(a) and 2(j) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ShipFromAddress" type="saf:AddressFreeOrStruct_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place where the dispatch or the transport begins (Article 63c 1(k) and 2(j) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementEndTime" type="saf:RestrictedDateTime_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the end of goods transport, including hour, minute and second and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementStartTime" type="saf:RestrictedDateTime_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the beginning of goods transport, including hour, minute and second and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Line" type="saf:StockLine_Type" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The transport document/transaction lines.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentTotals" type="saf:StockDocumentTotal_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the transactions/documents totals.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TaxCodeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>This type enumerates the allowed values for the VAT tax rate.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="SPR">
+				<xs:annotation>
+					<xs:documentation>Super reduced tax rate</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="INT">
+				<xs:annotation>
+					<xs:documentation>Intermediate tax rate</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RED">
+				<xs:annotation>
+					<xs:documentation>Reduced Tax Rate</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="STD">
+				<xs:annotation>
+					<xs:documentation>Standard Tax Rate</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NS">
+				<xs:annotation>
+					<xs:documentation>Non-subject to tax</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="EXM">
+				<xs:annotation>
+					<xs:documentation>Tax Exempt</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Tax_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the type of tax.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TaxCountryRegion" type="saf:RegionalCountryCode_Type">
+				<xs:annotation>
+					<xs:documentation>The country or region of the tax, following the norm ISO 3166-2.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TaxCode" type="saf:TaxCodeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The VAT tax rate in place of consumption (MSC).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="VATRate" type="saf:VatRate_Type">
+				<xs:annotation>
+					<xs:documentation>The applicable tax rate.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TraderID_Type">
+		<xs:annotation>
+			<xs:documentation>Union of types representing the VAT Identification numbers covered by SAF-OSS:
+			- VAT Identification Number (Union scheme);
+			- Voes Number (Non-Union scheme);
+			- IOSS VAT Identification Number (Import scheme).</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="saf:VATNumber_Type saf:EUVATID_Type saf:IMVATID_Type"/>
+	</xs:simpleType>
+	<xs:complexType name="Transactions_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining information regarding all the sales transactions/documents of the taxable person. 
+				The cancelled documents/transactions should be shown, making it possible to verify the sequence of the documents’ numeration. 
+				Except for lines without fiscal relevance, namely technical descriptions, installation instructions and guarantee conditions, 
+				all document/transaction lines should be exported.
+				
+				It is worth mentioning that there is a possibility of no sales occurred in a period. If this happens, the fields "NumberOfEntries", "TotalDebit" and "TotalCredit" will have to be filled in with the value "0" and no "Transaction" shall be reported.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="NumberOfEntries" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>
+						The total number of transactions, including cancelled ones.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TotalDebit" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The control sum of the DebitAmount fields declared in each transaction, excluding any cancelled transactions, in EUR.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TotalCredit" type="saf:PositiveMonetaryAmountEUR_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The control sum of the CreditAmount fields declared in each transaction, excluding any cancelled transactions, in EUR.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Transaction" type="saf:Transaction_Type" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						Information regarding all the sales transactions/documents of the taxable person.
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+				<xs:unique name="uniqueLineNumberinTransaction">
+					<xs:annotation>
+						<xs:documentation>The line number must be unique within the transaction.</xs:documentation>
+					</xs:annotation>
+					<xs:selector xpath="saf:Line"/>
+					<xs:field xpath="saf:LineNumber"/>
+				</xs:unique>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TransactionTypeEnum_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enumerates the allowed values for the type of the sales transaction.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="TR">
+				<xs:annotation>
+					<xs:documentation>Sale transaction</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RT">
+				<xs:annotation>
+					<xs:documentation>Return/credit transaction</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="IN">
+				<xs:annotation>
+					<xs:documentation>Invoice</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="DN">
+				<xs:annotation>
+					<xs:documentation>Debit note</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CN">
+				<xs:annotation>
+					<xs:documentation>Credit Note</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Transaction_Type">
+		<xs:annotation>
+			<xs:documentation>
+				Information regarding a sales transaction/document of the taxable person for a given period.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TransactionNo" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The number of the transaction/document (Article 63c 1(j), 1(l), 2(i) and 2(k) of [REG282/2011]). This number must be unique in time and space.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentStatus" type="saf:SalesStatus_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The status of the sales transaction/document.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Period" type="saf:Period_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The quarter/month of the taxation period.
+						For Union scheme and non-Union scheme: Q1.yyyy to Q4.yyyy.
+						For Import scheme: M1.yyyy to M12.yyyy.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TransactionDate" type="saf:RestrictedDate_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The date of the sales transaction’s issue.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TransactionType" type="saf:TransactionTypeEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						The type of the sales transaction (e.g. "Sale transaction", "Return/credit transaction", etc.) (Article 63c 1(e), 1(l), 2(e) and 2(k) of [REG282/2011]). 
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SystemEntryDate" type="saf:RestrictedDateTime_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the last time the record was saved before its issuance, including hours, minutes and seconds and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BillingIndicators" type="saf:BillingIndicators_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Indicator whether it concerns transactions/documents issued by the taxable person, or on behalf of the taxable person by a third party.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomerID" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>
+						The unique identifier of the customer (see "Customer/CustomerID" element) respecting the rule defined for CustomerID.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OSSScheme" type="saf:OSSSchemeEnum_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						The OSS scheme applicable to the transaction/document.
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MSC" type="saf:MSC_Type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the place of consumption (Article 63c 1(a) and 2(a) of [REG282/2011]).
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Line" type="saf:Line_Type" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The transaction/invoice line(s).
+						If there is a need to make more than one reference, this element can be generated as many times as necessary.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="DocumentTotals" type="saf:DocumentTotals_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Information about the document/transaction totals.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TransportStatus_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type allows defining the information regarding the status of the transport transaction/document.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="MovementStatus" type="saf:DocumentStatusEnum_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Indicator whether the status of the transport transaction/document is Normal (N) or Cancelled (C).
+						The value of this element must be selected from a pre-defined enumeration list.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="MovementStatusDate" type="saf:RestrictedDateTime_Type">
+				<xs:annotation>
+					<xs:documentation>
+						Date of the last recording of transaction status, including hours, minutes and seconds and the appropriate time zone.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Reason" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Reason of movement status change.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="VATNumber_Type">
+		<xs:annotation>
+			<xs:documentation>This types defines the pattern to check correct format of VAT Identification Number.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Za-z0-9\+\*]{1,12}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EUVATID_Type">
+		<xs:annotation>
+			<xs:documentation>This types defines the pattern to check correct format of Voes Number.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:NMTOKEN">
+			<xs:pattern value="EU[0-9]{9}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IMVATID_Type">
+		<xs:annotation>
+			<xs:documentation>This types defines the pattern to check correct format of IOSS VAT Identification Number.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:NMTOKEN">
+			<xs:pattern value="IM[0-9]{10}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VatRate_Type">
+		<xs:annotation>
+			<xs:documentation>
+				This type enforces the format of the VAT rate, which must be between 0 and 100 and can be represented by a decimal up to 2 fraction digits.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:decimal">
+			<xs:minInclusive value="0.00"/>
+			<xs:maxInclusive value="100.00"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

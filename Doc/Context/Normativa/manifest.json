@@ -1,0 +1,292 @@
+{
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_300_399/archivos_21/DR369e21.xlsx": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_300_399/archivos_21/DR369e21.xlsx",
+  "ruta": "actual/DR369e21.xlsx",
+  "sha256": "b59ade58821e8e0988a1aa4e2a7f52c97b21375fc0a6720d76ca0601a7c8b1a3",
+  "tamano": 958950,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Mon, 20 Sep 2021 10:00:33 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Consultas_Inf/Presentacion_declaraciones/IVA_mensuales_trimestrales/Modelo_369/Descripcion_PresentacionFichero369_v1.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Consultas_Inf/Presentacion_declaraciones/IVA_mensuales_trimestrales/Modelo_369/Descripcion_PresentacionFichero369_v1.pdf",
+  "ruta": "actual/Descripcion_PresentacionFichero369_v1.pdf",
+  "sha256": "521fb8e9918b77555be781434006d560bbec28d30318ff158096ecca0e9ed56d",
+  "tamano": 702350,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Mon, 13 Sep 2021 09:10:41 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Consultas_Inf/Presentacion_declaraciones/IVA_mensuales_trimestrales/Modelo_369/DR_FicheroPresentacion_ejemplos.zip": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Consultas_Inf/Presentacion_declaraciones/IVA_mensuales_trimestrales/Modelo_369/DR_FicheroPresentacion_ejemplos.zip",
+  "ruta": "actual/DR_FicheroPresentacion_ejemplos.zip",
+  "sha256": "0434a9f19874da0b4343ed5805796f1e118ea27e175d2fcb43a13c567d0129cc",
+  "tamano": 1787,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Mon, 13 Sep 2021 09:10:41 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Guia_ventanilla_unica.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Guia_ventanilla_unica.pdf",
+  "ruta": "actual/Guia_ventanilla_unica.pdf",
+  "sha256": "cd70215692facfc28d973a31cf20d65adbb4a2180e695881ccf91d1c2b5d9b80",
+  "tamano": 827344,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Thu, 09 Dec 2021 13:18:24 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Notas_comercio_elec.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Notas_comercio_elec.pdf",
+  "ruta": "actual/Notas_comercio_elec.pdf",
+  "sha256": "7f443eba66c847e850997d81a30cf46ecc9d8e5550869e5d69c38a13fb24b861",
+  "tamano": 2422944,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Mon, 07 Aug 2023 12:53:45 GMT"
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10161": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10161",
+  "ruta": "actual/normativa/BOE-A-2021-10161_Orden-HAC-610-2021_mod369.html",
+  "sha256": "1fe9dd942fef4b239a3f07acc8d52fd7aeb79168dfb3295f5d513062a8c3fd17",
+  "tamano": 66243,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2022-9025": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-9025",
+  "ruta": "actual/normativa/BOE-A-2022-9025_Orden-HFP-493-2022.html",
+  "sha256": "7f2675518622619ffc8183971eaece780515b488574e6603d5656c5bb64846bb",
+  "tamano": 45967,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10162": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10162",
+  "ruta": "actual/normativa/BOE-A-2021-10162_Orden-HAC-611-2021_form035.html",
+  "sha256": "3d1121bc9288d884535a77b8b7a9f94abde92979a8e37bffb0afd262447b6a4e",
+  "tamano": 84182,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10160": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10160",
+  "ruta": "actual/normativa/BOE-A-2021-10160_Orden-HAC-609-2021_censales.html",
+  "sha256": "5a5cf64dca35566c5d59b808f71bc9cf3579ee9319faf47ff700fc5b4809c4ab",
+  "tamano": 58374,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12385": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12385",
+  "ruta": "actual/normativa/BOE-A-2013-12385_Orden-HAP-2194-2013.html",
+  "sha256": "152557ff1caca16d0a7c6bacc13edc0e79d4003232219ecc8c1fee1ff3a0c995",
+  "tamano": 639323,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13223": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13223",
+  "ruta": "actual/normativa/BOE-A-2007-13223_Orden-EHA-2027-2007.html",
+  "sha256": "dc89a481d23e08c8bec4688da5fad0e21c9dbedcb1b8f19bf22cd209d93129ce",
+  "tamano": 856748,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2021-6872": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-6872",
+  "ruta": "actual/normativa/BOE-A-2021-6872_RD-ley-7-2021.html",
+  "sha256": "5bc83a9c788c2ab8952fe13cd694f28c0978b5915101bb6f0858852a7f25a556",
+  "tamano": 863255,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10026": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-10026",
+  "ruta": "actual/normativa/BOE-A-2021-10026_RD-424-2021.html",
+  "sha256": "0dfeac7feb10e06c11fcef0207dffc908d1f188a691d056fb58e0f5fde97e73a",
+  "tamano": 140641,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740",
+  "ruta": "actual/normativa/BOE-A-1992-28740_Ley-37-1992-IVA.html",
+  "sha256": "2c781e136f013d9b1ad72fede59e978794c9682b4d6d4e0c76a7d4b28578e72c",
+  "tamano": 1786584,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925": {
+  "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925",
+  "ruta": "actual/normativa/BOE-A-1992-28925_RD-1624-1992-Reglamento-IVA.html",
+  "sha256": "8624eea2aca5caa536d6149130485a71f30a5a2b1b9aaf51988d4e3a43102610",
+  "tamano": 1068512,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Informacion_institucional/Campanias/IVA/IVA_comercio_elec/Bolinform RD ley 7-2021.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Informacion_institucional/Campanias/IVA/IVA_comercio_elec/Bolinform RD ley 7-2021.pdf",
+  "ruta": "actual/Bolinform_RD_ley_7-2021.pdf",
+  "sha256": "57a0cd6479a4b665997998e729e13db5de13e173d8dd6651e1df98cc4ed3f7a2",
+  "tamano": 70812,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Fri, 18 Jun 2021 14:50:56 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Informacion_institucional/Campanias/IVA/IVA_comercio_elec/Documento tecnico 1. XSD User Gide.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Informacion_institucional/Campanias/IVA/IVA_comercio_elec/Documento tecnico 1. XSD User Gide.pdf",
+  "ruta": "actual/Documento_tecnico_1._XSD_User_Gide.pdf",
+  "sha256": "3b6d5a0109661d268081882567ff41bedb28b6f74d0211604bbaf530400b19af",
+  "tamano": 1478565,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Dec 2021 11:40:38 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Informacion_institucional/Campanias/IVA/IVA_comercio_elec/Estructura XML.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Informacion_institucional/Campanias/IVA/IVA_comercio_elec/Estructura XML.pdf",
+  "ruta": "actual/Estructura_XML.pdf",
+  "sha256": "199eca269637e09f986005f8468772d422012c1d497fda00d51cb75b852a4d9a",
+  "tamano": 260792,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Dec 2021 11:40:38 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Le_Interesa/2021/RD_424_2021.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Le_Interesa/2021/RD_424_2021.pdf",
+  "ruta": "actual/RD_424_2021.pdf",
+  "sha256": "8bddc2ace41ac106409b15034b59b163fa32e977ee950b06c02ed5189c51dbf4",
+  "tamano": 172878,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Fri, 08 Mar 2024 12:41:46 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Documento_tecnico_2_Esquema_XSD.xsd": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Documento_tecnico_2_Esquema_XSD.xsd",
+  "ruta": "actual/Documento_tecnico_2_Esquema_XSD.xsd",
+  "sha256": "d72b4c8c3088e735ad2577a252becbaeda9d81f303bfc7d680a56022b7bdd2e6",
+  "tamano": 105812,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Thu, 23 Dec 2021 09:11:54 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Documento_tecnico_3.xsd": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Documento_tecnico_3.xsd",
+  "ruta": "actual/Documento_tecnico_3.xsd",
+  "sha256": "ad92e1e814d6393d34fc4d58e78db470c548908ded5c6346a9392ca82f90d558",
+  "tamano": 99822,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Thu, 23 Dec 2021 09:11:54 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/IOSS_plataformas.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/IOSS_plataformas.pdf",
+  "ruta": "actual/IOSS_plataformas.pdf",
+  "sha256": "ea2e30a2956dc6b39a17aecca9a6ae2a0348ce86913ad33931a32a9b65eb845f",
+  "tamano": 187658,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:06:22 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/IOSS_vendedores.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/IOSS_vendedores.pdf",
+  "ruta": "actual/IOSS_vendedores.pdf",
+  "sha256": "8cc14986acabb293f33241872700cc8499fc1bc6e5238708e4c62a2e33588f33",
+  "tamano": 175894,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:04:53 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/Nuevas_normas_VA.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/Nuevas_normas_VA.pdf",
+  "ruta": "actual/Nuevas_normas_VA.pdf",
+  "sha256": "a3bbe51f3ca7fe9e2d51376d97a0018a209eddc7bfcf529bc4682b8d6b7ece69",
+  "tamano": 154760,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:09:09 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/OSS_sellers.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/OSS_sellers.pdf",
+  "ruta": "actual/OSS_sellers.pdf",
+  "sha256": "5742126b919dd441875bf0dc6fc7d003a8e45f302e630b8f5050b002464951c2",
+  "tamano": 200595,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:05:35 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/Plataformas_OSS.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/Plataformas_OSS.pdf",
+  "ruta": "actual/Plataformas_OSS.pdf",
+  "sha256": "7f725ccb12aa03363ee9ed9d900ee201f35ad256e65a044f9228a1609adfe03f",
+  "tamano": 187115,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:07:06 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/ecommerce_consumidores.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/ecommerce_consumidores.pdf",
+  "ruta": "actual/ecommerce_consumidores.pdf",
+  "sha256": "62c23ec93ad2dccde6f0382aa3fb7f0329ebab77bb0651741cdd85c08dfd8920",
+  "tamano": 171444,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:07:46 GMT"
+ },
+ "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/ecommerce_mensajeria.pdf": {
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/Comercio_electr/Folletos/ecommerce_mensajeria.pdf",
+  "ruta": "actual/ecommerce_mensajeria.pdf",
+  "sha256": "a8086e0f0eaaa5fe4f61f443aec0586bef298c4e7ac8a8ce945a2ab87a9ec638",
+  "tamano": 163024,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": null,
+  "last_modified": "Wed, 22 Jun 2022 07:08:26 GMT"
+ },
+ "https://www.boe.es/boe/dias/2021/05/26/pdfs/BOE-A-2021-8747.pdf": {
+  "url": "https://www.boe.es/boe/dias/2021/05/26/pdfs/BOE-A-2021-8747.pdf",
+  "ruta": "actual/BOE-A-2021-8747.pdf",
+  "sha256": "59a4dd17dcd08cf2de01c5db0355aa0d8f41736547d8265211f71f07d745e9c3",
+  "tamano": 274063,
+  "descargado": "2026-11-26",
+  "comprobado": "2026-11-26",
+  "etag": "\"60ad420c-42e8f\"",
+  "last_modified": "Tue, 25 May 2021 18:29:32 GMT"
+ }
+}
