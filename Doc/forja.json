@@ -11,7 +11,33 @@
             "keywords": "modelo 369, IVA OSS, IOSS, ventanilla única, ventas UE, consumidores finales, autoliquidación, AEAT, fichero TXT, CSV",
             "controllers": "Modelo369",
             "visibility": true,
-            "idpublication": 3054
+            "idpublication": 3054,
+            "assets": {
+                "Assets/como-hacer-el-modelo-369/01-menu-modelo-369.png": {
+                    "url": "/MyFiles/2026/11/8555_forja_44ojohg14v_01_menu_modelo_369.png?myft=6a9ebf0fd9bf3cfbc8b1287068f4794664a8f3e5c02beb8c50467c93a2db1129",
+                    "sha256": "8fe4f5ec5d4dd0c43978d68271ac73b650799f2e48af72ff4a37f8a3256d0676"
+                },
+                "Assets/como-hacer-el-modelo-369/02-ejercicio-regimen-y-periodo.png": {
+                    "url": "/MyFiles/2026/11/8556_forja_7bwahwlzfe_02_ejercicio_regimen_y_periodo.png?myft=729df4b93513e2ea7f172edb64e16cf90cd7ef2cf0d673b3b6344c4384573768",
+                    "sha256": "80ec86b70dbcd13390566e6e52faf7def493fa210bfde94dcb4105f24f2496d6"
+                },
+                "Assets/como-hacer-el-modelo-369/03-resultado-por-pais.png": {
+                    "url": "/MyFiles/2026/11/8557_forja_tfo52ozakx_03_resultado_por_pais.png?myft=888a26c970ad984087e14e13849c63615d838e50d07e657dd402828c22597e31",
+                    "sha256": "b7cac47eb5818638f306149e695b9b6d5686a1162a7545b1cb0426348fd29136"
+                },
+                "Assets/como-hacer-el-modelo-369/06-correcciones-de-periodos-anteriores.png": {
+                    "url": "/MyFiles/2026/11/8558_forja_opuiiz6pnd_06_correcciones_de_periodos_anteriores.png?myft=2101b7d7b0fa6d92d8e0df90584124295170b34c90bc6ed1500d23dd9dc44c29",
+                    "sha256": "5171ad224bdf719de0fbde5551b285a87755b03a6fe4a38056a31da72fa35787"
+                },
+                "Assets/como-hacer-el-modelo-369/05-sin-datos-en-el-periodo.png": {
+                    "url": "/MyFiles/2026/11/8559_forja_qa1xnxaqaa_05_sin_datos_en_el_periodo.png?myft=e63f0c3fd135c8c58bcd7030bcfff9b9a3e6510e315678e87e4a4bb4c7ec6ce3",
+                    "sha256": "eb245d62132f0125d0ab48053bfd69e9628a1a8e8b60e19433743ce026386a6c"
+                },
+                "Assets/como-hacer-el-modelo-369/04-botones-de-descarga.png": {
+                    "url": "/MyFiles/2026/11/8560_forja_yed3h1u5vb_04_botones_de_descarga.png?myft=d94c513ff3b10b3394a41a3b58da5a3fe88c5f833f602066b7b527d9da013a51",
+                    "sha256": "4ca787219c3cd6899e8aefcdf7a884f83b79a98919ed8f8d8d3afc4f23acfc64"
+                }
+            }
         },
         "regimenes-y-periodos-del-modelo-369.md": {
             "title": "Regímenes y periodos del modelo 369",
@@ -24,7 +50,14 @@
             "color": "primary",
             "keywords": "modelo 369, régimen de la Unión, OSS, exterior, importación, IOSS, trimestre, mes, periodo, plazo de presentación",
             "controllers": "Modelo369",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5123,
+            "assets": {
+                "Assets/regimenes-y-periodos-del-modelo-369/01-regimen-importacion-y-mes.png": {
+                    "url": "/MyFiles/2026/11/8561_forja_gjotz9aubz_01_regimen_importacion_y_mes.png?myft=74d3aec123f5d7667b28c923285be99e9614a04d8bab70a643eda2d43791a50a",
+                    "sha256": "acf48c1ae5750bcf71b7f871b10b45719c707a468136b6e04b487f6e50a1aa8d"
+                }
+            }
         },
         "como-se-calcula-el-modelo-369.md": {
             "title": "Cómo se calcula el modelo 369",
@@ -37,7 +70,14 @@
             "color": "primary",
             "keywords": "modelo 369, cálculo, país del cliente, bienes y servicios, tipo de producto, IVA, empresa, ejercicio, Grecia, Reino Unido",
             "controllers": "Modelo369",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5124,
+            "assets": {
+                "Assets/como-se-calcula-el-modelo-369/01-servicios-prestados-a-alemania.png": {
+                    "url": "/MyFiles/2026/11/8562_forja_7bjmniiwyh_01_servicios_prestados_a_alemania.png?myft=7e6f7a2e2678efc25f6603a05ca707666645560ff7c685e715bea66afe37e73a",
+                    "sha256": "1ca57d40364fb6d4f06c80399cba74619a1ce86a010af78dc82c57cbedcaecb8"
+                }
+            }
         },
         "fichero-txt-del-modelo-369.md": {
             "title": "Fichero TXT del modelo 369",
@@ -50,7 +90,8 @@
             "color": "primary",
             "keywords": "modelo 369, fichero TXT, AEAT, presentación electrónica, NRC, tipo de pago, número de operador, sin actividad, datos en blanco",
             "controllers": "Modelo369",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5125
         }
     },
     "Dev": {
@@ -63,7 +104,8 @@
             "color": "info",
             "keywords": "modelo 369,oss,ioss,ventanilla única,Modelo369::getData,Modelo369Api,Modelo369File,fichero txt,aeat",
             "controllers": "Modelo369",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5126
         },
         "api-modelo-369.md": {
             "title": "API REST del modelo 369",
@@ -74,7 +116,8 @@
             "color": "info",
             "keywords": "api,rest,modelo 369,oss,ioss,ventanilla única,aeat,token,curl",
             "controllers": "ApiModelo369",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5127
         }
     }
 }
