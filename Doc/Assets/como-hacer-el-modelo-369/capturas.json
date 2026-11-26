@@ -1,0 +1,43 @@
+{
+    "base_url": "https://fs.localhost/",
+    "login": true,
+    "output_dir": "Doc/Assets/como-hacer-el-modelo-369",
+    "redact": {
+        "keep": [],
+        "replace": {
+            "FS": "Mi Empresa"
+        }
+    },
+    "captures": [
+        {
+            "name": "01-menu-modelo-369",
+            "url": "Dashboard",
+            "steps": [
+                {
+                    "click": "text=Informes"
+                },
+                {
+                    "eval": "const a=[...document.querySelectorAll('.dropdown-menu.show a')].find(x=>x.textContent.trim()=='Fiscalidad España'); a.parentElement.querySelector('.dropdown-menu').classList.add('show')"
+                }
+            ],
+            "highlight": [
+                {
+                    "target": "text=Informes",
+                    "label": "1"
+                },
+                {
+                    "target": ".dropdown-menu.show >> text=Fiscalidad España",
+                    "label": "2"
+                },
+                {
+                    "target": ".dropdown-menu.show >> text=Modelo 369",
+                    "label": "3"
+                }
+            ],
+            "clip": [
+                "nav.navbar",
+                ".dropdown-menu.show .dropdown-menu.show"
+            ]
+        }
+    ]
+}

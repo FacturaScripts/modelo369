@@ -9,7 +9,7 @@ El plugin calcula el Modelo 369 (IVA de la Ventanilla Única, OSS/IOSS) con una 
 | Cálculo | `Lib/Modelo369.php` | `getData()` con la SQL de ventas, ejercicio, año, fechas de periodo, opciones de periodo y códigos de régimen |
 | API | `Lib/Modelo369Api.php` | `build()` construye la respuesta JSON; valida régimen, periodo y ejercicio; `screenPeriod()` la usa también la pantalla |
 | Fichero AEAT | `Lib/Modelo369File.php` | `generate()` devuelve el TXT de ancho fijo (diseño DR369e21), codificado en ISO-8859-1 |
-| Pantalla | `Controller/Modelo369.php`, `View/Modelo369/index.html.twig` | Formulario (ejercicio, régimen, periodo), tabla de resultados y descargas CSV y TXT. Menú `reports` > `tax-models` |
+| Pantalla | `Controller/Modelo369.php`, `View/Modelo369/index.html.twig` | Formulario (ejercicio, régimen, periodo), tabla de resultados y descargas CSV y TXT. Menú `reports` > `taxation-spain` (Fiscalidad España) |
 | Endpoint | `Controller/ApiModelo369.php`, `Init.php` | `GET /api/3/modelo369`; `Init::init()` registra la ruta y el recurso `modelo369` en `ApiRoot` |
 | Tests | `Test/main/Modelo369Test.php`, `Test/main/Modelo369ApiTest.php` | Cálculo, periodos, longitud del TXT y respuesta de la API |
 

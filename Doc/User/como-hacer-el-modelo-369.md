@@ -11,10 +11,10 @@ Los datos salen de la empresa y del año del **ejercicio** que elijas, agrupados
 ## 📋 Cómo se calcula el modelo
 
 1. Pulsa el menú **Informes**.
-2. Pasa el ratón por **Modelos fiscales**.
+2. Pasa el ratón por **Fiscalidad España**.
 3. Elige **Modelo 369**.
 
-![Menú Informes con el submenú Modelos fiscales y la opción Modelo 369 marcada](../Assets/como-hacer-el-modelo-369/01-menu-modelo-369.png)
+![Menú Informes con el submenú Fiscalidad España y la opción Modelo 369 marcada](../Assets/como-hacer-el-modelo-369/01-menu-modelo-369.png)
 
 Ahora elige qué quieres declarar:
 

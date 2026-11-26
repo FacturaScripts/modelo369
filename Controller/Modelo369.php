@@ -177,7 +177,7 @@ class Modelo369 extends Controller
     }
 
     /**
-     * Datos de la página: menú Informes > Modelos de impuestos.
+     * Datos de la página: menú Informes > Fiscalidad España.
      *
      * @return array
      */
@@ -185,9 +185,9 @@ class Modelo369 extends Controller
     {
         $data = parent::getPageData();
         $data['menu'] = 'reports';
-        $data['submenu'] = 'tax-models';
+        $data['submenu'] = 'taxation-spain';
         $data['title'] = 'model-369';
-        $data['icon'] = 'fa-solid fa-globe';
+        $data['icon'] = 'fa-solid fa-book';
         return $data;
     }
 
