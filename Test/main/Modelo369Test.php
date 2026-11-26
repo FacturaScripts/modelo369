@@ -26,7 +26,7 @@ use FacturaScripts\Dinamic\Model\FacturaCliente;
 use FacturaScripts\Dinamic\Model\PagoCliente;
 use FacturaScripts\Dinamic\Model\ReciboCliente;
 use FacturaScripts\Dinamic\Lib\Modelo369;
-use FacturaScripts\Dinamic\Lib\Modelo369Txt;
+use FacturaScripts\Dinamic\Lib\Modelo369File;
 use FacturaScripts\Test\Traits\DefaultSettingsTrait;
 use FacturaScripts\Test\Traits\LogErrorsTrait;
 use PHPUnit\Framework\TestCase;
@@ -281,7 +281,7 @@ final class Modelo369Test extends TestCase
     {
         // Exterior sin datos: cabecera (346) + T36900 (110) + T36901 (1422)
         // + T36902 (763) + T36903 (2947)
-        $txt = Modelo369Txt::build('2026', 'T1', 'external-oss', []);
+        $txt = Modelo369File::generate('2026', 'T1', 'external-oss', []);
         $this->assertEquals(5588, strlen($txt));
         $this->assertStringContainsString('<T36901>', $txt);
         $this->assertStringContainsString('</T36903>', $txt);
@@ -291,7 +291,7 @@ final class Modelo369Test extends TestCase
     {
         // Importación sin datos: cabecera (346) + T36900 (110) + T36910 (1454)
         // + T36911 (763) + T36912 (2947)
-        $txt = Modelo369Txt::build('2026', '06', 'ioss', []);
+        $txt = Modelo369File::generate('2026', '06', 'ioss', []);
         $this->assertEquals(5620, strlen($txt));
         $this->assertStringContainsString('<T36910>', $txt);
         $this->assertStringContainsString('</T36912>', $txt);
@@ -301,7 +301,7 @@ final class Modelo369Test extends TestCase
     {
         // OSS sin datos: cabecera (328+18) + T36900 (110) + T36904 (1423)
         // + T36906 (1687) + T36907 (1687) + T36908 (763) + T36909 (5803)
-        $txt = Modelo369Txt::build('2026', 'T1', 'oss', []);
+        $txt = Modelo369File::generate('2026', 'T1', 'oss', []);
         $this->assertEquals(11819, strlen($txt));
         $this->assertStringStartsWith('<T3690', $txt);
         $this->assertStringEndsWith('0000>', $txt);
@@ -320,7 +320,7 @@ final class Modelo369Test extends TestCase
             ['codpais' => 'DEU', 'iva' => 19.0, 'kind' => 'goods', 'baseimponible' => 1000.00, 'cuotaiva' => 190.00],
         ];
 
-        $txt = Modelo369Txt::build('2026', 'T1', 'oss', $data);
+        $txt = Modelo369File::generate('2026', 'T1', 'oss', $data);
 
         // se añade la página T36905 (entregas de bienes), longitud total +1211
         $this->assertEquals(13030, strlen($txt));

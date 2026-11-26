@@ -30,7 +30,7 @@ use FacturaScripts\Dinamic\Lib\Modelo369 as Modelo369Lib;
  *
  * @author Esteban Sánchez Martínez <esteban@factura.city>
  */
-class Modelo369Txt
+class Modelo369File
 {
     /** Número de elementos (país/tipo IVA/base/cuota) por página de detalle. */
     const BLOCKS_PER_PAGE = 28;
@@ -51,15 +51,18 @@ class Modelo369Txt
     /**
      * Construye el contenido completo del fichero TXT (codificado en ISO-8859-1).
      *
-     * @param string $codejercicio ejercicio fiscal (año)
+     * @param string $codejercicio código del ejercicio (determina el declarante y el año)
      * @param string $periodo periodo del plugin ("T1".."T4" o "01".."12")
      * @param string $regime régimen ("oss", "external-oss" o "ioss")
      * @param array $data filas devueltas por Modelo369::getData()
      */
-    public static function build(string $codejercicio, string $periodo, string $regime, array $data): string
+    public static function generate(string $codejercicio, string $periodo, string $regime, array $data): string
     {
         $declarant = Modelo369Lib::getDeclarant($codejercicio);
         $dates = Modelo369Lib::getPeriodDates($codejercicio, $periodo);
+
+        // el fichero lleva el año del ejercicio (de su fecha de inicio), no su código
+        $year = sprintf('%04d', Modelo369Lib::getYear($codejercicio));
         $sinActividad = empty($data) ? '1' : '0';
 
         // página común, obligatoria en todos los regímenes
@@ -68,14 +71,14 @@ class Modelo369Txt
         switch ($regime) {
             case 'external-oss':
                 // Régimen Exterior (VOES): sólo prestaciones de servicios
-                $content .= self::dataPages('36901', $declarant, $codejercicio, $periodo, $dates, $regime, $data, $sinActividad);
+                $content .= self::dataPages('36901', $declarant, $year, $periodo, $dates, $regime, $data, $sinActividad);
                 $content .= self::pageEmpty('36902');
                 $content .= self::pageEmpty('36903');
                 break;
 
             case 'ioss':
                 // Régimen de Importación (IOSS): importaciones de bienes de menos de 150 €
-                $content .= self::dataPages('36910', $declarant, $codejercicio, $periodo, $dates, $regime, $data, $sinActividad);
+                $content .= self::dataPages('36910', $declarant, $year, $periodo, $dates, $regime, $data, $sinActividad);
                 $content .= self::pageEmpty('36911');
                 $content .= self::pageEmpty('36912');
                 break;
@@ -84,9 +87,9 @@ class Modelo369Txt
                 // Régimen de la Unión (OSS): servicios en T36904 y bienes en T36905
                 $services = self::filterKind($data, 'services');
                 $goods = self::filterKind($data, 'goods');
-                $content .= self::dataPages('36904', $declarant, $codejercicio, $periodo, $dates, $regime, $services, $sinActividad);
+                $content .= self::dataPages('36904', $declarant, $year, $periodo, $dates, $regime, $services, $sinActividad);
                 if (false === empty($goods)) {
-                    $content .= self::dataPages('36905', $declarant, $codejercicio, $periodo, $dates, $regime, $goods, $sinActividad);
+                    $content .= self::dataPages('36905', $declarant, $year, $periodo, $dates, $regime, $goods, $sinActividad);
                 }
                 $content .= self::pageEmpty('36906');
                 $content .= self::pageEmpty('36907');
@@ -95,7 +98,7 @@ class Modelo369Txt
                 break;
         }
 
-        return self::headerWrap($codejercicio, $periodo, $declarant['nif'], $content);
+        return self::headerWrap($year, $periodo, $declarant['nif'], $content);
     }
 
     /**
@@ -124,7 +127,7 @@ class Modelo369Txt
      * Genera todas las páginas de detalle de un régimen, troceando en bloques de 28 y
      * marcando como complementarias ("C") las páginas adicionales.
      */
-    protected static function dataPages(string $page, array $declarant, string $codejercicio, string $periodo, array $dates, string $regime, array $rows, string $sinActividad): string
+    protected static function dataPages(string $page, array $declarant, string $year, string $periodo, array $dates, string $regime, array $rows, string $sinActividad): string
     {
         $chunks = array_chunk($rows, self::BLOCKS_PER_PAGE);
         if (empty($chunks)) {
@@ -137,7 +140,7 @@ class Modelo369Txt
             $complementary = $i > 0 ? 'C' : ' ';
             switch ($page) {
                 case '36901':
-                    $out .= self::pageT36901($declarant, $codejercicio, $periodo, $chunk, $complementary, $sinActividad);
+                    $out .= self::pageT36901($declarant, $year, $periodo, $chunk, $complementary, $sinActividad);
                     break;
 
                 case '36905':
@@ -145,11 +148,11 @@ class Modelo369Txt
                     break;
 
                 case '36910':
-                    $out .= self::pageT36910($declarant, $codejercicio, $periodo, $dates, $chunk, $complementary, $sinActividad);
+                    $out .= self::pageT36910($declarant, $year, $periodo, $dates, $chunk, $complementary, $sinActividad);
                     break;
 
                 default:
-                    $out .= self::pageT36904($declarant, $codejercicio, $periodo, $dates, $chunk, $complementary, $sinActividad);
+                    $out .= self::pageT36904($declarant, $year, $periodo, $dates, $chunk, $complementary, $sinActividad);
                     break;
             }
         }
@@ -211,18 +214,18 @@ class Modelo369Txt
     /**
      * Envuelve el contenido con el registro de cabecera de apertura y cierre (T3690).
      */
-    protected static function headerWrap(string $codejercicio, string $periodo, string $nif, string $content): string
+    protected static function headerWrap(string $year, string $periodo, string $nif, string $content): string
     {
         $headerPeriod = Modelo369Lib::getHeaderPeriod($periodo);
 
         // apertura: "<T3690" + ejercicio(4) + periodo(2) + "0000>" + reservado(92) + NIF(9) + reservado(210)
-        $opening = '<T3690' . self::an($codejercicio, 4) . self::an($headerPeriod, 2) . '0000>'
+        $opening = '<T3690' . self::an($year, 4) . self::an($headerPeriod, 2) . '0000>'
             . self::blanks(92)
             . self::an($nif, 9)
             . self::blanks(210);
 
         // cierre: "</T3690" + ejercicio(4) + periodo(2) + "0000>"
-        $closing = '</T3690' . self::an($codejercicio, 4) . self::an($headerPeriod, 2) . '0000>';
+        $closing = '</T3690' . self::an($year, 4) . self::an($headerPeriod, 2) . '0000>';
 
         return $opening . $content . $closing;
     }
@@ -256,7 +259,7 @@ class Modelo369Txt
     /**
      * Página T36901 (Régimen Exterior): datos del declarante + prestaciones de servicios. 1422 pos.
      */
-    protected static function pageT36901(array $declarant, string $codejercicio, string $periodo, array $chunk, string $complementary, string $sinActividad): string
+    protected static function pageT36901(array $declarant, string $year, string $periodo, array $chunk, string $complementary, string $sinActividad): string
     {
         return '<T36901>'
             . self::an('VOES', 5)
@@ -269,7 +272,7 @@ class Modelo369Txt
             . self::an($declarant['nif'], 15)
             . self::an('', 15)              // número de operador NEUOSS (en blanco)
             . self::an($declarant['nombre'], 125)
-            . self::an($codejercicio, 4)
+            . self::an($year, 4)
             . self::an('T', 1)
             . self::an(Modelo369Lib::getPeriodNumber($periodo), 2)
             . self::an($sinActividad, 1)
@@ -281,7 +284,7 @@ class Modelo369Txt
     /**
      * Página T36904 (Régimen Unión): datos del declarante + prestaciones de servicios. 1423 pos.
      */
-    protected static function pageT36904(array $declarant, string $codejercicio, string $periodo, array $dates, array $chunk, string $complementary, string $sinActividad): string
+    protected static function pageT36904(array $declarant, string $year, string $periodo, array $dates, array $chunk, string $complementary, string $sinActividad): string
     {
         return '<T36904>'
             . self::an('MOSS', 5)
@@ -293,7 +296,7 @@ class Modelo369Txt
             . self::an($declarant['codiso'], 2)
             . self::an($declarant['nif'], 15)
             . self::an($declarant['nombre'], 125)
-            . self::an($codejercicio, 4)
+            . self::an($year, 4)
             . self::an('T', 1)
             . self::an(Modelo369Lib::getPeriodNumber($periodo), 2)
             . self::dateField($dates['from'])
@@ -319,7 +322,7 @@ class Modelo369Txt
     /**
      * Página T36910 (Régimen Importación): datos del declarante + importaciones de bienes. 1454 pos.
      */
-    protected static function pageT36910(array $declarant, string $codejercicio, string $periodo, array $dates, array $chunk, string $complementary, string $sinActividad): string
+    protected static function pageT36910(array $declarant, string $year, string $periodo, array $dates, array $chunk, string $complementary, string $sinActividad): string
     {
         return '<T36910>'
             . self::an('IMPO', 5)
@@ -334,7 +337,7 @@ class Modelo369Txt
             . self::an($declarant['nombre'], 125)
             . self::an('0', 1)              // actúa a través de intermediario
             . self::an('', 15)              // identificación del intermediario NIOSSIn
-            . self::an($codejercicio, 4)
+            . self::an($year, 4)
             . self::an('M', 1)
             . self::an(Modelo369Lib::getPeriodNumber($periodo), 2)
             . self::dateField($dates['from'])

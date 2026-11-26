@@ -24,15 +24,28 @@ use FacturaScripts\Core\DataSrc\Empresas;
 use FacturaScripts\Core\DataSrc\Paises;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Lib\Modelo369 as Modelo369Lib;
-use FacturaScripts\Dinamic\Lib\Modelo369Txt;
+use FacturaScripts\Dinamic\Lib\Modelo369Api;
+use FacturaScripts\Dinamic\Lib\Modelo369File;
+use FacturaScripts\Dinamic\Model\Empresa;
 
 /**
+ * Pantalla del Modelo 369: muestra las ventas a consumidores de otros países de la UE de la empresa
+ * del ejercicio seleccionado y descarga el CSV y el TXT para la AEAT. El cálculo está en Lib/Modelo369,
+ * compartido con el endpoint de la API.
+ *
  * @author Esteban Sánchez Martínez <esteban@factura.city>
  */
 class Modelo369 extends Controller
 {
     /** @var string */
     public $codejercicio;
+
+    /**
+     * Empresa declarante: la del ejercicio seleccionado.
+     *
+     * @var Empresa|null
+     */
+    public $company;
 
     /** @var array */
     public $data = [];
@@ -51,6 +64,13 @@ class Modelo369 extends Controller
 
     /** @var float */
     public $totalCuota = 0.0;
+
+    /**
+     * Año declarado: el de la fecha de inicio del ejercicio seleccionado.
+     *
+     * @var int
+     */
+    public $year = 0;
 
     public function getCompanies(): array
     {
@@ -92,13 +112,21 @@ class Modelo369 extends Controller
         ];
     }
 
+    /**
+     * Lee los filtros del formulario y calcula los datos o descarga el CSV o el TXT.
+     *
+     * @param mixed $response
+     * @param mixed $user
+     * @param mixed $permissions
+     */
     public function privateCore(&$response, $user, $permissions)
     {
         parent::privateCore($response, $user, $permissions);
 
         $this->setTemplate('Modelo369/index');
 
-        $this->codejercicio = $this->request->input('codejercicio', date('Y'));
+        // el ejercicio determina la empresa y el año declarados
+        $this->codejercicio = $this->request->input('codejercicio', Modelo369Lib::getDefaultExercise());
 
         $this->regime = $this->request->input('regime', 'oss');
         if (false === in_array($this->regime, ['oss', 'external-oss', 'ioss'], true)) {
@@ -106,7 +134,8 @@ class Modelo369 extends Controller
         }
 
         $defaultPeriod = Modelo369Lib::getDefaultPeriod($this->regime);
-        $this->periodo = $this->request->input('periodo', $defaultPeriod);
+        // admite también los alias de la API (1T, 3...) y descarta los periodos que el régimen no admite
+        $this->periodo = Modelo369Api::screenPeriod($this->request->input('periodo'), $this->regime, $defaultPeriod);
 
         $action = $this->request->input('action', '');
         if ($action === 'download-csv') {
@@ -186,7 +215,7 @@ class Modelo369 extends Controller
         $fileName = 'modelo_369_' . $this->codejercicio . '_' . $this->periodo . '.txt';
 
         // El fichero del modelo 369 se genera en texto plano de ancho fijo (ISO-8859-1).
-        $content = Modelo369Txt::build($this->codejercicio, $this->periodo, $this->regime, $this->data);
+        $content = Modelo369File::generate($this->codejercicio, $this->periodo, $this->regime, $this->data);
 
         $this->response
             ->header('Content-Type', 'text/plain; charset=ISO-8859-1')
@@ -196,10 +225,20 @@ class Modelo369 extends Controller
             ->setContent($content);
     }
 
+    /**
+     * Calcula las ventas de la empresa del ejercicio en el periodo y sus totales.
+     */
     protected function loadData(): void
     {
         $this->searched = true;
-        $this->data = Modelo369Lib::getData($this->codejercicio, $this->periodo);
+
+        $exercise = Modelo369Lib::getExercise((string)$this->codejercicio);
+        if (null === $exercise) {
+            Tools::log()->warning('accounting-exercise-not-found');
+        }
+        $this->company = null === $exercise ? null : Empresas::get($exercise->idempresa);
+        $this->year = Modelo369Lib::getYear((string)$this->codejercicio);
+        $this->data = Modelo369Lib::getData((string)$this->codejercicio, (string)$this->periodo);
 
         $this->totalBase = 0.0;
         $this->totalCuota = 0.0;

@@ -24,10 +24,16 @@ use FacturaScripts\Core\DataSrc\Empresas;
 use FacturaScripts\Core\DataSrc\Paises;
 use FacturaScripts\Core\Lib\ProductType;
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Lib\Vies;
 use FacturaScripts\Dinamic\Model\Ejercicio;
 
 /**
+ * Cálculo de los datos del Modelo 369 (IVA de la Ventanilla Única, OSS/IOSS) y utilidades de periodos
+ * y regímenes. La empresa y el año se obtienen del ejercicio: el código del ejercicio no tiene por qué
+ * ser el año (puede ser 0001, AL25...) y cada empresa tiene sus propios ejercicios.
+ * Lo usan la pantalla del plugin (vista, CSV y TXT) y el endpoint de la API.
+ *
  * @author Esteban Sánchez Martínez <esteban@factura.city>
  */
 class Modelo369
@@ -52,8 +58,25 @@ class Modelo369
         return empty($codiso) ? '' : Vies::vatPrefix($codiso);
     }
 
+    /**
+     * Devuelve las ventas a clientes de otros países de la UE de la empresa del ejercicio en el periodo,
+     * agrupadas por país, tipo de IVA y tipo de operación (bienes o servicios).
+     *
+     * El régimen no interviene: solo cambia la cabecera y los periodos del fichero.
+     *
+     * @param string $codejercicio código del ejercicio (determina la empresa y el año).
+     * @param string $periodo      periodo: 'T1'-'T4' o '01'-'12'.
+     *
+     * @return array filas con codpais, iva, kind ('goods' o 'services'), baseimponible y cuotaiva.
+     */
     public static function getData(string $codejercicio, string $periodo): array
     {
+        // sin ejercicio no hay empresa: no hay nada que declarar
+        $exercise = self::getExercise($codejercicio);
+        if (null === $exercise) {
+            return [];
+        }
+
         $db = new DataBase();
         $dates = self::getPeriodDates($codejercicio, $periodo);
 
@@ -87,7 +110,8 @@ class Modelo369
             . ' INNER JOIN clientes c ON c.codcliente = f.codcliente'
             . ' INNER JOIN contactos ct ON ct.idcontacto = c.idcontactofact'
             . ' LEFT JOIN productos p ON p.idproducto = l.idproducto'
-            . ' WHERE f.fecha >= ' . $db->var2str($dates['from'])
+            . ' WHERE f.idempresa = ' . $db->var2str((int)$exercise->idempresa)
+            . ' AND f.fecha >= ' . $db->var2str($dates['from'])
             . ' AND f.fecha <= ' . $db->var2str($dates['to'])
             . ' AND ct.codpais IN (' . $countriesIn . ')'
             . ' AND l.iva > 0'
@@ -133,6 +157,32 @@ class Modelo369
         return $declarant;
     }
 
+    /**
+     * Devuelve el ejercicio predeterminado: el de la empresa predeterminada que contiene la fecha de hoy
+     * o, si no hay, el más reciente de esa empresa.
+     *
+     * @return string código del ejercicio, o el año actual si la empresa no tiene ejercicios.
+     */
+    public static function getDefaultExercise(): string
+    {
+        $where = [Where::eq('idempresa', Tools::settings('default', 'idempresa'))];
+        $exercises = Ejercicio::all($where, ['fechainicio' => 'DESC'], 0, 0);
+        foreach ($exercises as $exercise) {
+            if ($exercise->inRange(date('d-m-Y'))) {
+                return $exercise->codejercicio;
+            }
+        }
+
+        return empty($exercises) ? date('Y') : $exercises[0]->codejercicio;
+    }
+
+    /**
+     * Periodo predeterminado del régimen: el mes actual en IOSS y el trimestre actual en el resto.
+     *
+     * @param string $regime régimen ('oss', 'external-oss' o 'ioss').
+     *
+     * @return string
+     */
     public static function getDefaultPeriod(string $regime): string
     {
         if ($regime === 'ioss') {
@@ -151,6 +201,23 @@ class Modelo369
     }
 
     /**
+     * Carga un ejercicio por su código.
+     *
+     * @param string $codejercicio código del ejercicio.
+     *
+     * @return Ejercicio|null el ejercicio, o null si no existe.
+     */
+    public static function getExercise(string $codejercicio): ?Ejercicio
+    {
+        $exercise = new Ejercicio();
+        if (empty($codejercicio) || false === $exercise->load($codejercicio)) {
+            return null;
+        }
+
+        return $exercise;
+    }
+
+    /**
      * Periodo tal y como debe aparecer en la cabecera del fichero:
      * trimestral "1T".."4T" (el plugin lo guarda como "T1".."T4") y mensual "01".."12".
      */
@@ -163,9 +230,17 @@ class Modelo369
         return $periodo;
     }
 
+    /**
+     * Fechas de inicio y fin (d-m-Y) del periodo en el año del ejercicio.
+     *
+     * @param string $codejercicio código del ejercicio.
+     * @param string $periodo      periodo: 'T1'-'T4' o '01'-'12'.
+     *
+     * @return array ['from' => fecha de inicio, 'to' => fecha de fin].
+     */
     public static function getPeriodDates(string $codejercicio, string $periodo): array
     {
-        $year = (int)$codejercicio;
+        $year = self::getYear($codejercicio);
 
         switch ($periodo) {
             case 'T1':
@@ -257,5 +332,19 @@ class Modelo369
             default:
                 return 'MOSS';
         }
+    }
+
+    /**
+     * Año natural del ejercicio: el de su fecha de inicio. El código del ejercicio no tiene por qué
+     * ser el año; si el ejercicio no existe, se interpreta el código como año (compatibilidad).
+     *
+     * @param string $codejercicio código del ejercicio.
+     *
+     * @return int
+     */
+    public static function getYear(string $codejercicio): int
+    {
+        $exercise = self::getExercise($codejercicio);
+        return null === $exercise ? (int)$codejercicio : (int)date('Y', strtotime($exercise->fechainicio));
     }
 }

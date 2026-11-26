@@ -77,6 +77,13 @@
 									</select>
 								</div>
 							</div>
+							{# empresa y año que se declaran: los del ejercicio seleccionado #}
+							{% if fsc.searched and fsc.company and fsc.company.idempresa %}
+								<p class="small text-muted mb-0">
+									<i class="fa-solid fa-building fa-fw"></i>
+									{{ trans('company') }}: {{ fsc.company.nombre }} · {{ trans('year') }}: {{ fsc.year }}
+								</p>
+							{% endif %}
 						</div>
 						<div class="card-footer d-flex gap-2">
 							<button type="submit" class="btn btn-primary btn-spin-action flex-fill">
